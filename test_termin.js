@@ -1,0 +1,13 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const cx=await b.newContext({viewport:{width:390,height:844}});const p=await cx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.goto('file://'+__dirname+'/index.html');
+const html=await p.evaluate(()=>{const sp=window.TC_KAT.find(k=>k.id==='yoga-studio');TC.load(JSON.stringify(window.katDoc(sp,'klassisch')));return exportHtml()});
+await cx.route('http://tc.test/',r=>r.fulfill({contentType:'text/html',body:html}));const q=await cx.newPage();q.on('pageerror',e=>errs.push(e.message));await q.goto('http://tc.test/');
+const r=[],ok=(n,c)=>r.push((c?'OK     ':'FEHLER ')+n);
+ok('Datum ist vorbelegt, Zeiten sichtbar',(await q.locator('[name=datum]').inputValue()).length===10&&await q.locator('.slot:not(.off)').count()>0);
+const sun=await q.evaluate(()=>{const d=new Date();while(d.getDay()!==0||d<=new Date())d.setDate(d.getDate()+1);return d.toISOString().slice(0,10)});
+await q.fill('[name=datum]',sun);
+ok('Sonntag zeigt Hinweis und Knopf "Nächster möglicher Tag"',await q.locator('[data-nx]').count()===1);
+await q.locator('[data-nx]').click();
+ok('Knopf springt auf einen buchbaren Tag',await q.locator('.slot:not(.off)').count()>0&&(await q.locator('[name=datum]').inputValue())!==sun);
+ok('keine JS-Fehler '+errs.join('|'),!errs.length);console.log(r.join('\n'));await b.close()})();

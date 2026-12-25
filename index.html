@@ -1013,11 +1013,13 @@ function runtime(){
   QA('form[data-fc=termin]',page).forEach(f=>{
    const msg=Q('.fmsg',f),sl=Q('.slots',f),Ls=P(f.dataset.leist),T=f.dataset.zeiten.split(',').map(x=>x.trim()).filter(Boolean),D=f.dataset.tage.split(',').map(x=>x.trim()),WD=['So','Mo','Di','Mi','Do','Fr','Sa'],dEl=Q('[name=datum]',f);dEl.min=heute;let pick='';
    const hm=()=>new Date().toTimeString().slice(0,5),okDay=d=>!!d&&d>=heute&&D.includes(WD[new Date(d+'T12:00:00').getDay()]),taken=(d,t)=>st.termine.some(x=>x.datum===d&&x.zeit===t&&x.status!=='storniert');
+   const nextDay=from=>{const b=new Date((from&&from>heute?from:heute)+'T12:00:00');for(let i=0;i<60;i++){const x=new Date(b.getTime()+i*864e5).toISOString().slice(0,10);if(okDay(x)&&(x>heute||T.some(t=>t>hm())))return x}return ''};
+   sl.addEventListener('click',e=>{const n=e.target.closest('[data-nx]');if(n){dEl.value=n.dataset.nx;draw()}});
    const draw=()=>{const d=dEl.value;pick='';if(!d){sl.innerHTML='<small>Bitte zuerst ein Datum wählen.</small>';return}
-    if(!okDay(d)){sl.innerHTML='<small>An diesem Tag sind keine Termine möglich (möglich: '+esc(D.join(', '))+', nicht in der Vergangenheit).</small>';return}
+    if(!okDay(d)){const nx=nextDay(d);sl.innerHTML='<small>An diesem Tag sind keine Termine möglich (möglich: '+esc(D.join(', '))+', nicht in der Vergangenheit).</small>'+(nx?' <button type="button" class="btn2 nx" data-nx="'+nx+'">Nächster möglicher Tag: '+esc(WD[new Date(nx+'T12:00:00').getDay()]+', '+dt(nx))+'</button>':'');return}
     sl.innerHTML=T.map(t=>{const off=taken(d,t)||(d===heute&&t<=hm());return `<button type="button" class="slot${off?' off':''}" data-t="${esc(t)}"${off?' disabled':''} aria-pressed="false">${esc(t)}</button>`}).join('')};
    const err=t=>{msg.className='fmsg full err';msg.textContent=t};
-   dEl.addEventListener('input',draw);dEl.addEventListener('change',draw);draw();
+   dEl.addEventListener('input',draw);dEl.addEventListener('change',draw);if(!dEl.value)dEl.value=nextDay('');draw();
    sl.addEventListener('click',e=>{const b=e.target.closest('.slot');if(!b||b.disabled)return;pick=b.dataset.t;QA('.slot',sl).forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)})});
    f.addEventListener('submit',ev=>{ev.preventDefault();const d=Object.fromEntries(new FormData(f)),l=Ls[+d.leistung];
     if(!l)return err('Bitte eine Leistung wählen.');if(!okDay(d.datum))return err('Bitte ein verfügbares Datum wählen.');if(!pick)return err('Bitte eine Uhrzeit wählen.');
