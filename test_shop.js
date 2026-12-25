@@ -8,4 +8,5 @@ ok('Größenwahl sichtbar',await q.locator('.item select').count()>0);
 await q.locator('.item select').first().selectOption('XL');await q.locator('.buy').first().click();
 ok('Warenkorb zeigt Größe',/Gr\. XL/.test(await q.locator('[data-fc=cart]').innerText()));
 ok('Warenkorb-Symbol im Knopf',await q.locator('.buy svg').count()>0);
+ok('Warenkorb-Zähler schwebt sichtbar mit 1',await q.locator('#cartpill:visible b').innerText()==='1');
 ok('keine JS-Fehler '+errs.join('|'),!errs.length);console.log(r.join('\n'));await b.close()})();
