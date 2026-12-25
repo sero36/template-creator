@@ -11,7 +11,7 @@ const txt=await q.inputValue('#socT');ok('Beitragstext mit Hashtags',/#\w+/.test
 const px=await q.evaluate(()=>{const c=document.getElementById('socC'),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let v=new Set();for(let i=0;i<d.length;i+=4*997)v.add(d[i]+','+d[i+1]+','+d[i+2]);return v.size});
 ok('Bild gezeichnet (mehr als 20 Farbwerte: '+px+')',px>20);
 await q.selectOption('#socF','9:16');ok('Format 9:16 → 1080×1920',await q.evaluate(()=>{const c=document.getElementById('socC');return c.width===1080&&c.height===1920}));
-await q.click('[data-act=socImg]');ok('Bild-Link erzeugt',await q.locator('#socOut a[download]').count()===1);
+await q.click('[data-act=socImg]');ok('Bild-Speichern-Knopf erzeugt',await q.locator('#socOut [data-act=socSaveI]').count()===1);const dlp=q.waitForEvent('download',{timeout:5000}).catch(()=>null);await q.click('[data-act=socSaveI]');ok('Bild wird gespeichert (Download-Ereignis)',!!(await dlp));
 await q.click('[data-act=socVid]');await q.waitForSelector('#socOut video',{timeout:15000});
 const v=await q.evaluate(()=>(()=>{const a=document.querySelector('#socOut video');return a?fetch(a.src).then(r=>r.blob()).then(b=>({size:b.size,type:b.type})):null})());
 ok('Video erzeugt: '+JSON.stringify(v),v&&v.size>5000);
