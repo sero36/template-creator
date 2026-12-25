@@ -9,4 +9,5 @@ await q.locator('.item select').first().selectOption('XL');await q.locator('.buy
 ok('Warenkorb zeigt Größe',/Gr\. XL/.test(await q.locator('[data-fc=cart]').innerText()));
 ok('Warenkorb-Symbol im Knopf',await q.locator('.buy svg').count()>0);
 ok('Warenkorb-Zähler schwebt sichtbar mit 1',await q.locator('#cartpill:visible b').innerText()==='1');
+const n0=await q.locator('.item:visible').count();await q.locator('.filt [data-f]').nth(1).click();const n1=await q.locator('.item:visible').count();ok('Kategoriefilter reduziert Artikel ('+n0+' -> '+n1+')',n1>0&&n1<n0);await q.locator('.filt [data-f=""]').click();ok('Filter Alle zeigt wieder alle',await q.locator('.item:visible').count()===n0);
 ok('keine JS-Fehler '+errs.join('|'),!errs.length);console.log(r.join('\n'));await b.close()})();
