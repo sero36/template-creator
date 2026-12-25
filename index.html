@@ -277,11 +277,22 @@ main{overflow:auto;padding:22px;display:flex;justify-content:center;align-items:
 .page.v-glas .hero::after{content:"";position:absolute;left:50%;bottom:-40px;width:min(70%,520px);height:120px;transform:translateX(-50%);background:radial-gradient(closest-side,var(--pa),transparent);opacity:.35;filter:blur(24px)}
 .page .sec>.ttl{margin-bottom:22px}
 @container (max-width:700px){.page.v-bold .hero::after{display:none}.page .bform{padding:16px}}
+
+/* ===== Hero mit Bildfläche, Formular-Überlauf ===== */
+.page .hero.split{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;text-align:left;max-width:1120px;margin:0 auto;padding:88px 40px}
+.page .hero.split h1,.page .hero.split p{margin-left:0;margin-right:0}.page .hero.split .row{justify-content:flex-start}.page .hero.split::after{display:none!important}
+.page .hero .hv{position:relative;aspect-ratio:4/3;border-radius:28px;display:grid;place-items:center;color:rgba(255,255,255,.92);overflow:hidden;background:linear-gradient(135deg,var(--pa),var(--pb));box-shadow:0 30px 60px -30px var(--pa)}
+.page .hero .hv::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 15%,rgba(255,255,255,.28),transparent 45%),repeating-linear-gradient(135deg,rgba(255,255,255,.07) 0 2px,transparent 2px 18px)}
+.page .hero .hv svg{position:relative;width:46%;height:46%;filter:drop-shadow(0 8px 20px rgba(0,0,0,.25))}
+.page.v-glas .hero .hv{background:linear-gradient(135deg,color-mix(in srgb,var(--pa) 55%,transparent),color-mix(in srgb,var(--pb) 55%,transparent));backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.25)}
+.page.v-bold .hero .hv{border-radius:6px;transform:rotate(2deg)}
+@container (max-width:760px){.page .hero.split{grid-template-columns:1fr;gap:28px;padding:48px 22px 40px}.page .hero .hv{aspect-ratio:16/9;order:-1;max-height:170px}}
+.page .bform label,.page .bform .full{min-width:0}.page .bform input,.page .bform select,.page .bform textarea{min-width:0;max-width:100%;box-sizing:border-box;width:100%}.page .bform input[type=checkbox]{width:auto}
 </style>
 </head>
 <body>
 <header>
-  <span class="logo">◆ Template Creator</span><div class="seg" id="mainTabs" role="tablist" aria-label="Bereich"><button class="btn on" data-mt="web" role="tab" aria-selected="true">Kundenwebseite</button><button class="btn" data-mt="kadm" role="tab" aria-selected="false">Kunden-Admin-Panel</button><button class="btn" data-mt="uadm" role="tab" aria-selected="false">Unser Admin-Panel</button></div><span class="tag">Stand 26.12. 01:10</span>
+  <span class="logo">◆ Template Creator</span><div class="seg" id="mainTabs" role="tablist" aria-label="Bereich"><button class="btn on" data-mt="web" role="tab" aria-selected="true">Kundenwebseite</button><button class="btn" data-mt="kadm" role="tab" aria-selected="false">Kunden-Admin-Panel</button><button class="btn" data-mt="uadm" role="tab" aria-selected="false">Unser Admin-Panel</button></div><span class="tag">Stand 26.12. 01:40</span>
   <span class="sp"></span>
   <div class="seg" role="group" aria-label="Ansicht"><button class="btn on" data-w="desktop"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Desktop</span></button><button class="btn" data-w="tablet"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M11 18h2"/></svg><span>Tablet</span></button><button class="btn" data-w="handy"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><span>Handy</span></button></div>
   <button class="btn" id="live" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5l12 7-12 7z"/></svg><span>Live testen</span></button>
@@ -353,8 +364,8 @@ function ic(g){const p=ICP[g];return p?'<svg class="ic" viewBox="0 0 24 24" aria
 const LIB={
  nav:{n:'Navigation',i:'☰',d:{marke:'Marke',logo:'',links:'Start;Leistungen;Preise;Kontakt',button:'Loslegen'},f:{marke:'t',logo:'t',links:'t',button:'t'},
   r:p=>`<nav class="nav"><b>${safeUrl(p.logo)?`<img class="logo" src="${esc(safeUrl(p.logo))}" alt="${esc(p.marke)}">`:esc(p.marke)}</b><div class="lk">${L(p.links).map(x=>`<span>${esc(x)}</span>`).join('')}</div><span class="btn1">${esc(p.button)}</span><span class="burger" aria-label="Menü">☰</span></nav>`},
- hero:{n:'Hero',i:'◩',d:{titel:'Deine Idee, online in Minuten',unter:'Ein klarer Satz, der erklärt, was du anbietest und für wen.',button1:'Jetzt starten',button2:'Mehr erfahren'},f:{titel:'t',unter:'a',button1:'t',button2:'t'},
-  r:p=>`<section class="hero"><h1>${esc(p.titel)}</h1><p>${esc(p.unter)}</p><div class="row"><span class="btn1">${esc(p.button1)}</span><span class="btn2">${esc(p.button2)}</span></div></section>`},
+ hero:{n:'Hero',i:'◩',d:{titel:'Deine Idee, online in Minuten',unter:'Ein klarer Satz, der erklärt, was du anbietest und für wen.',button1:'Jetzt starten',button2:'Mehr erfahren',motiv:''},f:{titel:'t',unter:'a',button1:'t',button2:'t',motiv:'t'},
+  r:p=>`<section class="hero${FIC[p.motiv]?' split':''}"><div class="hc"><h1>${esc(p.titel)}</h1><p>${esc(p.unter)}</p><div class="row"><span class="btn1">${esc(p.button1)}</span><span class="btn2">${esc(p.button2)}</span></div></div>${FIC[p.motiv]?`<div class="hv" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">${FIC[p.motiv]}</svg></div>`:''}</section>`},
  features:{n:'Features',i:'▦',d:{titel:'Was dich erwartet',items:'Schnell|Läuft sofort ohne Einrichtung;Flexibel|Passt sich jedem Gerät an;Sicher|Deine Daten bleiben bei dir'},f:{titel:'t',items:'a'},
   r:p=>`<section class="sec"><h2 class="ttl">${esc(p.titel)}</h2><div class="grid3 ftr">${P(p.items).map(([a,b],i)=>`<div class="card">${featIcon(a+' '+b,i)}<h3>${esc(a)}</h3><p>${esc(b)}</p></div>`).join('')}</div></section>`},
  bild:{n:'Bild',i:'▨',d:{alt:'Bildplatzhalter',src:''},f:{alt:'t',src:'t'},r:p=>safeUrl(p.src)?`<div class="bild"><img src="${esc(safeUrl(p.src))}" alt="${esc(p.alt)}"></div>`:`<div class="bild" role="img" aria-label="${esc(p.alt)}">${esc(p.alt)}</div>`},
@@ -702,7 +713,8 @@ function katDoc(sp,v,firma){
   bold:['kennzahlen','ablauf','preise','zitat','team','faq','oeffnung'],
   minimal:['text','ablauf','preise','faq','oeffnung'],
   glas:['text','kennzahlen','team','ablauf','zitat','preise','faq','oeffnung']}[v];
- const B=[['nav',{marke:sp.marke,links:sp.links,button:sp.navButton}],['hero',{titel:sp.titel,unter:sp.unter,button1:sp.heroButtons[0],button2:sp.heroButtons[1]}],['features',{titel:sp.features.titel,items:sp.features.items}]];
+ const GI={Handwerk:'werkzeug',Gesundheit:'herz',Beauty:'stern',Gastronomie:'blatt',Handel:'euro',Mobilität:'pin',Dienstleistung:'schild',Technik:'blitz',Freizeit:'kalender'},motiv=v==='minimal'?'':(GI[sp.gruppe]||'person');
+ const B=[['nav',{marke:sp.marke,links:sp.links,button:sp.navButton}],['hero',{titel:sp.titel,unter:sp.unter,button1:sp.heroButtons[0],button2:sp.heroButtons[1],motiv}],['features',{titel:sp.features.titel,items:sp.features.items}]];
  const pre=order.slice(0,v==='bold'?1:0).map(k=>Z[k]).filter(Boolean);
  B.push(...pre);B.push(...kern);
  order.slice(v==='bold'?1:0).forEach(k=>{if(Z[k]&&!B.some(b=>b[0]===Z[k][0]))B.push(Z[k])});
