@@ -259,11 +259,13 @@ main{overflow:auto;padding:22px;display:flex;justify-content:center;align-items:
 .page input[type=file]{min-height:44px;padding:8px}
 
 .socgrid{display:grid;grid-template-columns:1fr;gap:18px}@media(min-width:700px){.socgrid{grid-template-columns:1fr 1fr}}.socgrid label{display:block;margin-bottom:10px;font-size:14px}.socgrid select,.socgrid textarea{width:100%;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--pline);background:var(--pcard);color:var(--ptx)}
+
+.page [hidden],#adm [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <header>
-  <span class="logo">◆ Template Creator</span><div class="seg" id="mainTabs" role="tablist" aria-label="Bereich"><button class="btn on" data-mt="web" role="tab" aria-selected="true">Kundenwebseite</button><button class="btn" data-mt="kadm" role="tab" aria-selected="false">Kunden-Admin-Panel</button><button class="btn" data-mt="uadm" role="tab" aria-selected="false">Unser Admin-Panel</button></div><span class="tag">Stand 25.12. 23:40</span>
+  <span class="logo">◆ Template Creator</span><div class="seg" id="mainTabs" role="tablist" aria-label="Bereich"><button class="btn on" data-mt="web" role="tab" aria-selected="true">Kundenwebseite</button><button class="btn" data-mt="kadm" role="tab" aria-selected="false">Kunden-Admin-Panel</button><button class="btn" data-mt="uadm" role="tab" aria-selected="false">Unser Admin-Panel</button></div><span class="tag">Stand 26.12. 00:10</span>
   <span class="sp"></span>
   <div class="seg" role="group" aria-label="Ansicht"><button class="btn on" data-w="desktop"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Desktop</span></button><button class="btn" data-w="tablet"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M11 18h2"/></svg><span>Tablet</span></button><button class="btn" data-w="handy"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><span>Handy</span></button></div>
   <button class="btn" id="live" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5l12 7-12 7z"/></svg><span>Live testen</span></button>
@@ -981,7 +983,7 @@ function runtime(){
  const fr=Q('.frame'),adm=document.createElement('div');adm.id='adm';adm.hidden=true;document.body.appendChild(adm);
  let tab=null,draft=null,msg={t:'',ok:true};const note=(t,ok)=>{msg={t:t||'',ok:ok!==false}};
  const has=t=>doc.blocks.some(b=>b.type===t),hasShop=()=>doc.blocks.some(b=>b.type==='katalog'&&b.props.modus==='shop');
- const TABS=()=>[...(has('buchung')||has('flotte')?[['buchungen','Buchungen'],['flotte','Flotte']]:[]),...(has('katalog')?[['angebot','Angebot']]:[]),...(has('anfrage')?[['anfragen','Anfragen']]:[]),...(has('termin')?[['termine','Termine']]:[]),...(hasShop()?[['bestellungen','Bestellungen']]:[]),['social','Social Media'],['website','Website bearbeiten'],['verlauf','Verlauf & Support']];
+ const TABS=()=>[...(has('buchung')||has('flotte')?[['buchungen','Buchungen'],['flotte','Flotte']]:[]),...(has('katalog')?[['angebot','Angebot']]:[]),...(has('anfrage')?[['anfragen','Anfragen']]:[]),...(has('termin')?[['termine','Termine']]:[]),...(hasShop()?[['bestellungen','Bestellungen']]:[]),['prompt','Änderung per Prompt'],['social','Social Media'],['website','Website bearbeiten'],['verlauf','Verlauf & Support']];
  function login(){
   adm.className='page '+doc.theme+' admin';adm.style.cssText=doc.akzent?'--pa:'+doc.akzent[0]+';--pb:'+doc.akzent[1]:'';
   adm.innerHTML=`<div class="alogin"><h2>Admin-Anmeldung</h2><p style="color:var(--pmu)">Demo-PIN: ${esc(cfg.pin)} (nur Vorschau, nicht sicher)</p><input id="pin" type="password" inputmode="numeric" placeholder="PIN" aria-label="PIN"><button class="btn1" id="pinGo" style="border:0;cursor:pointer;font:inherit">Anmelden</button><p class="fmsg err" id="pinMsg"></p></div>`;
@@ -1028,6 +1030,43 @@ function runtime(){
    out.innerHTML=`<video controls playsinline src="${u}" style="width:100%;max-width:340px;border-radius:14px;margin-top:10px"></video><p><a class="mini" download="beitrag.${/mp4/.test(type)?'mp4':'webm'}" href="${u}">Video speichern</a> <small>${(b.size/1024).toFixed(0)} KB</small></p>`;m.className='fmsg ok';m.textContent='Video fertig.'};
   const idee=d.ideen[SOC.i%d.ideen.length],T=6000,t0=performance.now();rec.start();m.className='fmsg';m.textContent='Video wird aufgenommen …';
   (function f(){const k=(performance.now()-t0)/T;drawCard(c,d,idee,Math.min(1,k));if(k<1)requestAnimationFrame(f);else setTimeout(()=>rec.stop(),150)})()}
+
+ // ---- Änderung per Text- oder Sprachprompt (Regelwerk, läuft lokal; jede Änderung landet im Verlauf und lässt sich zurücknehmen)
+ const FARBEN={blau:['#2563eb','#1d4ed8'],dunkelblau:['#1e40af','#1e3a8a'],grün:['#15803d','#166534'],gruen:['#15803d','#166534'],rot:['#b91c1c','#991b1b'],orange:['#c2410c','#9a3412'],gelb:['#a16207','#854d0e'],lila:['#7e22ce','#6b21a8'],violett:['#6d28d9','#5b21b6'],pink:['#be185d','#9d174d'],rosa:['#be185d','#9d174d'],türkis:['#0f766e','#115e59'],tuerkis:['#0f766e','#115e59'],braun:['#92400e','#78350f'],grau:['#475569','#334155'],schwarz:['#1f2937','#111827']};
+ const BLK={faq:'faq',fragen:'faq',team:'team',preise:'preise',preis:'preise',zitat:'zitat',kennzahlen:'kennzahlen',zahlen:'kennzahlen',ablauf:'ablauf',aktuelles:'aktuelles',neuigkeiten:'aktuelles',social:'social',instagram:'social',öffnungszeiten:'oeffnung',oeffnungszeiten:'oeffnung',features:'features',vorteile:'features',text:'text','über uns':'text'};
+ const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+ const kontrast=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+ function promptEdit(txt){
+  const t=String(txt||'').trim(),low=t.toLowerCase(),d=JSON.parse(JSON.stringify(doc)),out=[],bad=[];
+  const first=ty=>d.blocks.find(b=>b.type===ty),q=re=>{const m=t.match(re);return m?(m[1]||m[2]||'').trim().replace(/[.!]$/,''):''};
+  const quoted=lab=>q(new RegExp('(?:'+lab+')\\s*(?:auf|zu|in|:|=|ist|soll)?\\s*(?:„([^“]+)“|"([^"]+)"|\'([^\']+)\')','i'))||q(new RegExp('(?:'+lab+')\\s*(?:auf|zu|:|=)\\s*(.+)$','i'));
+  const set=(ty,k,v,label)=>{const b=first(ty);if(!b){bad.push(label+': dieser Baustein ist auf der Seite nicht vorhanden.');return}if(!v||v.length>300){bad.push(label+': Text fehlt oder ist zu lang.');return}b.props[k]=v;out.push(label+' geändert auf „'+v+'“.')};
+  // Design
+  const dm=low.match(/\b(klassisch|kraftvoll|bold|minimal|glas)\b/);if(dm&&/(design|stil|look|variante|aussehen)/.test(low)){const v=dm[1]==='kraftvoll'?'bold':dm[1];d.variante=v;out.push('Design-Variante: '+v+'.')}
+  if(/(modus|hintergrund|seite|design|theme|farbschema)/.test(low)){const tm=low.match(/\b(dunkel|dark|hell|warm)\b/);if(tm){d.theme=tm[1]==='hell'?'hell':tm[1]==='warm'?'warm':'modern';out.push('Farbschema: '+({modern:'dunkel',hell:'hell',warm:'warm'})[d.theme]+'.')}}
+  // Farbe
+  if(/(farbe|farben|akzent|knöpfe|knopffarbe)/.test(low)){const nm=Object.keys(FARBEN).sort((a,b)=>b.length-a.length).find(k=>new RegExp('\\b'+k+'\\b').test(low));
+   if(nm){const c=FARBEN[nm],k=kontrast('#ffffff',c[0]);if(k<4.5)bad.push('Farbe „'+nm+'“ hat mit weißer Schrift zu wenig Kontrast ('+k.toFixed(1)+':1).');else{d.akzent=c;out.push('Akzentfarbe: '+nm+' (Kontrast '+k.toFixed(1)+':1).')}}
+   else{const hx=t.match(/#[0-9a-f]{6}\b/i);if(hx){const k=kontrast('#ffffff',hx[0]);if(k<4.5)bad.push('Farbe '+hx[0]+' hat zu wenig Kontrast ('+k.toFixed(1)+':1).');else{d.akzent=[hx[0],hx[0]];out.push('Akzentfarbe: '+hx[0]+'.')}}else bad.push('Farbe nicht erkannt. Möglich: '+Object.keys(FARBEN).filter(k=>!/ue|ü/.test(k)||/ü/.test(k)).join(', ')+' oder ein Hex-Wert.')}}
+  // Texte
+  let v;
+  if(v=quoted('überschrift|titel|headline|hauptüberschrift'))set('hero','titel',v,'Überschrift');
+  if(v=quoted('unterzeile|untertitel|beschreibung|unterüberschrift'))set('hero','unter',v,'Unterzeile');
+  if(v=quoted('knopf|button|schaltfläche'))set('hero','button1',v,'Hauptknopf');
+  if(v=quoted('name|marke|firmenname')){const n=first('nav');if(n&&v){n.props.marke=v;const f=first('footer');if(f)f.props.text=f.props.text.replace(/·.*$/,'· '+v).replace(/^©\s*\d{4}\s*[^·]*/,'© '+new Date().getFullYear()+' '+v+' ');d.name=v;out.push('Name geändert auf „'+v+'“.')}}
+  if(v=quoted('adresse|anschrift'))set('oeffnung','adresse',v,'Adresse');
+  // Bausteine entfernen / hinzufügen
+  const bl=Object.keys(BLK).sort((a,b)=>b.length-a.length).find(k=>low.includes(k));
+  if(/(entferne|lösche|loesche|streiche|ohne|weg mit)/.test(low)&&bl){const ty=BLK[bl],n=d.blocks.length;d.blocks=d.blocks.filter(b=>b.type!==ty);if(d.blocks.length<n)out.push('Baustein „'+META[ty].n+'“ entfernt.');else bad.push('„'+META[ty].n+'“ ist auf der Seite nicht vorhanden.')}
+  else if(/(füge|fuege|ergänze|ergaenze|nimm|brauche|hinzufügen|hinzufuegen)/.test(low)&&bl){const ty=BLK[bl];if(d.blocks.some(b=>b.type===ty))bad.push('„'+META[ty].n+'“ gibt es schon.');else{const i=Math.max(0,d.blocks.findIndex(b=>b.type==='footer'));d.blocks.splice(i<0?d.blocks.length:i,0,{id:'p'+Date.now().toString(36),type:ty,props:{...META[ty].d}});out.push('Baustein „'+META[ty].n+'“ hinzugefügt (Beispieltext, bitte unter „Website bearbeiten“ anpassen).')}}
+  if(!out.length&&!bad.length)bad.push('Das habe ich nicht verstanden. Beispiele: „Mach die Farbe grün“, „Design minimal“, „Seite dunkel“, „Überschrift auf „Willkommen““, „Adresse „Hauptstraße 5, Kiel““, „Füge FAQ hinzu“, „Entferne das Zitat“.');
+  return{doc:d,out,bad}}
+ function tabPrompt(){
+  return `<h3>Änderung per Prompt</h3><p class="hint">Schreiben oder sprechen Sie, was geändert werden soll. Jede Änderung wird zuerst als Vorschau gezeigt und kann danach im Verlauf zurückgenommen werden.</p>
+  <label style="display:block;margin-bottom:8px">Was soll geändert werden?<textarea id="prT" rows="3" style="width:100%;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--pline);background:var(--pcard);color:var(--ptx)" placeholder="z. B. Mach die Farbe grün und füge FAQ hinzu"></textarea></label>
+  <div class="row"><button class="mini" data-act="prMic" id="prMic" aria-label="Sprechen">🎙 Sprechen</button><button class="mini" data-act="prPrev">Vorschau</button><button class="btn1" style="border:0;cursor:pointer;font:inherit" data-act="prDo" id="prDo" hidden>Änderung übernehmen</button></div><div id="prOut" role="status"></div>`}
+ let PR=null;
+ function prShow(){const o=Q('#prOut',adm);o.innerHTML=(PR.out.length?'<p><b>Das passiert:</b></p><ul>'+PR.out.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+(PR.bad.length?'<p class="fmsg err" style="display:block">'+PR.bad.map(esc).join('<br>')+'</p>':'');Q('#prDo',adm).hidden=!PR.out.length}
  function tabTermine(){
   const L=[...st.termine].sort((a,b)=>(a.datum+a.zeit).localeCompare(b.datum+b.zeit)),cnt=x=>st.termine.filter(t=>t.status===x).length,heuteN=st.termine.filter(t=>t.datum===heute&&t.status!=='storniert'&&t.status!=='gesperrt').length;
   return `<div class="akpi"><div><b>${cnt('offen')}</b><span>Neue Termine</span></div><div><b>${cnt('bestätigt')}</b><span>Bestätigt</span></div><div><b>${heuteN}</b><span>Heute</span></div><div><b>${cnt('gesperrt')}</b><span>Gesperrte Zeiten</span></div></div>
@@ -1062,7 +1101,7 @@ function runtime(){
   if(SS.get(K+'-a')!=='1')return login();
   adm.className='page '+doc.theme+' admin';adm.style.cssText=doc.akzent?'--pa:'+doc.akzent[0]+';--pb:'+doc.akzent[1]:'';
   if(!TABS().some(t=>t[0]===tab))tab=TABS()[0][0];
-  adm.innerHTML=`<div class="ahead"><b style="font-size:20px">${esc(cfg.name)} · Admin</b><span><a href="#">Zur Website</a><button class="mini" data-act="out">Abmelden</button></span></div><div class="tabs">${TABS().map(([k,n])=>`<button class="tab ${k===tab?'on':''}" data-tab="${k}">${n}</button>`).join('')}</div>${{buchungen:tabBuch,flotte:tabFlotte,angebot:tabAngebot,anfragen:tabAnfragen,termine:tabTermine,bestellungen:tabBest,website:tabWeb,verlauf:tabVerl,social:tabSocial}[tab]()}<p class="fmsg ${msg.ok?'ok':'err'}" id="amsg" role="status">${esc(msg.t)}</p>`;if(tab==='social')socDraw();
+  adm.innerHTML=`<div class="ahead"><b style="font-size:20px">${esc(cfg.name)} · Admin</b><span><a href="#">Zur Website</a><button class="mini" data-act="out">Abmelden</button></span></div><div class="tabs">${TABS().map(([k,n])=>`<button class="tab ${k===tab?'on':''}" data-tab="${k}">${n}</button>`).join('')}</div>${{buchungen:tabBuch,flotte:tabFlotte,angebot:tabAngebot,anfragen:tabAnfragen,termine:tabTermine,bestellungen:tabBest,website:tabWeb,verlauf:tabVerl,social:tabSocial,prompt:tabPrompt}[tab]()}<p class="fmsg ${msg.ok?'ok':'err'}" id="amsg" role="status">${esc(msg.t)}</p>`;if(tab==='social')socDraw();
   if(tab==='website')Q('[data-theme]',adm).value=draft.theme;
  }
  adm.addEventListener('input',e=>{const t=e.target,eb=t.closest('.eb');if(t.dataset.f&&eb&&draft)draft.blocks[+eb.dataset.i].props[t.dataset.f]=t.value;if(t.hasAttribute('data-theme')&&draft)draft.theme=t.value});
@@ -1093,6 +1132,10 @@ function runtime(){
   else if(a==='socCopy'){const t=Q('#socT',adm).value;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{Q('#socM',adm).className='fmsg ok';Q('#socM',adm).textContent='Text kopiert.'},()=>{Q('#socM',adm).className='fmsg err';Q('#socM',adm).textContent='Kopieren nicht erlaubt. Bitte den Text markieren und manuell kopieren.'})}
   else if(a==='socImg'){const c=Q('#socC',adm);socDraw(1);const u=c.toDataURL('image/png');Q('#socOut',adm).innerHTML=`<p><a class="mini" download="beitrag.png" href="${u}">Bild speichern</a></p>`;Q('#socM',adm).className='fmsg ok';Q('#socM',adm).textContent='Bild fertig.'}
   else if(a==='socVid'){socVideo()}
+  else if(a==='prPrev'){PR=promptEdit(Q('#prT',adm).value);prShow()}
+  else if(a==='prDo'){if(PR&&PR.out.length){try{apply(clean(PR.doc),'Kunde','Änderung per Prompt: '+Q('#prT',adm).value.slice(0,80));note('Änderung übernommen. Rückgängig unter „Verlauf & Support“.',true)}catch(x){note(x.message,false)}PR=null;admin()}}
+  else if(a==='prMic'){const SR=window.SpeechRecognition||window.webkitSpeechRecognition,o=Q('#prOut',adm);if(!SR){o.innerHTML='<p class="fmsg err" style="display:block">Spracheingabe ist in diesem Browser nicht verfügbar. Bitte das Mikrofon der Tastatur nutzen oder tippen.</p>';return}
+   const r=new SR();r.lang='de-DE';r.interimResults=false;r.onresult=e=>{Q('#prT',adm).value=e.results[0][0].transcript;PR=promptEdit(Q('#prT',adm).value);prShow()};r.onerror=e=>{o.innerHTML='<p class="fmsg err" style="display:block">Mikrofon: '+esc(e.error)+'</p>'};try{r.start();o.innerHTML='<p>Ich höre zu …</p>'}catch(x){o.innerHTML='<p class="fmsg err" style="display:block">'+esc(x.message)+'</p>'}}
   else if(a==='delk'){st.katalog=st.katalog.filter(x=>x.id!==tr.dataset.kid);save();renderKatalog();note('Eintrag gelöscht.',true);admin()}
   else if(a==='qdone'||a==='qdel'){const x=st.anfragen.findIndex(q=>q.id===tr.dataset.aid);if(x>=0){if(a==='qdel')st.anfragen.splice(x,1);else st.anfragen[x].status='erledigt';save()}admin()}
   else if(a==='oship'||a==='ocancel'){const o=st.bestellungen.find(q=>q.id===tr.dataset.oid);if(o){o.status=a==='oship'?'versendet':'storniert';save()}admin()}
