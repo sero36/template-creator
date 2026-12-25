@@ -320,6 +320,7 @@ main{overflow:auto;padding:22px;display:flex;justify-content:center;align-items:
 .page.v-bold h1{line-height:1.1;padding-top:.08em}.page .item .ph{height:140px}.page .item .ph svg{margin-bottom:26px;width:48px;height:48px}.page.v-minimal .item .ph{height:112px}.page .item .ph small{bottom:10px}
 .page dialog#legal{max-width:560px;width:calc(100% - 32px);border:1px solid var(--pline);border-radius:20px;background:var(--pbg);color:var(--ptx);padding:24px}.page dialog#legal::backdrop{background:rgba(0,0,0,.6)}.page dialog#legal h2{margin:0 0 10px}
 .page .item .bk{margin-top:12px;align-self:flex-start;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:0 18px}
+.page.v-minimal .hero .hv{border-radius:4px;box-shadow:none;aspect-ratio:16/10}.page.v-minimal .hero.split{grid-template-columns:1fr 1fr}.page .kz .kzrow b{color:color-mix(in srgb,var(--pa) 62%,var(--ptx))}
 </style>
 </head>
 <body>
@@ -753,7 +754,7 @@ function katDoc(sp,v,firma){
   bold:['kennzahlen','ablauf','preise','zitat','team','faq','oeffnung'],
   minimal:['text','ablauf','preise','faq','oeffnung'],
   glas:['text','kennzahlen','team','ablauf','zitat','preise','faq','oeffnung']}[v];
- const GI={Handwerk:'werkzeug',Gesundheit:'herz',Beauty:'stern',Gastronomie:'blatt',Handel:'euro',Mobilität:'pin',Dienstleistung:'schild',Technik:'blitz',Freizeit:'kalender'},motiv=v==='minimal'?'':(MOT[GSLUG(sp.gruppe)]?GSLUG(sp.gruppe):(GI[sp.gruppe]||'person'));
+ const GI={Handwerk:'werkzeug',Gesundheit:'herz',Beauty:'stern',Gastronomie:'blatt',Handel:'euro',Mobilität:'pin',Dienstleistung:'schild',Technik:'blitz',Freizeit:'kalender'},motiv=MOT[GSLUG(sp.gruppe)]?GSLUG(sp.gruppe):(GI[sp.gruppe]||'person');
  const B=[['nav',{marke:sp.marke,links:sp.links,button:sp.navButton}],['hero',{titel:sp.titel,unter:sp.unter,button1:sp.heroButtons[0],button2:sp.heroButtons[1],motiv}],['features',{titel:sp.features.titel,items:sp.features.items}]];
  const pre=order.slice(0,v==='bold'?1:0).map(k=>Z[k]).filter(Boolean);
  B.push(...pre);B.push(...kern);

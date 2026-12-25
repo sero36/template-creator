@@ -52,3 +52,15 @@ Mietwagen (Buchung mit Verfügbarkeitsprüfung, Preisberechnung, Admin mit Buchu
 2. Wo soll gehostet werden (Kosten/Freigabe)? Dürfen wir ein kleines Backend bauen?
 3. Preismodell (Einmalkauf + Support-Abo?).
 4. Sprachen/Länder (nur Deutsch/DE-Recht?).
+
+## Stand 26.12.2026 (Ergänzung zu v0.3)
+
+Bauzustand des einen Artefakts (Datei `index.html`, drei Reiter):
+
+- **Kundenwebseite**: Editor mit Bausteinen, Handy-Vorschau, Katalog mit 50 Branchen x 4 Designvarianten (200 Templates), Branchenfinder (lokal, Stichwortsuche), Wunsch- und Promptleiste (regelbasiert, keine KI).
+- **Kunden-Admin-Panel**: exportierte Seite mit Admin (PIN-Demo), Branchenfunktionen (Buchung, Termine, Katalog/Shop mit Größenwahl, Anfragen), Änderung per Prompt, Social-Media-Tab (Text, Bild, 6-s-Video lokal), Verlauf.
+- **Unser Admin-Panel**: Studio-Konsole mit Kundenverwaltung (anlegen, Status, Notiz, entfernen; lokal gespeichert), Funktionsversionen, Vorlagen-Galerie.
+
+Qualitätsstand (unabhängige Bewertungen anhand echter Screenshots, `bewertung/`): Schnitt 6,1 von 10, niedrigste Note 5. Ziel 9/10 nicht erreicht.
+
+Offen und nicht belegt: echte Fotos (nur eigene Vektormotive und Symbole), Anbindung Editor an Backend, echte Internetrecherche (nur über Backend, im Artefakt gesperrt), echte KI im Prompt, Instagram live, Zahlungen, Test auf echten Geräten, Mikrofon am Gerät.
