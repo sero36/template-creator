@@ -298,7 +298,7 @@ main{overflow:auto;padding:22px;display:flex;justify-content:center;align-items:
 </head>
 <body>
 <header>
-  <span class="logo">◆ Template Creator</span><div class="seg" id="mainTabs" role="tablist" aria-label="Bereich"><button class="btn on" data-mt="web" role="tab" aria-selected="true">Kundenwebseite</button><button class="btn" data-mt="kadm" role="tab" aria-selected="false">Kunden-Admin-Panel</button><button class="btn" data-mt="uadm" role="tab" aria-selected="false">Unser Admin-Panel</button></div><span class="tag">Stand 26.12. 03:10</span>
+  <span class="logo">◆ Template Creator</span><div class="seg" id="mainTabs" role="tablist" aria-label="Bereich"><button class="btn on" data-mt="web" role="tab" aria-selected="true">Kundenwebseite</button><button class="btn" data-mt="kadm" role="tab" aria-selected="false">Kunden-Admin-Panel</button><button class="btn" data-mt="uadm" role="tab" aria-selected="false">Unser Admin-Panel</button></div><span class="tag">Stand 26.12. 03:40</span>
   <span class="sp"></span>
   <div class="seg" role="group" aria-label="Ansicht"><button class="btn on" data-w="desktop"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Desktop</span></button><button class="btn" data-w="tablet"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M11 18h2"/></svg><span>Tablet</span></button><button class="btn" data-w="handy"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><span>Handy</span></button></div>
   <button class="btn" id="live" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5l12 7-12 7z"/></svg><span>Live testen</span></button>
@@ -731,7 +731,8 @@ function katDoc(sp,v,firma){
  B.push(...pre);B.push(...kern);
  order.slice(v==='bold'?1:0).forEach(k=>{if(Z[k]&&!B.some(b=>b[0]===Z[k][0]))B.push(Z[k])});
  B.push(['cta',{titel:'Bereit für den nächsten Schritt?',button:sp.heroButtons[0]}]);
- B.push(['footer',{text:'© 2026 '+sp.marke+' · Impressum · Datenschutz'}]);
+ const dom=String(sp.marke).toLowerCase().replace(/[äöüß]/g,m=>({ä:'ae',ö:'oe',ü:'ue',ß:'ss'})[m]).replace(/[^a-z0-9]+/g,'').slice(0,22)||'firma';
+ B.push(['footer',{text:'© 2026 '+sp.marke+' · Tel. 0123 456 789 · kontakt@'+dom+'.de · Impressum · Datenschutz'}]);
  return{name:sp.marke,theme:KVAR[v].theme,variante:v,akzent:sp.akzent,marketing:{ideen:sp.postIdeen,tags:sp.hashtags},blocks:B.map(([type,props])=>({type,props}))};
 }
 window.TC_KAT=KAT;window.katDoc=katDoc;
