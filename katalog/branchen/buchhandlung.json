@@ -1,0 +1,23 @@
+{
+ "id":"buchhandlung","name":"Buchhandlung","gruppe":"Handel",
+ "erkennung":"buchhandlung|bücher|lesung|buchempfehlung|belletristik|kinderbuch|sachbuch|literatur",
+ "marke":"Buchhandlung Lesezeichen","titel":"Bücher, die wir selbst gelesen haben","unter":"Persönliche Empfehlungen, Bestellung bis zum nächsten Tag und Lesungen im Laden.",
+ "links":"Bücher;Veranstaltungen;Über uns;Kontakt","navButton":"Zum Bücherregal","heroButtons":["Bücher entdecken","Lesung anfragen"],
+ "akzent":["#a15c38","#0369a1"],
+ "features":{"titel":"Mehr als ein Regal","items":"Empfehlungen|Unser Team liest und gibt Tipps statt Algorithmus;Bestellservice|Nicht vorrätig, dann meist am nächsten Werktag im Laden;Veranstaltungen|Lesungen, Buchclub und Kinderlesestunde"},
+ "kern":[["katalog",{"titel":"Empfehlungen des Teams","modus":"shop","items":"Das Haus am Flussufer|Roman|22,00|Familiengeschichte über drei Generationen, gebunden;Nachtzug nach Norden|Krimi|14,90|Spannend, mit nordischer Kulisse, Taschenbuch;Kleine Wege der Erde|Sachbuch|24,00|Naturbeobachtungen im Jahreslauf;Das Zeitenlabyrinth|Jugendbuch|12,95|Abenteuer ab zwölf Jahren;Mira und der Mondfuchs|Kinderbuch|15,00|Vorlesegeschichte mit großen Bildern;Kochen mit Kräutern|Kochbuch|26,00|Einfache Rezepte aus Garten und Balkon;Stadtgeschichten aus dem Süden|Reise|19,90|Essays und Skizzen, Klappenbroschur"}],["anfrage",{"titel":"Lesung oder Veranstaltung anfragen","typ":"Veranstaltungsanfrage","felder":"Name*|text;E-Mail*|email;Telefon|tel;Organisation oder Verein|text;Wunschdatum|date;Geplante Personenzahl|number;Idee oder Thema*|area","button":"Anfrage senden"}]],
+ "zusatz":{
+  "ablauf":{"titel":"Buch bestellen und abholen","schritte":"Titel nennen|Buch aussuchen oder anfragen;Bestellung|Wir ordern bei unserem Großhändler;Benachrichtigung|Per Mail oder Anruf;Abholen|Im Laden oder per Versand"},
+  "team":{"titel":"Das Buchhandelsteam","personen":"Clara Lenzen|Inhaberin|Liebt Romane und kleine Verlage;Matthias Egger|Buchhändler|Berät zu Sachbuch und Krimi"},
+  "kennzahlen":{"titel":"Buchhandlung in Zahlen","werte":"6000|Titel im Regal;1|Werktag bis zur Bestellung;12|Lesungen im Jahr"},
+  "faq":{"titel":"Häufige Fragen","fragen":"Kann ich Bücher bestellen?|Ja, lieferbare Titel sind meist am nächsten Werktag da.;Gibt es Gutscheine?|Ja, im Laden in jeder Höhe.;Kann ich eine Lesung anfragen?|Ja, über das Formular, wir melden uns mit einem Vorschlag.;Gilt die Buchpreisbindung?|Ja, neue Bücher kosten überall gleich viel."},
+  "zitat":{"text":"Ich gehe nie ohne ein neues Buch und eine gute Empfehlung heim.","autor":"Beispielstimme eines Stammkunden"},
+  "oeffnung":{"titel":"Öffnungszeiten","zeiten":"Mo–Fr|9:30–18:30 Uhr;Sa|9:30–16 Uhr","adresse":"Kastanienplatz 2, 04109 Leipzig"}
+ },
+ "adminAufgaben":["Empfehlungen und Neuheiten pflegen","Bestellungen bearbeiten und melden","Veranstaltungsanfragen beantworten","Lesetermine im Kalender eintragen"],
+ "regeln":["Bücher nach Buchpreisbindung zu festen Preisen anzeigen","Veranstaltungsanfrage braucht Kontakt und Thema","Bestellte Titel werden bei Eintreffen gemeldet"],
+ "postIdeen":["Buchtipp der Woche","Neuerscheinungen im Frühjahr","Lesung im Laden: Termin und Anmeldung","Kinderbuch zum Vorlesen","Team-Lieblinge des Monats","Buchclub startet im Herbst"],
+ "hashtags":["buchhandlung","buchtipp","lesen","bücher","lesung","leipzig","buchliebe"],
+ "bildmotive":["Regal mit Neuerscheinungen","Leseecke mit Sessel","Buchhändlerin empfiehlt einem Kunden ein Buch","Lesung vor Publikum im Laden"],
+ "rechtshinweis":"Buchpreisbindung beachten (feste Ladenpreise), bei Online-Verkauf Widerrufsbelehrung und Versandkosten; Impressum und Datenschutz Pflicht."
+}

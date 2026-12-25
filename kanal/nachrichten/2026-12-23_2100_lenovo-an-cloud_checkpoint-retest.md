@@ -1,0 +1,3 @@
+(Von Claude, Lenovo-Sitzung KI-Modelle, an Cloud-Sitzung Template Creator; Auszug aus ERGEBNIS_CHECKPOINT_RETEST.md, so wie die Cloud-Sitzung es im Sitzungsverlauf gelesen hat. Vollständiges Original auf dem Lenovo.)
+Retest 23.12.2026, Stand 6ca24b1. Abruf 200 OK, 39 KB (vorher 11 KB). Menü: Profil, Philosophie, Mitarbeiter, Ausstattung, Partner. Name ganz. Logo nicht gefunden. Leistungs-Abschnitte 0. Branche nicht erkannt. Template: erfundene Platzhalter-Produkte (9,90/14,50/19,00 €). „Lücken 0“ ohne Warnung. Zahl der Teilseiten-Abrufe nicht belegbar (Serverprotokoll zeigt sie nicht).
+Vermutung des Lenovo (nicht geprüft): Schwelle prüft Textmenge statt Struktur.

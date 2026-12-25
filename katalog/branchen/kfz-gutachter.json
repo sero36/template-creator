@@ -1,0 +1,100 @@
+{
+ "id": "kfz-gutachter",
+ "name": "Kfz-Gutachter",
+ "gruppe": "Dienstleistung",
+ "erkennung": "kfz-gutachter|unfallgutachten|schadensgutachten|fahrzeugbewertung|haftpflichtschaden|kostenvoranschlag|wertgutachten|sachverständiger",
+ "marke": "Gutachterbüro Rieger",
+ "titel": "Unfallschaden fachlich dokumentiert",
+ "unter": "Schicken Sie Kennzeichen, Unfalldatum und Fotos. Wir melden uns und klären den nächsten Schritt.",
+ "links": "Leistungen;Anfrage;Ablauf;Kontakt",
+ "navButton": "Anfrage senden",
+ "heroButtons": [
+  "Schaden melden",
+  "Leistungen ansehen"
+ ],
+ "akzent": [
+  "#c23a62",
+  "#3d6fc4"
+ ],
+ "features": {
+  "titel": "Unsere Leistungen",
+  "items": "Schadensgutachten|Nach einem Unfall dokumentieren wir Schaden und Kosten nachvollziehbar;Wertgutachten|Fahrzeugwert bei Kauf, Verkauf oder Nachlass;Kostenvoranschlag|Schnelle Einschätzung bei kleineren Schäden"
+ },
+ "kern": [
+  [
+   "anfrage",
+   {
+    "titel": "Gutachten anfragen",
+    "typ": "gutachten",
+    "felder": "Name*|text;Telefon*|tel;E-Mail|email;Kennzeichen*|text;Unfalldatum*|date;Fahrzeugtyp|text;Kurz zum Hergang|area;Fotos vom Schaden|datei",
+    "button": "Gutachten anfragen"
+   }
+  ]
+ ],
+ "zusatz": {
+  "ablauf": {
+   "titel": "So läuft das Gutachten",
+   "schritte": "Anfrage|Kennzeichen, Datum und Fotos senden;Terminabsprache|Besichtigung am Fahrzeug;Gutachten|Dokumentation von Schaden und Kosten;Übergabe|Digital, mit Erläuterung"
+  },
+  "text": {
+   "titel": "Über uns",
+   "text": "Wir sind ein unabhängiges Gutachterbüro. Wir dokumentieren Schäden so, dass Sie das Ergebnis nachvollziehen und mit Ihrer Versicherung besprechen können."
+  },
+  "kennzahlen": {
+   "titel": "Büro in Zahlen",
+   "werte": "14|Jahre Praxis;2|Gutachter im Team;48|Stunden Zielzeit bis zum Termin"
+  },
+  "faq": {
+   "titel": "Häufige Fragen",
+   "fragen": "Wann lohnt sich ein Gutachten?|Bei größeren Schäden sinnvoll, bei Kleinschäden genügt oft ein Kostenvoranschlag.;Wer trägt die Kosten?|Das hängt vom Einzelfall, wir erklären die Lage, geben aber keine Rechtsberatung.;Brauche ich Fotos vorab?|Ja, Fotos beschleunigen die Einschätzung.;Kommen Sie zum Fahrzeug?|Nach Absprache zur Werkstatt oder an den Standort."
+  },
+  "zitat": {
+   "text": "Die Anfrage war in zwei Minuten erledigt, und das Gutachten war verständlich erklärt.",
+   "autor": "Beispielstimme eines Fahrzeughalters"
+  },
+  "team": {
+   "titel": "Ihre Ansprechpartner",
+   "personen": "Thomas Rieger|Kfz-Sachverständiger|Erstellt Gutachten und berät zur Dokumentation;Nora Siebert|Büroleitung|Koordiniert Termine und Unterlagen"
+  },
+  "oeffnung": {
+   "titel": "Erreichbarkeit",
+   "zeiten": "Mo–Fr|8–17 Uhr;Außentermine|nach Absprache",
+   "adresse": "Gutachterallee 6, 50823 Köln"
+  }
+ },
+ "adminAufgaben": [
+  "Anfragen sichten und Termine vereinbaren",
+  "Gutachten-Status je Fall pflegen",
+  "Leistungsbeschreibungen aktualisieren",
+  "Fotos und Unterlagen sicher ablegen"
+ ],
+ "regeln": [
+  "Anfragen brauchen Kennzeichen und Unfalldatum",
+  "Fotos und Daten werden vertraulich behandelt",
+  "Es erfolgt keine Rechtsberatung"
+ ],
+ "postIdeen": [
+  "Was tun nach einem Unfall? Erste Schritte",
+  "Schaden fotografieren: So geht es richtig",
+  "Wertgutachten: Wann sinnvoll?",
+  "Kostenvoranschlag oder Gutachten?",
+  "Unser Büro stellt sich vor",
+  "Wichtige Unterlagen nach dem Unfall"
+ ],
+ "hashtags": [
+  "kfzgutachter",
+  "unfallgutachten",
+  "schadensgutachten",
+  "fahrzeugbewertung",
+  "sachverstaendiger",
+  "koeln",
+  "unfall"
+ ],
+ "bildmotive": [
+  "Gutachter misst einen Karosserieschaden",
+  "Foto-Dokumentation eines Fahrzeugs",
+  "Schreibtisch mit Unterlagen",
+  "Fahrzeug in der Werkstatt"
+ ],
+ "rechtshinweis": "Keine Rechtsberatung und keine Aussagen zu Kostenübernahme durch Versicherungen, Datenschutz für Kennzeichen und Unfallfotos sowie Impressum mit Sachverständigen-Angaben sind Pflicht."
+}

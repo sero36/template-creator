@@ -1,0 +1,23 @@
+{
+ "id":"physiotherapie","name":"Physiotherapiepraxis","gruppe":"Gesundheit",
+ "erkennung":"physiotherapie|physiotherapeut|krankengymnastik|manuelle therapie|rückenschmerzen|lymphdrainage|massagetherapie|heilmittel",
+ "marke":"Bewegtraum Physio","titel":"Beweglich bleiben, Schritt für Schritt","unter":"Individuelle Physiotherapie mit viel Zeit für Sie. Termine einfach online wählen, Rezept bitte mitbringen.",
+ "links":"Behandlungen;Team;Termin;Kontakt","navButton":"Termin buchen","heroButtons":["Termin buchen","Behandlungsarten"],
+ "akzent":["#0f766e","#3f7d2c"],
+ "features":{"titel":"Therapie, die zu Ihnen passt","items":"Persönlicher Plan|Befund, Ziele und Übungen werden gemeinsam mit Ihnen festgelegt;Eigene Übungen|Sie erhalten Übungen für zu Hause, die zu Ihrem Alltag passen;Viel Zeit|Feste Behandlungszeit ohne Hektik, auch bei Hausbesuch nach Absprache"},
+ "kern":[["termin",{"titel":"Behandlungstermin wählen","button":"Termin anfragen und buchen","hinweis":"Bitte Rezept und Handtuch mitbringen. Absagen bis 24 Stunden vorher kostenlos.","leistungen":"Krankengymnastik|30|0;Manuelle Therapie|30|0;Lymphdrainage|45|0;Klassische Massage|20|0;Befund und Erstgespräch|45|0;Selbstzahler Rückentraining|60|45","tage":"Mo,Di,Mi,Do,Fr","zeiten":"07:30,08:15,09:00,09:45,10:30,11:15,13:30,14:15,15:00,15:45,16:30,17:15"}]],
+ "zusatz":{
+  "ablauf":{"titel":"Ihr Weg in der Praxis","schritte":"Erstgespräch|Wir klären Beschwerden, Ziele und Rezept;Befund|Beweglichkeit und Belastbarkeit werden geprüft;Behandlung|Passende Techniken und Übungen im Wechsel;Selbstständig üben|Programm für zu Hause und Abschlussgespräch"},
+  "team":{"titel":"Ihr Therapieteam","personen":"Anja Brandt|Physiotherapeutin|Schwerpunkt Rücken und Nacken;Tim Kessler|Physiotherapeut|Schwerpunkt Sport und Knie;Lena Hoppe|Praxisassistenz|Organisiert Termine und Rezepte"},
+  "kennzahlen":{"titel":"Praxis in Zahlen","werte":"4|Behandlungsräume;45|Minuten Befundtermin;6|Tage Terminvorlauf im Schnitt"},
+  "faq":{"titel":"Häufige Fragen","fragen":"Brauche ich ein Rezept?|Für Kassenleistungen ja, Selbstzahlerangebote sind ohne Rezept buchbar.;Was soll ich anziehen?|Bequeme Kleidung, in der Sie sich gut bewegen können.;Wie lange dauert eine Behandlung?|Je nach Leistung 20 bis 45 Minuten, die Dauer sehen Sie bei der Buchung.;Machen Sie Hausbesuche?|Auf Anfrage und nach ärztlicher Verordnung im Umkreis der Praxis."},
+  "zitat":{"text":"Die Übungen sind klar erklärt und passen in meinen Arbeitstag.","autor":"Beispielstimme eines Patienten"},
+  "oeffnung":{"titel":"Öffnungszeiten","zeiten":"Mo–Do|7:30–18 Uhr;Fr|7:30–14 Uhr","adresse":"Mühlenweg 8, 30159 Hannover"}
+ },
+ "adminAufgaben":["Termine bestätigen oder verschieben","Behandlungsarten und Dauer pflegen","Therapeuten-Urlaub sperren","Rezept-Hinweise aktualisieren"],
+ "regeln":["Ein Zeitfenster kann nur einmal gebucht werden","Termin braucht Name und Telefonnummer","Absage bis 24 Stunden vorher, sonst kann ein Ausfall berechnet werden"],
+ "postIdeen":["Übung der Woche: Schultern lockern am Schreibtisch","Wir stellen unser Team vor","Was passiert beim Erstbefund","Freie Termine diese Woche","Fünf Minuten Mobilisation am Morgen","Fragen zum Rezept kurz erklärt"],
+ "hashtags":["physiotherapie","physio","bewegung","ruecken","praxisalltag","hannover","gesundheit"],
+ "bildmotive":["Heller Behandlungsraum mit Liege","Therapeutin zeigt eine Übung","Übungsbereich mit Matten und Bändern"],
+ "rechtshinweis":"Heilmittelwerbegesetz beachten: keine Heilversprechen oder Erfolgsgarantien; Impressum, Datenschutz und Berufsbezeichnung angeben."
+}

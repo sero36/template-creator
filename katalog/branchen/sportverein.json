@@ -1,0 +1,25 @@
+{
+ "id":"sportverein","name":"Sportverein","gruppe":"Bildung & Sport",
+ "erkennung":"sportverein|verein|mitgliedschaft|probetraining|jugendabteilung|vereinssport|turnier|trainingszeiten",
+ "marke":"SV Rotbuche 1927","titel":"Bewegung, Gemeinschaft, Spaß","unter":"Fußball, Turnen und Tischtennis für Kinder, Jugendliche und Erwachsene. Komm zum Probetraining und lerne uns kennen.",
+ "links":"Sportarten;Termine;Mitglied werden;Kontakt","navButton":"Probetraining","heroButtons":["Probetraining anfragen","Aktuelles ansehen"],
+ "akzent":["#c2410c","#1c7c3a"],
+ "features":{"titel":"Bei uns kannst du mitmachen","items":"Fußball|Mannschaften von der Bambini- bis zur Seniorenklasse;Turnen|Kinderturnen, Fitness und Gymnastik;Tischtennis|Freizeitgruppe und Ligabetrieb"},
+ "kern":[
+  ["anfrage",{"titel":"Probetraining oder Mitgliedschaft","typ":"Mitgliedschaft / Probetraining","felder":"Name*|text;E-Mail*|email;Telefon|tel;Sportart*|text;Alter oder Geburtsjahr|number;Gewünschter Termin|date;Nachricht|area","button":"Anfrage senden"}]
+ ],
+ "zusatz":{
+  "text":{"titel":"Aktuelles","text":"Hier berichten wir über Spielergebnisse, Turniere, Vereinsfeste und neue Gruppen. Fotos von Kindern zeigen wir nur mit Einwilligung der Eltern."},
+  "oeffnung":{"titel":"Trainingszeiten","zeiten":"Fußball Jugend|Di und Do 17–18:30 Uhr;Kinderturnen|Mi 15:30–16:30 Uhr;Tischtennis|Mo 19–21 Uhr","adresse":"Sportplatz Rotbuchenweg 2, 34117 Kassel"},
+  "preise":{"titel":"Mitgliedsbeiträge (Beispiel)","tarife":"Kinder und Jugend|8 € pro Monat|Bis 17 Jahre, alle Sportarten der Abteilung;Erwachsene|14 € pro Monat|Ab 18 Jahren, eine Abteilung;Familie|22 € pro Monat|Eltern und Kinder im selben Haushalt"},
+  "team":{"titel":"Trainer und Vorstand","personen":"Karsten Beil|Vorsitzender|Leitet den Verein und die Termine;Mia Hoffmann|Jugendtrainerin|Fußball U9 und U11;Bernd Olszewski|Abteilungsleiter|Tischtennis"},
+  "faq":{"titel":"Häufige Fragen","fragen":"Kann ich erst mal ausprobieren?|Ja, Probetraining ist kostenlos und unverbindlich.;Brauche ich Ausrüstung?|Sportkleidung reicht für den Anfang. Leihbälle stellt der Verein.;Wie kann ich kündigen?|Zum Jahresende laut Satzung, wir helfen bei Fragen.;Gibt es Unterstützung für Familien?|Bei Bedarf sprechen wir Ermäßigungen an."},
+  "ablauf":{"titel":"So wirst du Mitglied","schritte":"Anfrage|Sportart und Wunschtermin nennen;Probetraining|Mitmachen und Trainer kennenlernen;Anmeldung|Formular und Beitrag klären;Dabeisein|Training, Spiele und Vereinsleben"}
+ },
+ "adminAufgaben":["Probetrainings-Anfragen den Trainern zuordnen","Aktuelles und Spielberichte veröffentlichen","Trainingszeiten und Termine pflegen","Beiträge und Abteilungen aktualisieren"],
+ "regeln":["Anfrage braucht Name und Kontakt","Bei Minderjährigen Einwilligung der Eltern","Fotos nur mit Einwilligung zeigen"],
+ "postIdeen":["Spielbericht vom Wochenende","Neue Kindergruppe startet im Herbst","Probetraining ohne Anmeldung am Samstag","Wir stellen unsere Trainerin vor","Vereinsfest: Das Programm im Überblick","Danke an alle Helfer des Turniers"],
+ "hashtags":["sportverein","fussball","kinderturnen","tischtennis","probetraining","kassel"],
+ "bildmotive":["Jugendmannschaft jubelt auf dem Platz","Kinderturnen in der Halle","Tischtennisplatten mit Spielern","Vereinsheim am Abend"],
+ "rechtshinweis":"Impressum, Datenschutz und Einwilligung der Eltern bei Fotos von Kindern beachten; Beiträge und Kündigung nach Vereinssatzung; Übungsleiter mit erweitertem Führungszeugnis."
+}

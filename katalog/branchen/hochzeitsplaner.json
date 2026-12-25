@@ -1,0 +1,26 @@
+{
+ "id":"hochzeitsplaner","name":"Hochzeitsplanung","gruppe":"Freizeit & Reisen",
+ "erkennung":"hochzeitsplaner|hochzeitsplanung|hochzeit|trauung|weddingplanner|brautpaar|freie trauung|polterabend",
+ "marke":"Zwei Ringe Hochzeitsplanung","titel":"Euer Tag, entspannt geplant","unter":"Wir begleiten euch von der ersten Idee bis zum letzten Tanz. Lernt uns in einem unverbindlichen Kennenlerngespräch kennen.",
+ "links":"Pakete;Ablauf;Kennenlernen;Kontakt","navButton":"Kennenlernen anfragen","heroButtons":["Kennenlernen anfragen","Pakete ansehen"],
+ "akzent":["#a8476b","#7a5a8a"],
+ "features":{"titel":"Was wir für euch übernehmen","items":"Konzept|Stil, Farben und Ablauf passend zu euch beiden;Dienstleister|Location, Catering, Musik und Blumen sorgfältig abgestimmt;Hochzeitstag|Wir koordinieren vor Ort, damit ihr einfach feiern könnt"},
+ "kern":[
+  ["anfrage",{"titel":"Kennenlerngespräch anfragen","typ":"Hochzeits-Kennenlernen","felder":"Namen des Brautpaars*|text;E-Mail*|email;Telefon|tel;Wunschdatum|date;Gästezahl|number;Location bereits gefunden?|text;Pakete oder Wünsche|area","button":"Anfrage senden"}],
+  ["termin",{"titel":"Kennenlerngespräch buchen","button":"Gespräch verbindlich buchen","hinweis":"Das Kennenlernen ist kostenfrei und unverbindlich. Gerne auch per Video.","leistungen":"Kennenlernen (Video)|45|0;Kennenlernen im Büro|60|0;Locationbesichtigung|90|0","tage":"Di,Mi,Do,Sa","zeiten":"10:00,11:30,14:00,15:30,17:00"}]
+ ],
+ "zusatz":{
+  "preise":{"titel":"Unsere Pakete","tarife":"Tagesbegleitung|ab 890 €|Koordination am Hochzeitstag und Zeitplan;Teilplanung|ab 1.900 €|Dienstleister, Konzept und Abstimmung;Komplettplanung|ab 3.900 €|Von der Idee bis zum Hochzeitstag"},
+  "ablauf":{"titel":"So planen wir gemeinsam","schritte":"Kennenlernen|Wünsche und Budget besprechen;Konzept|Stil, Ablauf und Dienstleister;Feinplanung|Zeitplan, Ablauf und Absprachen;Hochzeitstag|Wir sind vor Ort und halten alles zusammen"},
+  "team":{"titel":"Euer Planungsteam","personen":"Johanna Pfeiffer|Hochzeitsplanerin|Konzept und Gesamtleitung;Tim Albrecht|Koordination|Dienstleister und Ablauf am Tag"},
+  "faq":{"titel":"Häufige Fragen","fragen":"Wann sollten wir mit der Planung beginnen?|Am besten zehn bis zwölf Monate vorher, kurzfristiger geht nach Absprache.;Planen Sie auch kleine Hochzeiten?|Ja, auch kleine Feiern im Familienkreis.;Haben wir Mitspracherecht?|Natürlich, alle Entscheidungen treffen wir gemeinsam.;Wie wird abgerechnet?|Pakete haben feste Preise, Dienstleister werden transparent weitergegeben."},
+  "zitat":{"text":"Wir haben den Tag wirklich genossen, weil sich jemand um alles gekümmert hat.","autor":"Beispielstimme eines Brautpaars"},
+  "text":{"titel":"Über uns","text":"Zwei Ringe ist ein kleines Planungsbüro aus Freiburg. Wir arbeiten mit wenigen Paaren pro Jahr, damit jede Hochzeit individuell bleibt."}
+ },
+ "adminAufgaben":["Anfragen nach Wunschdatum sortieren","Kennenlerntermine bestätigen","Pakete und Preise pflegen","Dienstleisterliste aktualisieren"],
+ "regeln":["Ein Termin kann nur einmal gebucht werden","Anfrage braucht Namen und Kontakt","Wunschdatum nicht in der Vergangenheit"],
+ "postIdeen":["Checkliste: die ersten Schritte der Planung","Trend 2027: Hochzeit im kleinen Kreis","Wie ein Zeitplan den Hochzeitstag entspannt","Wir stellen unser Team vor","Tischdeko in Salbei und Creme","Was kostet eine Hochzeit? Eine Orientierung"],
+ "hashtags":["hochzeit","hochzeitsplanung","weddingplanner","brautpaar","freiburg","heiraten"],
+ "bildmotive":["Festlich gedeckte Hochzeitstafel","Brautpaar im Gegenlicht","Blumenbogen für die freie Trauung","Planerin mit Ablaufplan"],
+ "rechtshinweis":"Impressum und Datenschutz Pflicht; bei Brautpaar-Fotos Einwilligung der Abgebildeten einholen; Verträge mit Dienstleistern klar von der Planungsleistung trennen."
+}

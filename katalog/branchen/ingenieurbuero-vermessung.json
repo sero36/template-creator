@@ -1,0 +1,25 @@
+{
+ "id":"ingenieurbuero-vermessung","name":"Ingenieurbüro für Vermessung","gruppe":"Technik",
+ "erkennung":"vermessung|vermessungsbüro|vermessungsingenieur|grenzfeststellung|lageplan|gebäudeeinmessung|absteckung|geländeaufnahme",
+ "marke":"Messwerk Tiefenbach","titel":"Genaue Daten für sichere Bauprojekte","unter":"Lagepläne, Absteckungen und Geländeaufnahmen für Bauherren, Architekten und Gemeinden. Auftrag mit Frist einfach anfragen.",
+ "links":"Leistungen;Ablauf;Auftrag;Kontakt","navButton":"Auftrag anfragen","heroButtons":["Auftrag anfragen","Leistungen ansehen"],
+ "akzent":["#0f766e","#8a6d00"],
+ "features":{"titel":"Leistungen im Überblick","items":"Lageplan|Amtlicher und qualifizierter Lageplan für Bauanträge;Absteckung|Gebäude und Grenzen im Gelände markiert;Geländeaufnahme|Höhenmodell und Bestandsaufnahme per Tachymeter und Drohne;Gebäudeeinmessung|Einmessung nach Fertigstellung für das Kataster;Bauüberwachung|Kontrollmessungen während der Bauphase;Grenzfeststellung|Klärung von Grenzverläufen in Abstimmung mit der Behörde"},
+ "kern":[
+  ["anfrage",{"titel":"Vermessungsauftrag anfragen","typ":"Vermessungsauftrag","felder":"Name*|text;E-Mail*|email;Telefon|tel;Grundstück (Adresse oder Flurstück)*|text;Leistung*|text;Gewünschte Frist|date;Pläne oder Bescheide|datei;Hinweise|area","button":"Auftrag anfragen"}],
+  ["katalog",{"titel":"Leistungsübersicht","modus":"anzeige","items":"Qualifizierter Lageplan|Bauantrag|0|Für Neubau und Anbau, mit Gebäudeeinzeichnung;Gebäudeabsteckung|Bau|0|Grob- und Feinabsteckung mit Protokoll;Geländeaufnahme|Planung|0|Höhenpunkte, Böschungen und Bestand;Gebäudeeinmessung|Kataster|0|Nach Fertigstellung, an das Katasteramt;Grenzvermessung|Grundstück|0|Feststellung nach Rücksprache mit der Behörde"}]
+ ],
+ "zusatz":{
+  "ablauf":{"titel":"Vom Auftrag zum Plan","schritte":"Anfrage|Grundstück, Leistung und Frist angeben;Angebot|Festpreis oder Aufwandsschätzung vorab;Messung|Termin vor Ort, Anwesenheit nach Bedarf;Ergebnis|Plan und Daten digital und auf Wunsch gedruckt"},
+  "kennzahlen":{"titel":"Beispiel-Eckdaten","werte":"18|Jahre Vermessungspraxis;5|Werktage typische Bearbeitungszeit;2|Messtrupps"},
+  "team":{"titel":"Das Messteam","personen":"Ingo Tiefenbach|Vermessungsingenieur|Bauvermessung und Lagepläne;Selina Rauch|Technikerin|Geländeaufnahme und Drohnenflug"},
+  "faq":{"titel":"Häufige Fragen","fragen":"Was kostet ein Lageplan?|Das hängt von Grundstück und Umfang ab, wir erstellen ein Angebot.;Wie schnell bekomme ich einen Termin?|Meist innerhalb weniger Wochen, bei dringenden Fristen sprechen Sie uns an.;Muss ich bei der Messung dabei sein?|Nur bei Grenzfragen oder wenn der Zugang zum Grundstück nötig ist.;Welche Unterlagen brauche ich?|Adresse oder Flurstück, Bauzeichnungen und vorhandene Pläne."},
+  "oeffnung":{"titel":"Bürozeiten","zeiten":"Mo–Do|7:30–16:30 Uhr;Fr|7:30–12:30 Uhr;Außentermine|nach Vereinbarung","adresse":"Industrieweg 4, 99084 Erfurt"}
+ },
+ "adminAufgaben":["Aufträge nach Frist sortieren","Messtermine und Einsatzplanung festlegen","Angebote versenden","Leistungsübersicht pflegen"],
+ "regeln":["Anfrage braucht Grundstück, Leistung und Kontakt","Frist darf nicht in der Vergangenheit liegen","Hochgeladene Pläne nur intern sichtbar"],
+ "postIdeen":["Wofür braucht man einen qualifizierten Lageplan?","Einblick: Absteckung eines Neubaus","So läuft eine Geländeaufnahme mit Drohne ab","Fünf Fragen vor dem Bauantrag","Wir stellen das Messteam vor","Warum Gebäudeeinmessung Pflicht ist"],
+ "hashtags":["vermessung","vermessungsbuero","lageplan","bauvermessung","absteckung","erfurt"],
+ "bildmotive":["Tachymeter auf Stativ am Baugrundstück","Vermesser bei der Absteckung","Lageplan auf Schreibtisch","Drohne über Baugelände"],
+ "rechtshinweis":"Vermessungs- und Katastergesetze des Landes beachten: hoheitliche Vermessungen nur durch Berechtigte; Impressum mit Berufsangabe und Datenschutz Pflicht."
+}

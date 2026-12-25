@@ -1,0 +1,35 @@
+const {chromium}=require('playwright');const path=require('path'),fs=require('fs');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1400,height:900}});
+const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>m.type()==='error'&&!/ERR_|Failed to load/.test(m.text())&&errs.push(m.text()));
+await p.goto('file://'+path.join(__dirname,'index.html'));
+const r=[];const ok=(n,c)=>r.push((c?'OK     ':'FEHLER ')+n);
+await p.click('.chip[data-t=hero]');ok('Klick fügt Baustein hinzu',await p.locator('.blk').count()===1);
+await p.fill('#kiIn','Landingpage für ein Café mit FAQ');await p.click('#kiGo');await p.waitForTimeout(200);
+ok('Regel-KI baut Gastronomie-Seite mit Katalog + Formular',await p.locator('.blk .item').count()>=4&&await p.locator('.blk form[data-fc=anfrage]').count()===1);
+const n1=await p.locator('.blk').count();
+await p.evaluate(()=>document.querySelector('#undo').click());ok('Undo',await p.locator('.blk').count()===1);
+await p.evaluate(()=>document.querySelector('#redo').click());ok('Redo',await p.locator('.blk').count()===n1);
+const v=await p.evaluate(()=>TC.validate({blocks:[['script',{}],['text',{text:'x',evil:'y'}],'x']}));
+ok('Validierung verwirft Unbekanntes',v.length===1&&!('evil' in v[0][1]));
+// Import
+const html=fs.readFileSync(path.join(__dirname,'testdaten/beispiel_cafe.html'),'utf8');
+const a=await p.evaluate(h=>TC.analyze(h,'https://cafe-morgenrot.example'),html);
+ok('Typ erkannt: Gastronomie ('+a.typ+')',a.typ==='Gastronomie');
+ok('Name erkannt ('+a.name+')',a.name==='Café Morgenrot');
+ok('Logo mit Basis-URL aufgelöst ('+a.logo+')',a.logo==='https://cafe-morgenrot.example/img/logo.png');
+ok('3 Features, Zitat, Navigation',a.feats.length===3&&a.quote&&a.nav.length===4);
+await p.evaluate(h=>TC.runImport(h,'https://cafe-morgenrot.example'),html);
+ok('Import ersetzt Dokument (Logo-Bild im Nav)',await p.locator('.nav img.logo').count()===1);
+ok('Originaltext in Hero',(await p.locator('.hero h1').innerText()).includes('Kaffee mit Charakter'));
+// Sicherheit
+const bad=await p.evaluate(()=>{TC.add('nav',{logo:'javascript:alert(1)'});return document.querySelectorAll('.nav img[src^="javascript"]').length});
+ok('javascript:-Logo wird nicht gerendert',bad===0);
+await p.screenshot({path:'screenshot_desktop.png'});
+await p.click('[data-w=handy]');await p.waitForTimeout(450);
+const w=await p.evaluate(()=>document.querySelector('.nav .burger').offsetParent!==null&&document.querySelector('.nav .lk').offsetParent===null);
+ok('Handy: Burger-Menü statt Linkleiste (Container-Query)',w);
+const g=await p.evaluate(()=>getComputedStyle(document.querySelector('.grid3')).gridTemplateColumns.split(' ').length);
+ok('Handy: Features einspaltig',g===1);
+await p.screenshot({path:'screenshot_handy.png'});
+const ex=await p.evaluate(()=>TC.exportHtml());ok('Export enthält Seite + Container-Query',ex.includes('@container')&&ex.includes('Kaffee mit Charakter')&&!ex.includes('class="tools"'));
+ok('keine JS-Fehler',errs.length===0);console.log(r.join('\n'),errs.join('\n'));await b.close()})();

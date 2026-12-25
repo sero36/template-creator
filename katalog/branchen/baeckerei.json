@@ -1,0 +1,23 @@
+{
+ "id":"baeckerei","name":"Bäckerei","gruppe":"Gastronomie",
+ "erkennung":"bäckerei|backstube|brötchen|vollkornbrot|sauerteig|konditorei|vorbestellung|torten",
+ "marke":"Backstube Kornblume","titel":"Brot, das noch nach Backstube duftet","unter":"Handwerklich gebacken, mit langer Teigruhe und regionalem Mehl. Bestelle vor und hole frisch ab.",
+ "links":"Sortiment;Vorbestellen;Backstube;Kontakt","navButton":"Vorbestellen","heroButtons":["Jetzt vorbestellen","Sortiment ansehen"],
+ "akzent":["#a16207","#b4532a"],
+ "features":{"titel":"Handwerk, das man schmeckt","items":"Lange Teigruhe|Unsere Brote ruhen bis zu 24 Stunden für Aroma und Bekömmlichkeit;Regionales Mehl|Getreide von Höfen aus der Umgebung;Frisch zum Frühstück|Brötchen ab sechs Uhr, auf Wunsch zur Abholzeit gebacken"},
+ "kern":[["katalog",{"titel":"Unser Sortiment","modus":"anzeige","items":"Landbrot 1 kg|Brot|4,90|Roggenmischbrot mit knuspriger Kruste;Dinkelvollkornbrot|Brot|5,40|Saftig, mit Sonnenblumenkernen;Sauerteig-Baguette|Brot|2,90|Luftig mit grober Porung;Laugenbrezel|Kleingebäck|1,40|Frisch mit grobem Salz;Käse-Körner-Brötchen|Brötchen|1,20|Mit Emmentaler und Saaten;Butter-Croissant|Feingebäck|1,90|Blättrig und mit echter Butter;Erdbeer-Sahnetorte|Torten|3,80|Pro Stück, ganze Torten auf Bestellung"}],["anfrage",{"titel":"Vorbestellung zur Abholung","typ":"Vorbestellung","felder":"Name*|text;Telefon*|tel;E-Mail|email;Abholdatum*|date;Abholzeit*|time;Bestellung*|area","button":"Vorbestellung senden"}]],
+ "zusatz":{
+  "ablauf":{"titel":"So funktioniert die Vorbestellung","schritte":"Auswählen|Brot, Brötchen oder Torte notieren;Abholzeit nennen|Bis 17 Uhr am Vortag;Bestätigung|Wir melden uns per Telefon oder Mail;Abholen|Alles frisch verpackt im Laden"},
+  "team":{"titel":"Unser Backteam","personen":"Heiko Brandt|Bäckermeister|Pflegt seit Jahren denselben Natursauerteig;Selina Voigt|Konditorin|Gestaltet Torten für Geburtstage und Feste"},
+  "kennzahlen":{"titel":"Backstube in Zahlen","werte":"4|Uhr morgens beginnt der Tag;25|Brotsorten im Wechsel;3|Generationen Familienbetrieb"},
+  "faq":{"titel":"Häufige Fragen","fragen":"Bis wann muss ich vorbestellen?|Bis 17 Uhr am Vortag, für Torten bitte zwei Tage vorher.;Gibt es glutenfreie Produkte?|Nein, unsere Backstube verarbeitet täglich Weizen, deshalb können wir sie nicht ausschließen.;Kann ich Torten individuell bestellen?|Ja, Wünsche zu Größe und Beschriftung kannst du im Bestellfeld angeben.;Bietet ihr Lieferung an?|Aktuell nur Abholung im Laden."},
+  "zitat":{"text":"Die Brötchen sind morgens noch warm und halten ewig frisch.","autor":"Beispielstimme eines Kunden"},
+  "oeffnung":{"titel":"Öffnungszeiten","zeiten":"Mo–Fr|6–18 Uhr;Sa|6–13 Uhr;So|7–11 Uhr","adresse":"Mühlweg 3, 97070 Würzburg"}
+ },
+ "adminAufgaben":["Vorbestellungen nach Abholtag prüfen","Tagessortiment und Preise pflegen","Torten-Wünsche bestätigen","Feiertage und Betriebsferien eintragen"],
+ "regeln":["Vorbestellung braucht Abholdatum und Telefonnummer","Abholzeit nur innerhalb der Öffnungszeiten","Torten brauchen zwei Tage Vorlauf","Allergenhinweise liegen im Laden aus"],
+ "postIdeen":["Brot des Tages frisch aus dem Ofen","Blick in die Backstube um vier Uhr","Neu: saisonale Kürbiskernbrötchen","Torten für dein Fest jetzt vorbestellen","Was macht guten Sauerteig aus","Unser Team stellt sich vor"],
+ "hashtags":["baeckerei","brot","handwerk","sauerteig","brötchen","wuerzburg","backstube"],
+ "bildmotive":["Frische Brote in einem Holzregal","Bäcker formt Teigling von Hand","Schaufenster mit Gebäck und Torten","Croissants auf dem Blech"],
+ "rechtshinweis":"Allergene bei loser Ware kennzeichnen (LMIV), Preisangaben inklusive Mehrwertsteuer; Impressum und Datenschutz Pflicht."
+}

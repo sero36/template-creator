@@ -1,0 +1,25 @@
+{
+ "id":"it-service","name":"IT-Service","gruppe":"Technik",
+ "erkennung":"it-service|it-dienstleister|computerhilfe|netzwerk|wartungsvertrag|datensicherung|systemhaus|fernwartung",
+ "marke":"Bytekern IT-Service","titel":"IT, die einfach läuft","unter":"Support, Wartung und Datensicherung für Büros und kleine Betriebe. Anfrage senden oder Wartungsvertrag vergleichen.",
+ "links":"Leistungen;Wartung;Anfrage;Kontakt","navButton":"Support anfragen","heroButtons":["Support anfragen","Wartungspakete"],
+ "akzent":["#0b6b8a","#4d7326"],
+ "features":{"titel":"Unsere Leistungen","items":"Support|Hilfe bei Störungen per Fernwartung oder vor Ort;Wartung|Updates, Sicherungen und Überwachung nach Plan;Netzwerk|WLAN, Server und Arbeitsplätze sauber eingerichtet;Datensicherung|Backups prüfen, wiederherstellen und dokumentieren;Neuanschaffung|Geräte beraten, einrichten und übergeben;Sicherheit|Updates, Rechte und Schulung für das Team"},
+ "kern":[
+  ["anfrage",{"titel":"Support oder Wartung anfragen","typ":"Support / Wartung","felder":"Name*|text;E-Mail*|email;Telefon*|tel;Firma|text;Anliegen*|text;Dringlichkeit|text;Beschreibung|area;Screenshot (optional)|datei","button":"Anfrage senden"}]
+ ],
+ "zusatz":{
+  "preise":{"titel":"Wartungspakete","tarife":"Basis|79 € / Monat|Updates, Backup-Kontrolle und Fernwartung bis 2 Stunden;Business|169 € / Monat|Monitoring, Support mit Reaktionszeit und 5 Stunden;Rundum|ab 349 € / Monat|Priorisierung, Vor-Ort-Einsätze und Dokumentation"},
+  "ablauf":{"titel":"So läuft Support","schritte":"Meldung|Anfrage über Formular oder Telefon;Einschätzung|Wir melden uns mit Vorschlag und Zeitrahmen;Behebung|Fernwartung oder Einsatz vor Ort;Dokumentation|Sie erhalten eine kurze Zusammenfassung"},
+  "kennzahlen":{"titel":"Beispiel-Eckdaten","werte":"4|Stunden Reaktionszeit im Business-Paket;12|Jahre IT-Praxis;40|betreute Betriebe"},
+  "faq":{"titel":"Häufige Fragen","fragen":"Wie schnell reagieren Sie?|Je nach Paket innerhalb weniger Stunden an Werktagen.;Arbeiten Sie per Fernwartung?|Ja, mit Ihrer Zustimmung und über gesicherte Verbindungen.;Kann ich den Vertrag kündigen?|Ja, Wartungspakete sind monatlich zum Monatsende kündbar.;Prüfen Sie unsere Datensicherung?|Ja, wir testen regelmäßig, ob sich Daten wirklich zurückspielen lassen."},
+  "team":{"titel":"Ihre Techniker","personen":"Dennis Hartmann|Systemadministrator|Server und Netzwerk;Jule Sandberg|Support|Anwenderhilfe und Fernwartung"},
+  "oeffnung":{"titel":"Support-Zeiten","zeiten":"Mo–Fr|8–17 Uhr;Notfall|nach Wartungsvertrag","adresse":"Werftstraße 9, 24103 Kiel"}
+ },
+ "adminAufgaben":["Supportanfragen nach Dringlichkeit sortieren","Wartungsverträge verwalten","Pakete und Preise pflegen","Support-Zeiten und Urlaub eintragen"],
+ "regeln":["Anfrage braucht Name, Telefon und E-Mail","Notfälle werden bevorzugt beantwortet","Fernwartung nur mit Zustimmung des Kunden"],
+ "postIdeen":["Passwort-Tipp: Warum ein Manager hilft","Backup-Test: Wann haben Sie zuletzt wiederhergestellt?","Updates: Warum Sie nicht warten sollten","Drei Zeichen für eine Phishing-Mail","Wir stellen das Team vor","Neu: Wartungspaket für kleine Büros"],
+ "hashtags":["itservice","itsupport","wartung","datensicherung","netzwerk","kiel"],
+ "bildmotive":["Techniker am Serverschrank","Support-Arbeitsplatz mit Headset","Router und Netzwerkkabel ordentlich verlegt"],
+ "rechtshinweis":"Datenschutz (Auftragsverarbeitung nach Art. 28 DSGVO) und Verschwiegenheit regeln; Impressum Pflicht; Preise für Verbraucher inkl. Umsatzsteuer, für Unternehmen netto kennzeichnen."
+}

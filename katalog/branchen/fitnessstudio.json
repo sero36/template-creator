@@ -1,0 +1,23 @@
+{
+ "id":"fitnessstudio","name":"Fitnessstudio","gruppe":"Bildung & Sport",
+ "erkennung":"fitnessstudio|probetraining|mitgliedschaft|krafttraining|gruppenkurse|personaltraining|trainingsplan|kraftraum",
+ "marke":"Eisenwerk Training","titel":"Training, das zu dir passt","unter":"Geräte, Kurse und Betreuung auf einer Fläche. Starte mit einem kostenlosen Probetraining.",
+ "links":"Training;Preise;Probetraining;Kontakt","navButton":"Probetraining","heroButtons":["Probetraining anfragen","Preise ansehen"],
+ "akzent":["#c2410c","#c0392b"],
+ "features":{"titel":"Das bekommst du","items":"Betreuung|Trainer erstellen mit dir einen Plan nach deinem Ziel;Kurse inklusive|Von Zirkeltraining bis Rückenfit im Preis enthalten;Flexible Zeiten|Lange Öffnung unter der Woche, auch am Wochenende"},
+ "kern":[["anfrage",{"titel":"Probetraining anfragen","typ":"Probetraining","felder":"Name*|text;E-Mail*|email;Telefon|tel;Wunschtermin*|date;Uhrzeit|time;Trainingsziel|area;Vorerkrankungen oder Hinweise|area","button":"Probetraining anfragen"}],["katalog",{"titel":"Mitgliedschaften","modus":"anzeige","items":"Flex Monatsvertrag|Mitgliedschaft|44,90|Monatlich kündbar, alle Geräte und Kurse;Standard 12 Monate|Mitgliedschaft|34,90|Alle Geräte und Kurse, Laufzeit zwölf Monate;Premium 12 Monate|Mitgliedschaft|49,90|Inklusive Sauna und Getränkeflat;Student und Azubi|Mitgliedschaft|29,90|Mit gültigem Nachweis, Laufzeit zwölf Monate;Zehnerkarte|Einzelkarte|79,00|Zehn Besuche, ein Jahr gültig;Personal Training|Zusatz|55,00|Pro Einheit à 60 Minuten"}]],
+ "zusatz":{
+  "ablauf":{"titel":"Dein Start","schritte":"Probetraining anfragen|Termin und Ziel angeben;Einführung|Rundgang und erste Übungen mit dem Trainer;Plan erstellen|Ziele, Zeit und Level festlegen;Dranbleiben|Check nach vier Wochen"},
+  "team":{"titel":"Deine Trainer","personen":"Dennis Kühn|Studioleiter|Trainiert seit über zehn Jahren Kraft und Mobilität;Nadine Albrecht|Trainerin|Leitet Zirkel- und Rückenkurse"},
+  "kennzahlen":{"titel":"Studio in Zahlen","werte":"900|Quadratmeter Trainingsfläche;35|Kurse pro Woche;18|Stunden täglich geöffnet"},
+  "preise":{"titel":"Beliebte Tarife","tarife":"Flex|44,90 € mtl.|Monatlich kündbar;Standard|34,90 € mtl.|Zwölf Monate Laufzeit;Student und Azubi|29,90 € mtl.|Mit Nachweis"},
+  "faq":{"titel":"Häufige Fragen","fragen":"Ist das Probetraining kostenlos?|Ja, einmalig und ohne Verpflichtung.;Wie kündige ich?|Schriftlich oder im Mitgliederbereich, die Fristen stehen im Vertrag.;Brauche ich Vorkenntnisse?|Nein, wir starten bei deinem Stand.;Gibt es Duschen und Schließfächer?|Ja, beides im Umkleidebereich."},
+  "oeffnung":{"titel":"Öffnungszeiten","zeiten":"Mo–Fr|6–23 Uhr;Sa–So|9–20 Uhr","adresse":"Industrieweg 40, 44137 Dortmund"}
+ },
+ "adminAufgaben":["Probetrainings bestätigen","Kursplan pflegen","Tarife und Aktionen anpassen","Neue Mitgliedsanfragen nachfassen"],
+ "regeln":["Probetraining braucht Name und Kontakt","Pro Person nur ein kostenloses Probetraining","Gesundheitshinweise werden vertraulich behandelt"],
+ "postIdeen":["Übung der Woche mit Technik-Tipp","Neuer Kursplan ab Montag","Wir stellen unser Trainerteam vor","Probetraining: So läuft es ab","Trainingsplan für Einsteiger","Mitglieder-Erfolgsgeschichte als Beispiel"],
+ "hashtags":["fitnessstudio","training","krafttraining","probetraining","fitness","dortmund","gruppenkurse"],
+ "bildmotive":["Trainer erklärt Übung an der Hantelbank","Geräteraum mit natürlichem Licht","Gruppenkurs im Studio","Mitglied beim Training an der Kabelzug-Station"],
+ "rechtshinweis":"Vertragsbedingungen, Laufzeit und Kündigung klar nennen (Kündigungsbutton), keine Heil- oder Abnehmversprechen; Impressum und Datenschutz Pflicht."
+}

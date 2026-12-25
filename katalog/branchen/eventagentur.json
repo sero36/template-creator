@@ -1,0 +1,25 @@
+{
+ "id":"eventagentur","name":"Eventagentur","gruppe":"Freizeit & Reisen",
+ "erkennung":"eventagentur|veranstaltung|firmenfeier|firmenevent|eventplanung|sommerfest|catering|eventtechnik",
+ "marke":"Kulisse Events","titel":"Events, an die man sich gern erinnert","unter":"Planung und Durchführung von Firmenfeiern, Jubiläen und Messeauftritten. Schildern Sie Anlass, Datum und Gästezahl.",
+ "links":"Formate;Ablauf;Eventanfrage;Kontakt","navButton":"Event anfragen","heroButtons":["Event anfragen","Unsere Formate"],
+ "akzent":["#c0286e","#b3441c"],
+ "features":{"titel":"Unsere Formate","items":"Firmenfeier|Sommerfest, Weihnachtsfeier und Jubiläum mit Programm;Tagung|Raum, Technik und Verpflegung für Workshops und Meetings;Messeauftritt|Standkonzept, Aufbau und Betreuung vor Ort"},
+ "kern":[
+  ["anfrage",{"titel":"Event anfragen","typ":"Eventanfrage","felder":"Name*|text;E-Mail*|email;Telefon|tel;Anlass*|text;Datum*|date;Gästezahl*|number;Ort oder Region|text;Budgetrahmen|text;Ihre Ideen|area","button":"Anfrage senden"}]
+ ],
+ "zusatz":{
+  "ablauf":{"titel":"So entsteht Ihr Event","schritte":"Briefing|Anlass, Ziel und Rahmen klären;Konzept|Ideen, Ablauf und Kosten im Überblick;Umsetzung|Wir koordinieren Dienstleister und Technik;Eventtag|Ansprechpartner vor Ort bis zum Abbau"},
+  "kennzahlen":{"titel":"Beispiel-Eckdaten","werte":"10|Jahre Eventpraxis;20|bis 800 Gäste planbar;48|Stunden bis zum ersten Konzeptentwurf"},
+  "team":{"titel":"Das Planungsteam","personen":"Mara Eichner|Projektleitung|Konzept und Budget;Jonas Thielen|Technik und Produktion|Licht, Ton und Bühne;Leyla Arslan|Gästebetreuung|Einladungen und Zeitplan"},
+  "faq":{"titel":"Häufige Fragen","fragen":"Ab welcher Gästezahl planen Sie?|Schon ab etwa 20 Personen, nach oben je nach Ort bis in die Hunderte.;Wie früh sollte ich anfragen?|Je früher, desto besser. Für größere Feiern empfehlen wir einige Monate Vorlauf.;Wie wird abgerechnet?|Sie erhalten ein Angebot mit Positionen vorab.;Übernehmen Sie Catering?|Wir vermitteln geeignete Partner und stimmen alles ab."},
+  "zitat":{"text":"Der Abend lief ohne Hektik, und wir konnten selbst mitfeiern.","autor":"Beispielstimme einer Geschäftsführerin"},
+  "preise":{"titel":"Orientierung zum Aufwand","tarife":"Konzeptgespräch|0 €|Erstes Briefing, unverbindlich;Planungspaket|ab 1.200 €|Konzept, Ablaufplan und Dienstleisterabstimmung;Komplettorganisation|nach Angebot|Planung und Durchführung bis zum Abbau"}
+ },
+ "adminAufgaben":["Anfragen nach Datum und Gästezahl prüfen","Angebote erstellen","Termine für Briefings legen","Partnerliste pflegen"],
+ "regeln":["Anfrage braucht Anlass, Datum und Gästezahl","Gästezahl muss eine positive Zahl sein","Angebote sind unverbindlich bis zur schriftlichen Bestätigung"],
+ "postIdeen":["Sommerfest planen: die Checkliste","Behind the Scenes: Aufbau einer Bühne","Warum ein Zeitplan den Abend rettet","Ideen für eine kleine Firmenfeier","Wir stellen das Team vor","Rückblick: Ein Jubiläum in der alten Halle"],
+ "hashtags":["eventagentur","firmenfeier","eventplanung","veranstaltung","sommerfest","teamevent"],
+ "bildmotive":["Festlich beleuchteter Saal","Team beim Aufbau der Bühne","Gäste an Stehtischen im Abendlicht","Ablaufplan auf Klemmbrett"],
+ "rechtshinweis":"Veranstaltungsrecht (Genehmigung, Sicherheitskonzept, GEMA, Jugendschutz) beachten; Verträge mit Dienstleistern klären; Impressum und Datenschutz Pflicht."
+}

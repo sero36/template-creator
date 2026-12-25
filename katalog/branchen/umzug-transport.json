@@ -1,0 +1,96 @@
+{
+ "id": "umzug-transport",
+ "name": "Umzug und Transport",
+ "gruppe": "Dienstleistung",
+ "erkennung": "umzug|umzugsunternehmen|transport|möbeltransport|entrümpelung|möbelmontage|halteverbot|umzugshelfer",
+ "marke": "Trageteam Berger",
+ "titel": "Umziehen ohne Stress",
+ "unter": "Nennen Sie Etagen, Datum und Menge. Wir senden ein Angebot mit Ablauf und Team.",
+ "links": "Leistungen;Angebot;Ablauf;Kontakt",
+ "navButton": "Angebot anfragen",
+ "heroButtons": [
+  "Angebot anfragen",
+  "Leistungen ansehen"
+ ],
+ "akzent": [
+  "#8a4fd3",
+  "#a9468f"
+ ],
+ "features": {
+  "titel": "Unsere Leistungen",
+  "items": "Privatumzug|Von der Wohnung bis zum Haus, mit Verpackung auf Wunsch;Firmenumzug|Büros und Praxen mit Planung außerhalb der Geschäftszeiten;Möbelmontage|Abbau und Aufbau, damit alles am neuen Ort passt"
+ },
+ "kern": [
+  [
+   "anfrage",
+   {
+    "titel": "Umzug anfragen",
+    "typ": "umzug",
+    "felder": "Name*|text;E-Mail*|email;Telefon|tel;Auszugsadresse*|text;Etage und Aufzug (Auszug)|text;Einzugsadresse*|text;Etage und Aufzug (Einzug)|text;Umzugsdatum*|date;Menge oder Wohnungsgröße|text",
+    "button": "Angebot anfordern"
+   }
+  ]
+ ],
+ "zusatz": {
+  "ablauf": {
+   "titel": "Ihr Umzug in vier Schritten",
+   "schritte": "Angebot|Adressen, Etagen und Datum nennen;Planung|Team, Fahrzeug und Zeitfenster;Umzugstag|Verpacken, Tragen, Transport;Übergabe|Aufbau und Kontrolle zusammen"
+  },
+  "kennzahlen": {
+   "titel": "Team in Zahlen",
+   "werte": "8|Jahre im Umzug;3|Transporter;4|Mitarbeitende pro Umzug"
+  },
+  "preise": {
+   "titel": "Orientierung nach Umfang",
+   "tarife": "Kleinumzug|ab 390 €|Bis zu 3 Zimmer, Etage ohne Aufzug möglich;Mittlerer Umzug|ab 790 €|4 bis 5 Zimmer, Team mit Fahrzeug;Möbelmontage|ab 60 €|Pro Stunde und Monteur"
+  },
+  "faq": {
+   "titel": "Häufige Fragen",
+   "fragen": "Brauche ich eine Halteverbotszone?|Oft ja. Wir erklären, wie Sie diese bei der Stadt beantragen.;Wie früh sollte ich anfragen?|Wenn möglich vier Wochen vorher, Monatsenden sind stark gefragt.;Sind meine Möbel versichert?|Wir erläutern die Haftung im Angebot, bitte Details dort prüfen.;Packen Sie ein?|Auf Wunsch liefern wir Kartons und übernehmen das Verpacken."
+  },
+  "team": {
+   "titel": "Ihr Umzugsteam",
+   "personen": "Dennis Berger|Inhaber und Disponent|Plant Ihren Umzug und ist Ansprechpartner;Mia Hoffmann|Teamleiterin|Leitet die Mannschaft am Umzugstag"
+  },
+  "oeffnung": {
+   "titel": "Erreichbarkeit",
+   "zeiten": "Mo–Fr|8–17 Uhr;Sa|Umzüge nach Absprache",
+   "adresse": "Speditionsstraße 21, 04109 Leipzig"
+  }
+ },
+ "adminAufgaben": [
+  "Angebote erstellen und nachfassen",
+  "Termine im Umzugskalender eintragen",
+  "Teams und Fahrzeuge zuordnen",
+  "Saisonauslastung beobachten"
+ ],
+ "regeln": [
+  "Angebote beruhen auf Etage, Aufzug, Menge und Datum",
+  "Termine werden erst nach Bestätigung reserviert",
+  "Haftungs- und Stornobedingungen stehen im Angebot"
+ ],
+ "postIdeen": [
+  "Umzugscheckliste für die letzten vier Wochen",
+  "Wie packe ich Geschirr richtig?",
+  "Halteverbot beantragen: So geht es",
+  "Vorher und nachher: Umzug an einem Tag",
+  "Unser Team trägt Klavier und Kühlschrank",
+  "Kartons richtig beschriften"
+ ],
+ "hashtags": [
+  "umzug",
+  "umzugsunternehmen",
+  "umzugshilfe",
+  "transport",
+  "moebeltransport",
+  "leipzig",
+  "umzugstipps"
+ ],
+ "bildmotive": [
+  "Umzugsteam trägt ein Sofa",
+  "Gestapelte Umzugskartons",
+  "Transporter vor einem Altbau",
+  "Möbelmontage im neuen Wohnzimmer"
+ ],
+ "rechtshinweis": "Impressum, Datenschutz sowie Haftung und Stornobedingungen müssen klar angegeben sein, Versicherungsaussagen nur mit geprüftem Nachweis machen."
+}

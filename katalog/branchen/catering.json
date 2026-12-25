@@ -1,0 +1,23 @@
+{
+ "id":"catering","name":"Catering und Partyservice","gruppe":"Gastronomie",
+ "erkennung":"catering|partyservice|firmenfeier|buffet|hochzeitsessen|menüservice|eventverpflegung|fingerfood",
+ "marke":"Tafelwerk Catering","titel":"Gutes Essen für besondere Anlässe","unter":"Buffets, Menüs und Fingerfood für Firmenfeier, Hochzeit und Familienfest. Schreib uns Datum und Personenzahl.",
+ "links":"Menüs;Anfrage;Ablauf;Kontakt","navButton":"Angebot anfragen","heroButtons":["Angebot anfragen","Menüs ansehen"],
+ "akzent":["#15803d","#a16207"],
+ "features":{"titel":"Von der Planung bis zum Abbau","items":"Persönlich geplant|Wir sprechen Menü, Mengen und Ablauf vorab mit dir ab;Frisch vor Ort|Warme Speisen werden direkt vor deinem Fest fertiggestellt;Vielfalt am Buffet|Vegetarische, vegane und laktosefreie Optionen auf Wunsch"},
+ "kern":[["anfrage",{"titel":"Catering anfragen","typ":"Cateringanfrage","felder":"Name*|text;E-Mail*|email;Telefon|tel;Datum der Veranstaltung*|date;Personenzahl*|number;Anlass*|text;Ort der Veranstaltung|text;Wünsche und Allergien|area","button":"Angebot anfordern"}],["katalog",{"titel":"Unsere Menüs","modus":"anzeige","items":"Klassisches Buffet|Buffet|28,00|Drei Hauptgänge, Beilagen, Salate und Dessert, pro Person;Vegetarisches Buffet|Buffet|26,00|Gemüsecurry, Ofengemüse, Salate, Dessert, pro Person;Fingerfood-Auswahl|Fingerfood|19,00|Zwölf Häppchen kalt und warm, pro Person;Drei-Gänge-Menü|Menü|42,00|Vorspeise, Hauptgang, Dessert, serviert, pro Person;Brunch-Paket|Frühstück|17,50|Brot, Aufschnitt, Käse, Obst und Aufstriche, pro Person;Kaffee und Kuchen|Nachmittag|9,50|Zwei Kuchen und Filterkaffee, pro Person"}]],
+ "zusatz":{
+  "ablauf":{"titel":"So läuft deine Veranstaltung","schritte":"Anfrage|Datum, Personenzahl und Anlass senden;Angebot|Du bekommst Menüvorschlag und Preis;Absprache|Wir klären Details, Verkostung nach Wunsch;Veranstaltung|Lieferung, Aufbau und Service;Abbau|Wir nehmen Geschirr und Reste mit"},
+  "team":{"titel":"Dein Team","personen":"Florian Meier|Küchenchef|Plant Menüs nach Saison und Anlass;Carolin Ebert|Eventmanagerin|Ist deine Ansprechperson von der Anfrage bis zum Abbau"},
+  "kennzahlen":{"titel":"Catering in Zahlen","werte":"20|Personen ab denen wir liefern;250|Gäste maximal je Veranstaltung;48|Stunden Vorlauf mindestens"},
+  "preise":{"titel":"Orientierung pro Person","tarife":"Fingerfood|ab 19 €|Zwölf Häppchen, kalt und warm;Buffet|ab 26 €|Mit Hauptgängen, Beilagen und Dessert;Menü serviert|ab 42 €|Drei Gänge mit Servicepersonal"},
+  "faq":{"titel":"Häufige Fragen","fragen":"Ab wie vielen Personen liefert ihr?|Ab 20 Personen, kleinere Gruppen auf Anfrage.;Wie früh muss ich anfragen?|Je früher, desto besser, mindestens 48 Stunden vorher.;Geht ihr auf Allergien ein?|Ja, nenne sie bei der Anfrage, wir planen getrennte Zubereitung soweit möglich.;Stellt ihr Geschirr und Personal?|Ja, gegen Aufpreis, wir nennen dir das im Angebot."},
+  "zitat":{"text":"Unsere Feier war entspannt, weil sich jemand um alles gekümmert hat.","autor":"Beispielstimme einer Kundin"}
+ },
+ "adminAufgaben":["Anfragen prüfen und Angebot erstellen","Menüs und Preise pro Person pflegen","Veranstaltungskalender führen","Allergiehinweise an die Küche weitergeben"],
+ "regeln":["Anfrage braucht Datum, Personenzahl und Anlass","Mindestvorlauf von 48 Stunden beachten","Angebot gilt erst nach schriftlicher Bestätigung","Allergien werden dokumentiert"],
+ "postIdeen":["Buffet-Idee für die Firmenfeier","Fingerfood für Hochzeit und Geburtstag","Saisonmenü im Herbst","Blick hinter die Kulissen: Aufbau vor dem Fest","Checkliste: So planst du dein Event","Vegetarisches Buffet im Fokus"],
+ "hashtags":["catering","partyservice","buffet","firmenfeier","hochzeit","eventservice","fingerfood"],
+ "bildmotive":["Gedecktes Buffet mit warmen und kalten Speisen","Servicekraft reicht Fingerfood","Festlich gedeckte Tafel im Saal","Küchenteam beim Anrichten von Tellern"],
+ "rechtshinweis":"Allergene und Zusatzstoffe angeben (LMIV), Preise inklusive Mehrwertsteuer ausweisen; bei Verbrauchern Widerrufsrecht und Stornobedingungen klären; Impressum und Datenschutz Pflicht."
+}

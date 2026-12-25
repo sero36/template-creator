@@ -1,0 +1,107 @@
+{
+ "id": "dachdecker",
+ "name": "Dachdeckerbetrieb",
+ "gruppe": "Handwerk",
+ "erkennung": "dachdecker|dachsanierung|dachcheck|dachrinne|flachdach|dachziegel|sturmschaden|dachfenster",
+ "marke": "Dachhaus Petersen",
+ "titel": "Ihr Dach in sicheren Händen",
+ "unter": "Dachcheck online buchen oder Schaden mit Foto melden. Wir prüfen und beraten ehrlich.",
+ "links": "Dachcheck;Anfrage;Leistungen;Kontakt",
+ "navButton": "Dachcheck buchen",
+ "heroButtons": [
+  "Dachcheck buchen",
+  "Schaden melden"
+ ],
+ "akzent": [
+  "#c2271f",
+  "#b8461f"
+ ],
+ "features": {
+  "titel": "Rund ums Dach",
+  "items": "Dachcheck|Sichtprüfung von Ziegeln, Rinnen und Anschlüssen mit Kurzprotokoll;Reparatur und Sanierung|Vom einzelnen Ziegel bis zur kompletten Neueindeckung;Dachfenster und Flachdach|Einbau, Abdichtung und Wartung"
+ },
+ "kern": [
+  [
+   "termin",
+   {
+    "titel": "Dachcheck buchen",
+    "button": "Dachcheck verbindlich buchen",
+    "hinweis": "Bitte sorgen Sie für Zugang zum Grundstück. Bei Sturm oder Regen verschieben wir kostenlos.",
+    "leistungen": "Dachcheck Einfamilienhaus|60|0;Dachrinnen-Check|45|0;Beratung Sanierung|60|0",
+    "tage": "Mo,Di,Mi,Do,Fr",
+    "zeiten": "08:00,09:30,11:00,13:00,14:30"
+   }
+  ],
+  [
+   "anfrage",
+   {
+    "titel": "Schaden melden oder Angebot anfragen",
+    "typ": "dachanfrage",
+    "felder": "Name*|text;Telefon*|tel;E-Mail|email;Adresse des Gebäudes*|text;Was ist passiert?*|area;Fotos vom Dach oder Schaden|datei",
+    "button": "Anfrage senden"
+   }
+  ]
+ ],
+ "zusatz": {
+  "ablauf": {
+   "titel": "So läuft der Dachcheck",
+   "schritte": "Termin wählen|Online einen Slot reservieren;Sichtprüfung|Wir prüfen Dach, Rinnen und Anschlüsse;Bericht|Kurzprotokoll mit Fotos;Angebot|Falls nötig, mit klar getrennten Positionen"
+  },
+  "kennzahlen": {
+   "titel": "Betrieb in Zahlen",
+   "werte": "30|Jahre Dachdeckerei;3|Montagetrupps;500|Dächer geprüft"
+  },
+  "faq": {
+   "titel": "Häufige Fragen",
+   "fragen": "Wie oft sollte das Dach geprüft werden?|Ein Check alle paar Jahre und nach starken Stürmen ist sinnvoll.;Was kostet ein Dachcheck?|Im Beispiel ist der Check kostenlos, den Betrag legt der Betreiber fest.;Machen Sie auch Notabdeckungen?|Bei Sturmschäden decken wir provisorisch ab, nach Verfügbarkeit.;Beraten Sie zu Photovoltaik?|Wir prüfen die Dachstatik und Eignung der Fläche vorab."
+  },
+  "team": {
+   "titel": "Ihre Ansprechpartner",
+   "personen": "Henrik Petersen|Dachdeckermeister|Leitet Sanierungen und Beratung;Anja Kowal|Bauzeichnerin|Plant Details und erstellt Angebote"
+  },
+  "zitat": {
+   "text": "Der Check war verständlich erklärt, mit Fotos vom Dach. Das hat Vertrauen geschaffen.",
+   "autor": "Beispielstimme eines Eigentümers"
+  },
+  "oeffnung": {
+   "titel": "Erreichbarkeit",
+   "zeiten": "Mo–Fr|7–16 Uhr;Sturmschäden|Anfrage jederzeit, Antwort zeitnah",
+   "adresse": "Ziegeleiweg 15, 24103 Kiel"
+  }
+ },
+ "adminAufgaben": [
+  "Dachcheck-Termine bestätigen und bei Wetter verschieben",
+  "Schadensmeldungen priorisieren",
+  "Sturmlagen im Kalender sperren",
+  "Angebote nachverfolgen"
+ ],
+ "regeln": [
+  "Ein Zeitfenster kann nur einmal gebucht werden",
+  "Bei Wetterlage kann ein Termin kostenfrei verschoben werden",
+  "Schadensmeldungen brauchen Adresse und Telefonnummer"
+ ],
+ "postIdeen": [
+  "Nach dem Sturm: Das sollten Sie am Dach prüfen",
+  "Vorher und nachher: Neueindeckung",
+  "Dachrinne reinigen: Wann und wie oft?",
+  "Unser Trupp auf der Baustelle",
+  "Warum ein Dachcheck vor dem Winter hilft",
+  "Flachdach oder Steildach: Unterschiede"
+ ],
+ "hashtags": [
+  "dachdecker",
+  "dachcheck",
+  "dachsanierung",
+  "handwerk",
+  "sturmschaden",
+  "dachrinne",
+  "kiel"
+ ],
+ "bildmotive": [
+  "Dachdecker prüft Ziegel",
+  "Frisch eingedecktes Steildach",
+  "Dachfenster-Einbau",
+  "Dachrinne mit Laub"
+ ],
+ "rechtshinweis": "Impressum mit Handwerkskammer-Angaben, Datenschutz für Fotos und Hinweis auf Arbeitssicherheit sind Pflicht, Versprechen zu Schadenregulierung vermeiden."
+}

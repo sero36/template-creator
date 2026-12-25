@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Website-Template",
+  "type": "object",
+  "required": [
+    "version",
+    "theme",
+    "blocks"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "name": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "theme": {
+      "enum": [
+        "modern",
+        "hell",
+        "warm"
+      ]
+    },
+    "blocks": {
+      "type": "array",
+      "maxItems": 60,
+      "items": {
+        "$ref": "#/$defs/block"
+      }
+    },
+    "quelle": {
+      "type": "object",
+      "description": "Herkunft bei Import: url, typ, logo, felder"
+    }
+  },
+  "$defs": {
+    "block": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "props"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "nav",
+            "hero",
+            "features",
+            "bild",
+            "text",
+            "preise",
+            "zitat",
+            "cta",
+            "faq",
+            "footer"
+          ]
+        },
+        "props": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "maxLength": 400
+          }
+        }
+      }
+    }
+  }
+}

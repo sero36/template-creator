@@ -1,0 +1,109 @@
+{
+ "id": "sanitaer-heizung",
+ "name": "Sanitär und Heizung",
+ "gruppe": "Handwerk",
+ "erkennung": "sanitär|heizung|installateur|rohrbruch|heizungsausfall|badsanierung|wärmepumpe|notdienst",
+ "marke": "Wasserwerk Hellmann",
+ "titel": "Heizung und Wasser wieder in Ordnung",
+ "unter": "Notdienst anfragen oder Wartungstermin online buchen. Wir melden uns schnell zurück.",
+ "links": "Notdienst;Termin;Leistungen;Kontakt",
+ "navButton": "Termin buchen",
+ "heroButtons": [
+  "Notdienst anfragen",
+  "Termin buchen"
+ ],
+ "akzent": [
+  "#0f766e",
+  "#3a7ca5"
+ ],
+ "features": {
+  "titel": "Unsere Schwerpunkte",
+  "items": "Notdienst-Anfrage|Rohrbruch oder Heizungsausfall melden, wir priorisieren Ihren Fall;Wartung planbar|Heizungswartung online einem festen Zeitfenster zuordnen;Bad und Heizung|Von der Reparatur bis zur Badsanierung aus einer Hand"
+ },
+ "kern": [
+  [
+   "anfrage",
+   {
+    "titel": "Notdienst anfragen",
+    "typ": "notdienst",
+    "felder": "Name*|text;Telefon*|tel;Adresse*|text;Was ist passiert?*|area;Foto vom Schaden|datei",
+    "button": "Notdienst-Anfrage senden"
+   }
+  ],
+  [
+   "termin",
+   {
+    "titel": "Wartung und Beratung buchen",
+    "button": "Termin verbindlich buchen",
+    "hinweis": "Bitte halten Sie Zugang zu Heizraum oder Bad bereit. Absage bis 24 Stunden vorher.",
+    "leistungen": "Heizungswartung|60|0;Beratung Badsanierung|45|0;Beratung Wärmepumpe|60|0;Armaturen und Siphon prüfen|45|0",
+    "tage": "Mo,Di,Mi,Do,Fr",
+    "zeiten": "08:00,09:30,11:00,13:00,14:30,16:00"
+   }
+  ]
+ ],
+ "zusatz": {
+  "ablauf": {
+   "titel": "So gehen wir vor",
+   "schritte": "Meldung|Anfrage oder Terminwunsch absenden;Einschätzung|Wir rufen zurück und klären die Dringlichkeit;Einsatz|Techniker kommt mit passendem Material;Abschluss|Kurze Erklärung und Hinweise zur Vorsorge"
+  },
+  "kennzahlen": {
+   "titel": "Betrieb in Zahlen",
+   "werte": "22|Jahre Betriebserfahrung;6|Servicefahrzeuge;2|Stunden Zielzeit für Rückruf im Notfall"
+  },
+  "preise": {
+   "titel": "Orientierung bei Standardleistungen",
+   "tarife": "Heizungswartung|ab 129 €|Inklusive Funktionsprüfung und Protokoll;Notdienst-Anfahrt|ab 79 €|Zuzüglich Arbeitszeit und Material;Beratung|0 €|Erstgespräch zu Bad oder Heizung"
+  },
+  "faq": {
+   "titel": "Häufige Fragen",
+   "fragen": "Was tun bei einem Rohrbruch?|Hauptabsperrhahn schließen und sofort eine Notdienst-Anfrage senden.;Wie oft sollte die Heizung gewartet werden?|In der Regel einmal jährlich, am besten vor der Heizperiode.;Beraten Sie zu Wärmepumpen?|Ja, wir prüfen Ihr Haus und besprechen mögliche Förderwege.;Arbeiten Sie am Wochenende?|Für Notfälle nach Verfügbarkeit, planbare Termine meist unter der Woche."
+  },
+  "text": {
+   "titel": "Über uns",
+   "text": "Wir sind ein inhabergeführter Meisterbetrieb für Sanitär und Heizung. Wir erklären, was kaputt ist, und wie es sich beheben lässt."
+  },
+  "oeffnung": {
+   "titel": "Erreichbarkeit",
+   "zeiten": "Mo–Fr|7–17 Uhr;Notdienst|Anfrage jederzeit, Rückruf zeitnah",
+   "adresse": "Rohrstraße 4, 44135 Dortmund"
+  }
+ },
+ "adminAufgaben": [
+  "Notdienst-Anfragen sofort sichten",
+  "Wartungstermine bestätigen",
+  "Einsatzplan der Techniker pflegen",
+  "Leistungen und Dauer anpassen",
+  "Urlaubstage sperren"
+ ],
+ "regeln": [
+  "Notdienst-Anfragen brauchen Telefonnummer und Adresse",
+  "Ein Zeitfenster kann nur einmal gebucht werden",
+  "Notdienst-Zuschläge werden vor dem Einsatz genannt",
+  "Absage von Wartungen bis 24 Stunden vorher"
+ ],
+ "postIdeen": [
+  "Heizung entlüften: So geht es richtig",
+  "Rohrbruch: Die ersten drei Schritte",
+  "Warum die Wartung vor dem Winter lohnt",
+  "Ein Blick in unsere Werkstatt",
+  "Badsanierung in Etappen geplant",
+  "Tropfender Hahn: Wann Sie uns rufen sollten"
+ ],
+ "hashtags": [
+  "sanitaer",
+  "heizung",
+  "installateur",
+  "notdienst",
+  "badsanierung",
+  "waermepumpe",
+  "dortmund"
+ ],
+ "bildmotive": [
+  "Monteur wartet einen Heizkessel",
+  "Neues Bad mit bodengleicher Dusche",
+  "Rohrleitungen im Heizraum",
+  "Servicefahrzeug vor einem Wohnhaus"
+ ],
+ "rechtshinweis": "Notdienst-Preise und Anfahrt müssen transparent genannt werden, Impressum mit Meisterbetrieb-Angaben und Datenschutz sind Pflicht."
+}

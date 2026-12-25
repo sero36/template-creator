@@ -1,0 +1,25 @@
+{
+ "id":"fotograf","name":"Fotografie","gruppe":"Freizeit & Reisen",
+ "erkennung":"fotograf|fotografin|fotoshooting|portraitfotos|hochzeitsfotos|businessfotos|familienfotos|bewerbungsfotos",
+ "marke":"Atelier Lichtwerk","titel":"Bilder, die Ihre Geschichte erzählen","unter":"Portrait, Familie, Business und Events. Shooting anfragen, Pakete vergleichen, Ergebnisse als Online-Galerie erhalten.",
+ "links":"Galerie;Pakete;Shooting;Kontakt","navButton":"Shooting anfragen","heroButtons":["Shooting anfragen","Pakete ansehen"],
+ "akzent":["#8a5a12","#b83a68"],
+ "features":{"titel":"Fotografie für Ihren Anlass","items":"Portrait|Natürliche Bilder für Bewerbung, Profil und Familie;Business|Teamfotos, Produktbilder und Auftritte für Ihre Website;Events|Feiern und Veranstaltungen dezent und aufmerksam begleitet"},
+ "kern":[
+  ["anfrage",{"titel":"Shooting anfragen","typ":"Shooting","felder":"Name*|text;E-Mail*|email;Telefon|tel;Art des Shootings*|text;Wunschtermin|date;Ort|text;Ideen und Referenzbilder|datei;Nachricht|area","button":"Anfrage senden"}]
+ ],
+ "zusatz":{
+  "preise":{"titel":"Pakete","tarife":"Mini|ab 149 €|30 Minuten, 8 bearbeitete Bilder, Online-Galerie;Standard|ab 299 €|90 Minuten, 25 bearbeitete Bilder, Druckrechte;Premium|ab 549 €|Halbtag, 50 bearbeitete Bilder, Fotobuch-Entwurf"},
+  "ablauf":{"titel":"Vom Wunsch zum Bild","schritte":"Anfrage|Sie schildern Anlass und Stil;Planung|Ort, Zeit und Ablauf abgestimmt;Shooting|Entspannt, mit Anleitung bei Posen;Galerie|Auswahl und Bearbeitung online abrufbar"},
+  "faq":{"titel":"Häufige Fragen","fragen":"Wie lange dauert die Bearbeitung?|Meist zwei bis drei Wochen, bei Eilbedarf nach Absprache.;Darf ich Bilder weitergeben?|Nutzungsrechte sind je Paket geregelt und werden im Vertrag festgehalten.;Was ist bei Regen?|Wir wählen einen Ersatztermin oder ein Studio.;Kommen Sie zu mir?|Ja, Anfahrt innerhalb Münchens ist enthalten, darüber hinaus nach Absprache."},
+  "team":{"titel":"Hinter der Kamera","personen":"Anouk Brandl|Fotografin|Portrait und Familie;Elias Wendt|Fotograf|Business und Events"},
+  "zitat":{"text":"Ich habe mich vor der Kamera wohlgefühlt, und die Bilder sehen genau nach uns aus.","autor":"Beispielstimme einer Kundin"},
+  "text":{"titel":"Galerie-Hinweis","text":"Hier erscheinen Ihre Arbeitsproben nach Themen sortiert. Kundenbilder werden nur mit schriftlicher Einwilligung der abgebildeten Personen gezeigt."}
+ },
+ "adminAufgaben":["Shooting-Anfragen beantworten","Galerie-Bilder und Themen pflegen","Pakete und Preise anpassen","Einwilligungen der Abgebildeten ablegen"],
+ "regeln":["Anfrage braucht Name und E-Mail","Bilder von Personen nur mit Einwilligung zeigen","Nutzungsrechte je Paket klar benennen"],
+ "postIdeen":["Behind the Scenes: Ein Shooting im Gegenlicht","Fünf Tipps für entspannte Familienbilder","Bewerbungsfoto: Was Sie anziehen sollten","Neu: Mini-Paket für Profilbilder","Vorher-Nachher der Bearbeitung eines Portraits","Warum Ort und Licht so wichtig sind"],
+ "hashtags":["fotograf","fotoshooting","portrait","familienfotos","businessfotos","muenchen"],
+ "bildmotive":["Portrait im weichen Fensterlicht","Familie lacht im Park","Teamfoto vor Bürokulisse","Fotografin mit Kamera bei der Arbeit"],
+ "rechtshinweis":"Recht am eigenen Bild (KUG, DSGVO) beachten: Veröffentlichung von Personenfotos nur mit Einwilligung; Urheber- und Nutzungsrechte vertraglich regeln; Impressum Pflicht."
+}

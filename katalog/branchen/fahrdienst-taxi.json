@@ -1,0 +1,96 @@
+{
+ "id": "fahrdienst-taxi",
+ "name": "Fahrdienst und Taxi",
+ "gruppe": "Mobilität",
+ "erkennung": "taxi|fahrdienst|flughafentransfer|krankenfahrt|kleinbus|personenbeförderung|vorbestellen|transfer",
+ "marke": "Stadtfahrt Neumann",
+ "titel": "Pünktlich ankommen, entspannt fahren",
+ "unter": "Fahrt vorbestellen mit Abholadresse, Datum, Zeit und Personenzahl. Wir bestätigen zeitnah.",
+ "links": "Fahrt;Preise;Ablauf;Kontakt",
+ "navButton": "Fahrt vorbestellen",
+ "heroButtons": [
+  "Fahrt vorbestellen",
+  "Preise ansehen"
+ ],
+ "akzent": [
+  "#a16207",
+  "#0f766e"
+ ],
+ "features": {
+  "titel": "Was Sie von uns bekommen",
+  "items": "Vorbestellung|Termin, Adresse und Personenzahl online festlegen;Flughafen und Bahnhof|Transfers zu festen Zeiten, mit Gepäckplatz;Größere Gruppen|Kleinbus für bis zu acht Personen nach Verfügbarkeit"
+ },
+ "kern": [
+  [
+   "anfrage",
+   {
+    "titel": "Fahrt vorbestellen",
+    "typ": "fahrt",
+    "felder": "Name*|text;Telefon*|tel;E-Mail|email;Abholadresse*|text;Zieladresse*|text;Datum*|date;Uhrzeit*|time;Personen*|number;Besondere Wünsche|area",
+    "button": "Fahrt anfragen"
+   }
+  ]
+ ],
+ "zusatz": {
+  "ablauf": {
+   "titel": "So läuft Ihre Fahrt",
+   "schritte": "Bestellen|Adresse, Zeit und Personen nennen;Bestätigung|Wir melden uns mit Fahrer und Preis;Abholung|Pünktlich am vereinbarten Ort;Ankunft|Bezahlung vor Ort oder wie vereinbart"
+  },
+  "preise": {
+   "titel": "Orientierung nach Fahrtart",
+   "tarife": "Stadtfahrt|ab 14 €|Je nach Strecke und Zeit;Flughafentransfer|ab 45 €|Festpreis nach Absprache;Kleinbus|ab 85 €|Für Gruppen, nach Strecke"
+  },
+  "faq": {
+   "titel": "Häufige Fragen",
+   "fragen": "Wie früh muss ich bestellen?|Je früher, desto besser, besonders für Flughäfen und Feiertage.;Gibt es Kindersitze?|Auf Anfrage, bitte bei der Bestellung angeben.;Kann ich bar zahlen?|Zahlarten nennen wir bei der Bestätigung.;Fahren Sie auch Rollstuhlnutzer?|Bitte vorab anfragen, wir klären Möglichkeiten für das passende Fahrzeug."
+  },
+  "kennzahlen": {
+   "titel": "Flotte in Zahlen",
+   "werte": "9|Fahrzeuge;2|Kleinbusse;24|Stunden erreichbar nach Absprache"
+  },
+  "zitat": {
+   "text": "Vorbestellt, bestätigt, pünktlich abgeholt. So stelle ich mir Fahrdienst vor.",
+   "autor": "Beispielstimme einer Reisenden"
+  },
+  "oeffnung": {
+   "titel": "Leitstelle",
+   "zeiten": "Mo–So|6–22 Uhr;Nachts|nach Absprache",
+   "adresse": "Bahnhofsplatz 3, 90443 Nürnberg"
+  }
+ },
+ "adminAufgaben": [
+  "Bestellungen bestätigen und Fahrer zuordnen",
+  "Fahrzeuge und Kapazität pflegen",
+  "Festpreise für Transfers aktualisieren",
+  "Rückfragen zu Sonderfahrten beantworten"
+ ],
+ "regeln": [
+  "Bestellung braucht Abholadresse, Ziel, Datum, Zeit und Personenzahl",
+  "Fahrten sind erst nach Bestätigung verbindlich",
+  "Preise werden vor der Fahrt genannt"
+ ],
+ "postIdeen": [
+  "Flughafentransfer in drei Schritten",
+  "Warum Vorbestellen sich lohnt",
+  "Kleinbus für Familienfeiern",
+  "Neu: Kindersitz auf Anfrage",
+  "Pünktlich zum Zug: Unsere Tipps",
+  "Ein Tag mit unserem Fahrer"
+ ],
+ "hashtags": [
+  "taxi",
+  "fahrdienst",
+  "flughafentransfer",
+  "kleinbus",
+  "vorbestellen",
+  "nuernberg",
+  "transfer"
+ ],
+ "bildmotive": [
+  "Taxi vor dem Bahnhof",
+  "Fahrer öffnet die Tür für Gäste",
+  "Kleinbus mit Gepäck",
+  "Innenraum mit Kindersitz"
+ ],
+ "rechtshinweis": "Personenbeförderungsrecht, Tarifordnung, Konzession und Datenschutz bei Adressdaten beachten, Impressum Pflicht, keine erfundenen Genehmigungen angeben."
+}

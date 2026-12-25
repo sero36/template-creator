@@ -1,0 +1,23 @@
+{
+ "id":"optiker","name":"Optiker und Augenoptik","gruppe":"Handel",
+ "erkennung":"optiker|augenoptik|brillen|brillenfassung|sehtest|gleitsichtbrille|kontaktlinsen|brillenglas",
+ "marke":"Klarblick Augenoptik","titel":"Scharf sehen, gut aussehen","unter":"Sehtest, Brillenanpassung und eine Auswahl an Fassungen. Termin online, Anprobe vor Ort.",
+ "links":"Fassungen;Service;Termin;Kontakt","navButton":"Termin buchen","heroButtons":["Sehtest buchen","Fassungen ansehen"],
+ "akzent":["#7444cc","#b4306a"],
+ "features":{"titel":"Ihr Weg zur passenden Brille","items":"Sehtest|Messung der Sehstärke mit moderner Technik und Beratung zu Gläsern;Anpassung|Fassung wird an Gesicht und Alltag angepasst;Nachbetreuung|Kostenloses Nachjustieren und Reinigung nach der Abholung"},
+ "kern":[["termin",{"titel":"Termin für Sehtest oder Anpassung","button":"Termin buchen","hinweis":"Bitte alte Brille und gegebenenfalls Rezept mitbringen. Absagen bis zum Vortag kostenlos.","leistungen":"Sehtest|30|0;Brillenanpassung|30|0;Beratung Gleitsicht|45|0;Kontaktlinsen-Beratung|45|0;Abholung und Feinanpassung|15|0","tage":"Mo,Di,Mi,Do,Fr,Sa","zeiten":"09:30,10:00,10:30,11:00,11:30,14:00,14:30,15:00,15:30,16:00,16:30"}],
+  ["katalog",{"titel":"Fassungen zur Ansicht","modus":"anzeige","items":"Modell Lotte|Vollrand|129|Leichte Acetat-Fassung in Schildpatt-Optik;Modell Anton|Metall|149|Schmale Metallfassung, dezent und stabil;Modell Mara|Halbrand|139|Klare Linie mit leichtem Katzenaugen-Schwung;Modell Jonas|Sportlich|159|Flexible Bügel für aktive Tage;Modell Ida|Vollrand|119|Runde Form in mattem Beerenton;Modell Emil|Titan|189|Sehr leicht, hypoallergen beschichtet"}]],
+ "zusatz":{
+  "ablauf":{"titel":"So entsteht Ihre Brille","schritte":"Sehtest|Wir messen die Sehstärke;Fassung wählen|Anprobe und Beratung zu Form und Material;Bestellung|Gläser werden individuell gefertigt;Abholung|Anpassung am Gesicht und Einweisung"},
+  "kennzahlen":{"titel":"Klarblick in Zahlen","werte":"150|Fassungen im Laden;30|Minuten Sehtest;7|Tage Lieferzeit im Schnitt"},
+  "faq":{"titel":"Häufige Fragen","fragen":"Was kostet ein Sehtest?|Der Sehtest ist bei uns ein kostenloser Service, ein augenärztlicher Befund ist er nicht.;Wie lange dauert die Fertigung?|Meist rund eine Woche, bei Spezialgläsern etwas länger.;Kann ich meine Fassung neu verglasen lassen?|Oft ja, wir prüfen das bei der Anprobe.;Gibt es Kinderbrillen?|Ja, mit robusten Fassungen und kindgerechter Beratung."},
+  "preise":{"titel":"Orientierung zu Preisen","tarife":"Fassung|ab 119 €|Je nach Material und Form;Einstärkengläser|ab 60 €|Entspiegelung nach Wunsch;Gleitsichtgläser|ab 180 €|Individuelle Beratung zur Zone"},
+  "oeffnung":{"titel":"Öffnungszeiten","zeiten":"Mo–Fr|9:30–18:30 Uhr;Sa|9:30–14 Uhr","adresse":"Marktplatz 7, 99084 Erfurt"}
+ },
+ "adminAufgaben":["Termine bestätigen oder verschieben","Fassungen und Preise pflegen","Öffnungszeiten anpassen","Aktionen für Fassungen eintragen"],
+ "regeln":["Ein Zeitfenster kann nur einmal gebucht werden","Termin braucht Name und Kontakt","Fassungen sind eine Anzeige und werden vor Ort anprobiert"],
+ "postIdeen":["Neue Fassungen im Schaufenster","Tipp: Brille richtig reinigen","Wie läuft ein Sehtest ab","Welche Form passt zu welchem Gesicht","Freie Termine diese Woche","Pflege für Titanfassungen"],
+ "hashtags":["optiker","brille","sehtest","augenoptik","fassung","erfurt","stil"],
+ "bildmotive":["Wand mit Brillenfassungen","Kundin bei der Anprobe vor dem Spiegel","Optikerin passt eine Brille an"],
+ "rechtshinweis":"Impressum und Datenschutz angeben; Preisangaben nach Preisangabenverordnung; Sehtest ersetzt keine augenärztliche Untersuchung, keine Heilversprechen."
+}

@@ -1,0 +1,26 @@
+{
+ "id":"steuerberater","name":"Steuerberatung","gruppe":"Dienstleistung",
+ "erkennung":"steuerberater|steuerberatung|steuererklärung|buchhaltung|jahresabschluss|lohnabrechnung|finanzamt|betriebsprüfung",
+ "marke":"Kanzlei Grünewald & Partner","titel":"Steuern klar geregelt, Zahlen im Griff","unter":"Persönliche Steuerberatung für Selbstständige, Familien und kleine Unternehmen. Erstgespräch online buchbar.",
+ "links":"Leistungen;Ablauf;Erstgespräch;Kontakt","navButton":"Erstgespräch buchen","heroButtons":["Erstgespräch buchen","Leistungen ansehen"],
+ "akzent":["#1f7358","#2f7a3e"],
+ "features":{"titel":"Wofür Mandanten zu uns kommen","items":"Laufende Betreuung|Buchhaltung, Lohn und Jahresabschluss aus einer Hand;Steuererklärung|Für Privatpersonen, Vermieter und Selbstständige;Gründung|Rechtsform, Anmeldung und erste Planung mit Ihnen besprochen"},
+ "kern":[
+  ["termin",{"titel":"Erstgespräch vereinbaren","button":"Termin verbindlich buchen","hinweis":"Bitte bringen Sie den letzten Steuerbescheid mit. Absage bis 24 Stunden vorher kostenfrei.","leistungen":"Erstgespräch (kostenfrei)|30|0;Steuererklärung besprechen|45|0;Gründungsberatung|60|0;Jahresabschluss-Besprechung|60|0","tage":"Mo,Di,Mi,Do,Fr","zeiten":"09:00,10:00,11:00,13:30,14:30,15:30,16:30"}],
+  ["anfrage",{"titel":"Unterlagen oder Anliegen senden","typ":"Mandatsanfrage","felder":"Name*|text;E-Mail*|email;Telefon|tel;Ich bin|text;Anliegen*|area;Unterlagen (optional)|datei","button":"Anfrage absenden"}]
+ ],
+ "zusatz":{
+  "ablauf":{"titel":"So starten wir zusammen","schritte":"Erstgespräch|Wir hören zu und klären Ihre Situation;Angebot|Leistungsumfang und Honorar vorab schriftlich;Übergabe|Sie senden Belege sicher digital;Laufende Betreuung|Feste Ansprechperson und feste Fristen"},
+  "team":{"titel":"Ihre Ansprechpartner","personen":"Katrin Grünewald|Steuerberaterin|Schwerpunkt Unternehmen und Gründung;Tobias Henning|Steuerfachangestellter|Betreut Buchhaltung und Lohn;Sarah Imhof|Assistenz|Organisiert Termine und Unterlagen"},
+  "kennzahlen":{"titel":"Kanzlei in Zahlen","werte":"12|Jahre Praxis;3|Berufsträger und Fachkräfte;2|Werktage Antwortzeit"},
+  "preise":{"titel":"Orientierung zur Vergütung","tarife":"Erstgespräch|0 €|30 Minuten, unverbindlich;Einkommensteuererklärung|ab 190 €|Je nach Umfang, nach Vergütungsverordnung;Laufende Buchhaltung|ab 120 € / Monat|Abhängig von Belegzahl"},
+  "faq":{"titel":"Häufige Fragen","fragen":"Was kostet die Beratung?|Das Honorar richtet sich nach der Vergütungsverordnung. Sie erhalten vorab ein Angebot.;Welche Unterlagen brauche ich?|Meist Steuerbescheid, Belege und Kontoauszüge. Wir senden Ihnen eine Liste.;Arbeiten Sie digital?|Ja, Belege können Sie per Upload oder Scan übermitteln.;Bis wann muss die Steuererklärung abgegeben werden?|Die Frist hängt vom Einzelfall ab. Wir nennen sie im Gespräch."},
+  "oeffnung":{"titel":"Kanzleizeiten","zeiten":"Mo–Do|8:30–17 Uhr;Fr|8:30–13 Uhr","adresse":"Marktgasse 7, 90403 Nürnberg"}
+ },
+ "adminAufgaben":["Erstgespräch-Termine bestätigen","Mandatsanfragen beantworten","Beratungsthemen und Dauer pflegen","Kanzleizeiten und Urlaub sperren"],
+ "regeln":["Ein Zeitfenster kann nur einmal gebucht werden","Anfrage braucht Name und E-Mail","Hochgeladene Unterlagen sind nur für die Kanzlei sichtbar"],
+ "postIdeen":["Checkliste: Diese Belege brauchen wir für Ihre Steuererklärung","Wir stellen das Team vor","Frist im Blick: Das gilt für Selbstständige","Was ändert sich im neuen Jahr für Vermieter?","Gründung: die ersten drei Schritte","Kurz erklärt: Was ist ein Jahresabschluss?"],
+ "hashtags":["steuerberater","steuererklaerung","buchhaltung","selbststaendig","gruendung","nuernberg"],
+ "bildmotive":["Beratungsgespräch am hellen Besprechungstisch","Ordner und Laptop mit Zahlenübersicht","Kanzleiteam im Eingangsbereich"],
+ "rechtshinweis":"Berufsrecht (StBerG, BOStB) beachten: sachliche Werbung, keine Erfolgsgarantien; Impressum mit Kammerangabe und Datenschutz Pflicht."
+}

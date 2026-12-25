@@ -1,0 +1,23 @@
+{
+ "id":"cafe","name":"Café","gruppe":"Gastronomie",
+ "erkennung":"café|kaffeehaus|espresso|kuchen|frühstück|barista|torten|brunch",
+ "marke":"Kaffeehaus Morgenlicht","titel":"Dein Platz für Kaffee und Kuchen","unter":"Frisch geröstete Bohnen, selbstgebackene Torten und ein Frühstück, das bis in den Nachmittag geht.",
+ "links":"Karte;Reservieren;Café;Kontakt","navButton":"Platz reservieren","heroButtons":["Platz reservieren","Zur Karte"],
+ "akzent":["#a15c38","#0f766e"],
+ "features":{"titel":"Warum du gern bleibst","items":"Frisch geröstet|Unsere Bohnen kommen aus einer kleinen Rösterei in der Nähe;Selbst gebacken|Torten und Kuchen entstehen jeden Morgen in unserer Backstube;Platz für alle|Gemütliche Ecken, Laptop-Tische und Platz für Gruppen"},
+ "kern":[["katalog",{"titel":"Unsere Karte","modus":"anzeige","items":"Flat White|Kaffee|3,90|Doppelter Espresso mit samtig aufgeschäumter Milch;Filterkaffee des Tages|Kaffee|3,20|Wechselnde Herkunft, mit Nachschlag möglich;Chai Latte|Heiße Getränke|4,20|Hausgemachter Gewürzsirup, Hafermilch auf Wunsch;Käsekuchen|Kuchen|4,60|Cremig, mit Mürbeteigboden;Möhrentorte|Kuchen|4,80|Saftig, mit Frischkäse-Creme und Walnüssen;Frühstück Morgenlicht|Frühstück|11,90|Brötchen, Käse, Aufschnitt, Ei, Marmelade und Heißgetränk;Avocado-Toast|Frühstück|9,50|Auf Sauerteigbrot, mit pochiertem Ei"}],["anfrage",{"titel":"Platz oder Gruppe reservieren","typ":"Reservierung","felder":"Name*|text;E-Mail*|email;Telefon|tel;Datum*|date;Uhrzeit*|time;Personenzahl*|number;Anlass oder Wunsch|area","button":"Reservierung senden"}]],
+ "zusatz":{
+  "ablauf":{"titel":"Gruppen und Feiern","schritte":"Anfrage senden|Datum, Personenzahl und Anlass nennen;Rückmeldung|Wir bestätigen den Platz oder machen einen Vorschlag;Absprache|Kuchenbuffet oder Frühstück nach Wunsch;Ankommen|Dein Tisch ist eingedeckt"},
+  "team":{"titel":"Wer hier arbeitet","personen":"Mara Feldmann|Inhaberin und Baristina|Röstet gern selbst und liebt kleine Sorten;Tobias Reuter|Konditor|Backt ab fünf Uhr morgens die Torten des Tages"},
+  "kennzahlen":{"titel":"Café in Zahlen","werte":"8|Kuchen täglich frisch;4|Kaffeesorten im Wechsel;40|Sitzplätze"},
+  "faq":{"titel":"Häufige Fragen","fragen":"Gibt es pflanzliche Milch?|Ja, Hafer- und Sojadrink gibt es ohne Aufpreis für den ersten Schuss.;Darf ich mit Laptop bleiben?|Unter der Woche gern bis 15 Uhr an den markierten Tischen.;Sind Hunde erlaubt?|Ja, brave Hunde sind im vorderen Bereich willkommen.;Kann ich Kuchen mitnehmen?|Ja, wir packen dir Torten auch zum Mitnehmen ein, ab 24 Stunden vorher bestellt."},
+  "zitat":{"text":"Der Kuchen schmeckt wie bei Oma, der Kaffee wie beim Profi.","autor":"Beispielstimme einer Stammgästin"},
+  "oeffnung":{"titel":"Öffnungszeiten","zeiten":"Mo–Fr|8–18 Uhr;Sa–So|9–18 Uhr","adresse":"Gartenstraße 21, 80469 München"}
+ },
+ "adminAufgaben":["Karte und Kuchen des Tages aktualisieren","Reservierungen bestätigen","Gruppenanfragen beantworten","Betriebsferien eintragen"],
+ "regeln":["Reservierung braucht Datum, Uhrzeit, Personenzahl und Kontakt","Gruppen ab acht Personen werden persönlich bestätigt","Plätze nur innerhalb der Öffnungszeiten"],
+ "postIdeen":["Kuchen des Tages vorgestellt","Latte-Art Video im Zeitraffer","Neue Kaffeesorte von der Rösterei","Frühstück am Wochenende: freie Plätze","Rezept-Tipp: Chai selbst gemacht","Ein Tag im Team Morgenlicht"],
+ "hashtags":["cafe","kaffee","kuchen","fruehstueck","barista","muenchen","kaffeehaus"],
+ "bildmotive":["Cappuccino mit Latte-Art auf Holztisch","Tortenvitrine mit mehreren Kuchen","Heller Gastraum mit Fensterplätzen","Barista an der Siebträgermaschine"],
+ "rechtshinweis":"Allergene auf Karte und Vitrine kennzeichnen (LMIV), Preise inklusive Mehrwertsteuer angeben; Impressum und Datenschutz Pflicht."
+}

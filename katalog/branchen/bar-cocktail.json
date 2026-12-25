@@ -1,0 +1,23 @@
+{
+ "id":"bar-cocktail","name":"Cocktailbar","gruppe":"Gastronomie",
+ "erkennung":"cocktailbar|cocktails|barkeeper|longdrink|happy hour|whisky|gin tonic|drinks",
+ "marke":"Bar Nachtjasmin","titel":"Cocktails mit Handschrift","unter":"Klassiker, hauseigene Kreationen und alkoholfreie Drinks mit Anspruch. Reserviere deinen Platz an der Bar.",
+ "links":"Karte;Reservieren;Events;Kontakt","navButton":"Platz sichern","heroButtons":["Platz reservieren","Karte ansehen"],
+ "akzent":["#7c3aed","#0369a1"],
+ "features":{"titel":"Was dich erwartet","items":"Eigene Sirupe|Zitrusfrüchte, Kräuter und Gewürze verarbeiten wir selbst;Alkoholfrei mit Anspruch|Mixgetränke ohne Alkohol, genauso sorgfältig gemacht;Platz für Anlässe|Reservierungen, Gruppen und kleine Events auf Anfrage"},
+ "kern":[["katalog",{"titel":"Die Karte","modus":"anzeige","items":"Jasmin Sour|Signature|11,50|Gin, Jasminsirup, Zitrone, Eiweiß;Old Fashioned|Klassiker|12,00|Bourbon, Zucker, Bitters, Orangenzeste;Negroni|Klassiker|11,00|Bitter, roter Wermut und Gin zu gleichen Teilen;Gin Tonic Haus|Longdrinks|9,50|Wechselnder Gin mit Botanicals und Tonic;Spritz Rosé|Aperitif|8,50|Leicht, mit Blutorange und Prosecco;Garden Zero|Alkoholfrei|7,50|Gurke, Basilikum, Limette, Tonic;Ingwer Mule Zero|Alkoholfrei|7,50|Ingwerbier, Limette, frische Minze"}],["anfrage",{"titel":"Reservierung oder Event anfragen","typ":"Reservierung","felder":"Name*|text;E-Mail*|email;Telefon|tel;Datum*|date;Uhrzeit*|time;Personenzahl*|number;Anlass oder Eventwunsch|area","button":"Anfrage senden"}]],
+ "zusatz":{
+  "ablauf":{"titel":"Dein Abend bei uns","schritte":"Anfragen|Datum, Uhrzeit und Personenzahl senden;Bestätigung|Wir halten dir Platz an Bar oder Tisch;Ankommen|Begrüßung und Empfehlung;Genießen|Auf Wunsch mit Menüvorschlag der Barkeeper"},
+  "team":{"titel":"Hinter der Bar","personen":"Nico Hartmann|Barchef|Entwickelt die Signature-Drinks aus Gewürzen und Kräutern;Ida Sommer|Barkeeperin|Spezialistin für alkoholfreie Kreationen"},
+  "kennzahlen":{"titel":"Bar in Zahlen","werte":"30|Drinks auf der Karte;8|Plätze direkt an der Bar;6|alkoholfreie Kreationen"},
+  "faq":{"titel":"Häufige Fragen","fragen":"Ab welchem Alter ist Einlass?|Wir sind ab 18 Jahren geöffnet, ein Ausweis kann verlangt werden.;Kann ich Events und Feiern buchen?|Ja, schreib uns Datum, Gästezahl und Anlass über das Formular.;Gibt es alkoholfreie Cocktails?|Ja, eine eigene Rubrik mit sechs Drinks.;Bis wann halt ihr meinen Platz?|Reservierte Tische halten wir 20 Minuten über die vereinbarte Zeit."},
+  "zitat":{"text":"Die Barkeeper erklären jeden Drink, ohne belehrend zu sein.","autor":"Beispielstimme eines Gastes"},
+  "oeffnung":{"titel":"Öffnungszeiten","zeiten":"Di–Do|18–1 Uhr;Fr–Sa|18–3 Uhr;So–Mo|geschlossen","adresse":"Hafenstraße 14, 20359 Hamburg"}
+ },
+ "adminAufgaben":["Reservierungen und Eventanfragen bearbeiten","Karte und Saisondrinks pflegen","Happy-Hour-Zeiten anpassen","Geschlossene Gesellschaften eintragen"],
+ "regeln":["Reservierung braucht Datum, Uhrzeit, Personenzahl und Kontakt","Eventanfragen werden persönlich bestätigt","Alkoholausschank nur an Volljährige","Reservierung verfällt nach 20 Minuten Verspätung"],
+ "postIdeen":["Drink der Woche im Zeitraffer","Neue Saisonkarte ab Freitag","Alkoholfrei und trotzdem besonders","Hinter der Bar: wie wir Sirup ansetzen","Freie Plätze für das Wochenende","Event: Gin-Verkostung mit Voranmeldung"],
+ "hashtags":["cocktailbar","cocktails","barkultur","alkoholfrei","hamburg","drinks","nachtleben"],
+ "bildmotive":["Barkeeper schüttelt einen Cocktail","Dunkle Bar mit warmem Licht und Flaschenregal","Cocktail mit Zitruszeste im Nahbild","Gruppe an einem reservierten Tisch"],
+ "rechtshinweis":"Jugendschutzgesetz beachten: kein Alkoholausschank an Minderjährige; Preise inklusive Steuer und Allergene angeben; Impressum und Datenschutz Pflicht."
+}

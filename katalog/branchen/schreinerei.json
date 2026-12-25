@@ -1,0 +1,100 @@
+{
+ "id": "schreinerei",
+ "name": "Schreinerei",
+ "gruppe": "Handwerk",
+ "erkennung": "schreinerei|tischler|möbelbau|einbauschrank|massivholz|küchenbau|treppenbau|innenausbau",
+ "marke": "Holzwerk Sander",
+ "titel": "Möbel nach Maß aus ehrlichem Holz",
+ "unter": "Beschreiben Sie Ihr Projekt mit Maßen und Fotos. Wir planen, fertigen und montieren.",
+ "links": "Projekte;Anfrage;Ablauf;Kontakt",
+ "navButton": "Anfrage senden",
+ "heroButtons": [
+  "Projekt anfragen",
+  "Referenzen ansehen"
+ ],
+ "akzent": [
+  "#a85a0c",
+  "#1f7a3f"
+ ],
+ "features": {
+  "titel": "Was wir fertigen",
+  "items": "Einbauschränke|Passgenau unter Schrägen und in Nischen;Küchen und Möbel|Individuelle Entwürfe, auf Ihren Alltag abgestimmt;Treppen und Böden|Planung, Fertigung und Einbau aus Holz"
+ },
+ "kern": [
+  [
+   "anfrage",
+   {
+    "titel": "Projekt mit Maßen anfragen",
+    "typ": "projekt",
+    "felder": "Name*|text;E-Mail*|email;Telefon|tel;Was soll entstehen?*|area;Maße (Breite, Höhe, Tiefe in cm)|text;Fotos der Situation|datei;Gewünschtes Holz oder Material|text",
+    "button": "Projekt anfragen"
+   }
+  ],
+  [
+   "katalog",
+   {
+    "titel": "Referenz-Projekte",
+    "modus": "anzeige",
+    "items": "Einbauschrank unter Dachschräge|Schrank|0|Eiche, Schiebetüren, individuell angepasst;Massivholz-Esstisch|Tisch|0|Ausziehbar, geölte Oberfläche;Bibliothek im Flur|Regal|0|Nischenlösung mit Beleuchtung;Treppe mit Massivholzstufen|Treppe|0|Neubau mit Geländer"
+   }
+  ]
+ ],
+ "zusatz": {
+  "ablauf": {
+   "titel": "Vom Entwurf zum Möbel",
+   "schritte": "Anfrage|Maße und Wünsche beschreiben;Beratung|Aufmaß und Materialauswahl;Fertigung|In unserer Werkstatt gebaut;Montage|Einbau und Übergabe vor Ort"
+  },
+  "team": {
+   "titel": "Das Werkstattteam",
+   "personen": "Jan Sander|Schreinermeister|Entwirft und begleitet jedes Projekt;Lena Voigt|Tischlerin|Spezialistin für Oberflächen und Details;Paul Hartwig|Auszubildender|Lernt gerade den Treppenbau"
+  },
+  "kennzahlen": {
+   "titel": "Werkstatt in Zahlen",
+   "werte": "25|Jahre Werkstatt;60|Projekte pro Jahr;8|Holzarten im Lager"
+  },
+  "faq": {
+   "titel": "Häufige Fragen",
+   "fragen": "Wie genau müssen meine Maße sein?|Grobe Maße genügen, das genaue Aufmaß nehmen wir vor Ort.;Wie lange dauert ein Möbelprojekt?|Meist mehrere Wochen, abhängig von Größe und Materiallieferung.;Arbeiten Sie nur mit Massivholz?|Nein, wir beraten auch zu Platten und Mischlösungen.;Können Sie Möbel reparieren?|Ja, kleinere Reparaturen und Aufarbeitung bieten wir an."
+  },
+  "oeffnung": {
+   "titel": "Werkstatt",
+   "zeiten": "Mo–Fr|7–16 Uhr;Beratung|nach Terminvereinbarung",
+   "adresse": "Zimmerweg 3, 70173 Stuttgart"
+  }
+ },
+ "adminAufgaben": [
+  "Projektanfragen prüfen und Aufmaßtermine planen",
+  "Referenzprojekte mit Bildern pflegen",
+  "Angebote nachfassen",
+  "Texte zu Holzarten aktualisieren"
+ ],
+ "regeln": [
+  "Maße gelten als Vorabangabe, verbindlich ist das Aufmaß vor Ort",
+  "Fotos werden nur zur Bearbeitung der Anfrage genutzt",
+  "Angebote enthalten Material, Fertigung und Montage getrennt"
+ ],
+ "postIdeen": [
+  "Wie entsteht ein Einbauschrank?",
+  "Eiche oder Buche? Unterschiede im Alltag",
+  "Blick in die Werkstatt am Morgen",
+  "Vorher und nachher: Nische wird Bibliothek",
+  "Pflegetipps für geölte Holzoberflächen",
+  "Unser Auszubildender stellt sich vor"
+ ],
+ "hashtags": [
+  "schreinerei",
+  "tischler",
+  "massivholz",
+  "moebel",
+  "einbauschrank",
+  "holzhandwerk",
+  "stuttgart"
+ ],
+ "bildmotive": [
+  "Hobelbank mit frischem Holz",
+  "Einbauschrank unter Dachschräge",
+  "Detail einer geölten Eichenplatte",
+  "Schreiner beim Aufmaß"
+ ],
+ "rechtshinweis": "Impressum mit Handwerkskammer-Angaben und Datenschutz für hochgeladene Fotos sind Pflicht, Maßanfertigungen sind vom Widerrufsrecht regelmäßig ausgenommen, Hinweis rechtlich prüfen lassen."
+}

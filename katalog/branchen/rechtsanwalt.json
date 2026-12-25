@@ -1,0 +1,25 @@
+{
+ "id":"rechtsanwalt","name":"Rechtsanwaltskanzlei","gruppe":"Dienstleistung",
+ "erkennung":"rechtsanwalt|rechtsanwältin|anwaltskanzlei|erstberatung|arbeitsrecht|mietrecht|familienrecht|verkehrsrecht",
+ "marke":"Kanzlei Voss & Reinhardt","titel":"Ihr Recht, sorgfältig vertreten","unter":"Beratung und Vertretung in Arbeits-, Miet- und Familienrecht. Erstberatung online anfragen, Rückmeldung in der Regel am nächsten Werktag.",
+ "links":"Rechtsgebiete;Anwälte;Erstberatung;Kontakt","navButton":"Erstberatung anfragen","heroButtons":["Erstberatung anfragen","Rechtsgebiete"],
+ "akzent":["#ab3a4b","#8650a0"],
+ "features":{"titel":"Rechtsgebiete","items":"Arbeitsrecht|Kündigung, Abfindung, Arbeitszeugnis und Vertragsprüfung;Mietrecht|Nebenkosten, Mieterhöhung, Kündigung und Kaution;Familienrecht|Trennung, Unterhalt, Sorgerecht und Eheverträge;Verkehrsrecht|Unfallabwicklung, Bußgeld und Schadensersatz;Erbrecht|Testament, Pflichtteil und Nachlassfragen;Vertragsrecht|Prüfung und Gestaltung von Verträgen"},
+ "kern":[
+  ["anfrage",{"titel":"Erstberatung anfragen","typ":"Erstberatung","felder":"Name*|text;E-Mail*|email;Telefon|tel;Rechtsgebiet*|text;Worum geht es?*|area;Wunschtermin|date;Dokumente (optional)|datei","button":"Anfrage senden"}]
+ ],
+ "zusatz":{
+  "ablauf":{"titel":"Von der Anfrage zur Beratung","schritte":"Anfrage|Schildern Sie kurz Ihr Anliegen;Rückmeldung|Wir nennen Termin und Kosten der Erstberatung;Beratung|Persönlich, telefonisch oder per Video;Vorgehen|Wir besprechen mögliche Schritte und Risiken"},
+  "team":{"titel":"Die Anwälte","personen":"Dr. Henrik Voss|Rechtsanwalt|Arbeitsrecht und Vertragsrecht;Judith Reinhardt|Rechtsanwältin|Familien- und Erbrecht;Marco Delling|Rechtsanwalt|Miet- und Verkehrsrecht"},
+  "preise":{"titel":"Kosten im Überblick","tarife":"Erstberatung Verbraucher|ab 190 €|Gesetzliche Obergrenze beachtet, zzgl. USt.;Außergerichtliche Vertretung|nach RVG|Abrechnung nach Gegenstandswert;Beratungshilfe|nach Prüfung|Bei geringem Einkommen möglich"},
+  "faq":{"titel":"Häufige Fragen","fragen":"Was kostet die Erstberatung?|Für Verbraucher gilt eine gesetzliche Obergrenze. Wir nennen den Betrag vorab.;Ist meine Anfrage vertraulich?|Ja, wir unterliegen der anwaltlichen Verschwiegenheit.;Kann ich auch online beraten werden?|Ja, per Telefon oder Videogespräch.;Wie schnell bekomme ich eine Antwort?|In der Regel am nächsten Werktag."},
+  "zitat":{"text":"Ruhig, verständlich und ohne Fachchinesisch erklärt, was auf mich zukommt.","autor":"Beispielstimme einer Mandantin"},
+  "oeffnung":{"titel":"Erreichbarkeit","zeiten":"Mo–Do|9–17 Uhr;Fr|9–14 Uhr;Termine|nach Vereinbarung","adresse":"Börsenstraße 21, 60313 Frankfurt am Main"}
+ },
+ "adminAufgaben":["Anfragen sichten und Interessenkonflikt prüfen","Beratungstermine zusagen","Rechtsgebiete und Texte pflegen","Eingegangene Dokumente vertraulich ablegen"],
+ "regeln":["Anfrage braucht Name und E-Mail","Keine Rechtsberatung oder Erfolgsaussage im Formular","Einwilligung zur Datenverarbeitung vor dem Absenden"],
+ "postIdeen":["Kündigung erhalten? Diese Fristen sollten Sie kennen","Mietrecht kurz erklärt: Nebenkostenabrechnung prüfen","Wir stellen unser Team vor","Was gehört in ein Testament?","Wann lohnt sich eine Erstberatung?","Unfall erlebt: die ersten Schritte"],
+ "hashtags":["rechtsanwalt","arbeitsrecht","mietrecht","familienrecht","erstberatung","frankfurt"],
+ "bildmotive":["Ruhiger Beratungsraum mit Tisch und Akten","Anwältin im Gespräch mit Mandant","Kanzleieingang mit Namensschild"],
+ "rechtshinweis":"Berufsrecht (BRAO, BORA, UWG) beachten: sachliche Information, keine Erfolgsversprechen oder reißerische Werbung; Impressum, Kammerangaben und Datenschutz Pflicht."
+}

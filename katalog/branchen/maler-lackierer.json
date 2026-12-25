@@ -1,0 +1,96 @@
+{
+ "id": "maler-lackierer",
+ "name": "Malerbetrieb",
+ "gruppe": "Handwerk",
+ "erkennung": "maler|lackierer|malerarbeiten|fassadenanstrich|tapezieren|spachteln|wandgestaltung|renovierung",
+ "marke": "Farbatelier Lorenz",
+ "titel": "Wände, die zu Ihnen passen",
+ "unter": "Senden Sie Fotos Ihrer Räume und erhalten Sie ein unverbindliches Angebot für Innen und Außen.",
+ "links": "Leistungen;Angebot;Referenzen;Kontakt",
+ "navButton": "Angebot anfragen",
+ "heroButtons": [
+  "Angebot anfragen",
+  "Leistungen ansehen"
+ ],
+ "akzent": [
+  "#be185d",
+  "#d03a3a"
+ ],
+ "features": {
+  "titel": "Unsere Arbeit",
+  "items": "Innenräume|Streichen, Spachteln und Tapezieren mit sauberem Abkleben;Fassade|Anstrich und Schutz für Außenwände nach Untergrundprüfung;Lackierarbeiten|Türen, Zargen und Möbel mit gleichmäßiger Oberfläche"
+ },
+ "kern": [
+  [
+   "anfrage",
+   {
+    "titel": "Angebot mit Fotos anfragen",
+    "typ": "angebot",
+    "felder": "Name*|text;E-Mail*|email;Telefon|tel;Was soll gestrichen werden?*|area;Ungefähre Fläche in qm|number;Fotos der Räume|datei;Wunschzeitraum|date",
+    "button": "Angebot anfordern"
+   }
+  ]
+ ],
+ "zusatz": {
+  "ablauf": {
+   "titel": "Vom Foto zur fertigen Wand",
+   "schritte": "Fotos senden|Räume knipsen und Wünsche notieren;Angebot|Wir melden uns mit Einschätzung und Terminvorschlag;Vorbereitung|Möbel schützen, Untergrund prüfen;Ausführung|Streichen, Nacharbeiten und Übergabe"
+  },
+  "preise": {
+   "titel": "Orientierung pro Quadratmeter",
+   "tarife": "Wandanstrich innen|ab 8 €|Je nach Zustand und Vorarbeiten;Tapezieren|ab 12 €|Inklusive Untergrundvorbereitung;Fassadenanstrich|ab 22 €|Abhängig von Gerüst und Untergrund"
+  },
+  "faq": {
+   "titel": "Häufige Fragen",
+   "fragen": "Muss ich Möbel selbst ausräumen?|Kleine Dinge bitte ja, schwere Möbel schieben und decken wir ab.;Wie lange trocknet ein Anstrich?|Meist ist ein Raum nach einem Tag wieder nutzbar, je nach Farbe und Raumklima.;Beraten Sie zur Farbwahl?|Ja, wir bringen Farbmuster mit und besprechen Licht im Raum.;Arbeiten Sie sauber?|Wir kleben ab, decken Böden ab und reinigen nach der Arbeit."
+  },
+  "zitat": {
+   "text": "Die Wohnung sah nach zwei Tagen aus wie neu, und wir mussten kaum etwas vorbereiten.",
+   "autor": "Beispielstimme einer Mieterin"
+  },
+  "kennzahlen": {
+   "titel": "Betrieb in Zahlen",
+   "werte": "15|Jahre am Pinsel;5|Maler im Team;350|Räume pro Jahr gestrichen"
+  },
+  "oeffnung": {
+   "titel": "Erreichbarkeit",
+   "zeiten": "Mo–Fr|7–16 Uhr;Beratung|nach Absprache",
+   "adresse": "Färbergasse 9, 80331 München"
+  }
+ },
+ "adminAufgaben": [
+  "Anfragen sichten und Besichtigung planen",
+  "Angebote versenden und nachfassen",
+  "Referenzbilder pflegen",
+  "Farbtrends und Leistungstexte aktualisieren"
+ ],
+ "regeln": [
+  "Angebote sind unverbindlich bis zur Auftragserteilung",
+  "Fotos sind nicht Pflicht, helfen aber bei der Einschätzung",
+  "Ohne Name und Kontakt keine Anfrage"
+ ],
+ "postIdeen": [
+  "Vorher und nachher: Wohnzimmer in Salbeigrün",
+  "Welche Farbe macht kleine Räume größer?",
+  "So bereiten Sie den Maler-Termin vor",
+  "Fassadenanstrich: Wann ist der richtige Zeitpunkt?",
+  "Ein Tag auf der Baustelle",
+  "Schimmel an der Wand: Erste Hinweise"
+ ],
+ "hashtags": [
+  "maler",
+  "malerarbeiten",
+  "wandfarbe",
+  "renovierung",
+  "fassade",
+  "lackieren",
+  "muenchen"
+ ],
+ "bildmotive": [
+  "Maler streicht eine Wand in warmem Weiß",
+  "Farbmuster auf einem Tisch",
+  "Frisch gestrichenes Wohnzimmer",
+  "Fassade mit Gerüst"
+ ],
+ "rechtshinweis": "Impressum mit Handwerkskammer-Angaben und Datenschutz für hochgeladene Fotos sind Pflicht, Preise als unverbindliche Richtwerte kennzeichnen."
+}

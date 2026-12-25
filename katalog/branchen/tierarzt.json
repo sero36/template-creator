@@ -1,0 +1,23 @@
+{
+ "id":"tierarzt","name":"Tierarztpraxis","gruppe":"Gesundheit",
+ "erkennung":"tierarzt|tierärzt|tierklinik|impfung hund|kastration|haustier|kleintier|tierpraxis",
+ "marke":"Tierpraxis Wiesengrund","titel":"Gut betreut: Hund, Katze und Kleintier","unter":"Vorsorge, Impfungen und Behandlung mit Ruhe und Erfahrung. Termin online oder im Notfall direkt anrufen.",
+ "links":"Leistungen;Notfall;Termin;Kontakt","navButton":"Termin buchen","heroButtons":["Termin buchen","Notfall-Hinweise"],
+ "akzent":["#b45309","#4d7c0f"],
+ "features":{"titel":"Für Tier und Halter","items":"Ruhige Behandlung|Wenig Stress durch getrennte Wartebereiche für Hund und Katze;Vorsorge|Impfplan, Entwurmung und Gesundheitscheck zum festen Zeitpunkt;Klare Beratung|Wir erklären Befund und Kosten, bevor wir behandeln"},
+ "kern":[["termin",{"titel":"Termin für Ihr Tier","button":"Termin buchen","hinweis":"Bei akuter Atemnot, starker Blutung oder Vergiftung bitte nicht online buchen, sondern sofort anrufen.","leistungen":"Impfung und Gesundheitscheck|30|55;Allgemeine Sprechstunde|20|45;Zahnkontrolle|30|60;Chip und Heimtierausweis|15|40;Kastration Beratung|30|0;Welpen- und Kittenstart|30|50","tage":"Mo,Di,Mi,Do,Fr,Sa","zeiten":"08:00,08:30,09:00,09:30,10:00,10:30,11:00,15:00,15:30,16:00,16:30,17:00"}]],
+ "zusatz":{
+  "text":{"titel":"Notfall: so gehen wir vor","text":"Bei akuten Notfällen rufen Sie uns bitte direkt an, damit wir uns vorbereiten können. Außerhalb der Sprechzeiten nennt der Anrufbeantworter den diensthabenden Notdienst der Region."},
+  "ablauf":{"titel":"Ihr Besuch","schritte":"Termin wählen|Tierart und Anlass angeben;Ankommen|Kurze Anmeldung, Impfpass bereithalten;Untersuchung|Befund und Plan werden erklärt;Nachsorge|Hinweise zur Pflege und Erinnerung zur nächsten Impfung"},
+  "team":{"titel":"Das Praxisteam","personen":"Dr. Katrin Vogel|Tierärztin|Schwerpunkt Hund und Katze;Dr. Ole Marquardt|Tierarzt|Schwerpunkt Kleintiere und Zahnbehandlung;Sandra Pohl|Tiermedizinische Fachangestellte|Betreut Anmeldung und Labor"},
+  "faq":{"titel":"Häufige Fragen","fragen":"Was kostet eine Impfung?|Der Preis steht bei der Terminwahl, Impfstoff und Check sind enthalten.;Behandeln Sie auch Kaninchen und Meerschweinchen?|Ja, bitte geben Sie die Tierart bei der Buchung an.;Was gilt bei einem Notfall?|Rufen Sie uns an. Außerhalb der Zeiten hilft der Notdienst, den die Ansage nennt.;Muss ich einen Transportkorb mitbringen?|Für Katzen und Kleintiere ja, Hunde bitte an der Leine."},
+  "oeffnung":{"titel":"Sprechzeiten","zeiten":"Mo–Fr|8–11 und 15–18 Uhr;Sa|9–12 Uhr;Notfall|telefonisch erreichbar","adresse":"Wiesengrund 3, 28195 Bremen"},
+  "zitat":{"text":"Unser Kater war ruhig, weil wir alles vorher erklärt bekamen.","autor":"Beispielstimme eines Katzenhalters"}
+ },
+ "adminAufgaben":["Termine bestätigen oder verschieben","Leistungen und Preise pflegen","Notdienst-Hinweis aktualisieren","Urlaub und Vertretung eintragen"],
+ "regeln":["Ein Zeitfenster kann nur einmal gebucht werden","Termin braucht Name, Telefon und Tierart","Notfallhinweis bleibt auf der Terminseite sichtbar"],
+ "postIdeen":["Impferinnerung: Ist der Impfpass noch aktuell","Tipp: Zecken im Frühjahr richtig entfernen","Wir stellen unser Team vor","Giftige Pflanzen im Garten","Freie Termine diese Woche","So gelingt der Transport mit der Katze"],
+ "hashtags":["tierarzt","haustier","hund","katze","kleintier","impfung","bremen"],
+ "bildmotive":["Hund auf dem Untersuchungstisch mit Tierärztin","Katze im Transportkorb im Wartebereich","Heller Behandlungsraum mit Waage"],
+ "rechtshinweis":"Impressum, Datenschutz und Berufsbezeichnung angeben; Notdienstregelung der Tierärztekammer beachten; keine Heilversprechen."
+}

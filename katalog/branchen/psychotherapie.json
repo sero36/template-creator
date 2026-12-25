@@ -1,0 +1,23 @@
+{
+ "id":"psychotherapie","name":"Psychotherapeutische Praxis","gruppe":"Gesundheit",
+ "erkennung":"psychotherapie|psychotherapeut|verhaltenstherapie|erstgespräch|psychologisch|tiefenpsychologie|beratungsgespräch|therapieplatz",
+ "marke":"Praxis Stillwasser","titel":"Ein erstes Gespräch, vertraulich und ohne Druck","unter":"Psychotherapeutische Praxis in ruhiger Lage. Schreiben Sie uns kurz, wir melden uns diskret zurück.",
+ "links":"Angebot;Ablauf;Anfrage;Kontakt","navButton":"Erstgespräch anfragen","heroButtons":["Erstgespräch anfragen","So läuft es ab"],
+ "akzent":["#5b5f97","#7a4f8f"],
+ "features":{"titel":"Was Ihnen wichtig sein kann","items":"Vertraulich|Ihre Angaben unterliegen der Schweigepflicht und werden nur für die Antwort genutzt;Ohne Verpflichtung|Das Erstgespräch klärt, ob die Zusammenarbeit für beide passt;Erreichbar|Wir antworten in der Regel innerhalb weniger Werktage"},
+ "kern":[["anfrage",{"titel":"Anfrage für ein Erstgespräch","typ":"Erstgespräch","felder":"Name*|text;E-Mail*|email;Telefon (optional)|tel;Wunschzeit|text;Kurze Nachricht ohne Details|area","button":"Anfrage senden"}]],
+ "zusatz":{
+  "text":{"titel":"Wichtiger Hinweis","text":"Bitte schildern Sie in der Anfrage keine Einzelheiten Ihrer Beschwerden. In akuten Krisen wenden Sie sich an den ärztlichen Bereitschaftsdienst unter 116 117 oder den Notruf 112."},
+  "ablauf":{"titel":"Von der Anfrage zum Erstgespräch","schritte":"Anfrage|Sie senden Kontaktdaten und Wunschzeit;Rückmeldung|Wir melden uns per Telefon oder E-Mail;Erstgespräch|Wir lernen uns kennen und klären Anliegen;Planung|Wir besprechen mögliche nächste Schritte und Kostenträger"},
+  "team":{"titel":"Wer Sie begleitet","personen":"Dr. Helena Roth|Psychologische Psychotherapeutin|Arbeitet mit Erwachsenen;Marc Dietrich|Psychotherapeut|Arbeitet mit Paaren und jungen Erwachsenen"},
+  "faq":{"titel":"Häufige Fragen","fragen":"Wer trägt die Kosten?|Das hängt von Versicherung und Verfahren ab und wird im Erstgespräch geklärt.;Wie lange muss ich warten?|Die Wartezeit nennen wir Ihnen in der Antwort, sie kann schwanken.;Ist alles vertraulich?|Ja, wir unterliegen der Schweigepflicht.;Gibt es Online-Termine?|Nach Absprache sind Videotermine für bestimmte Anliegen möglich."},
+  "oeffnung":{"titel":"Praxiszeiten","zeiten":"Mo–Do|9–19 Uhr nach Termin;Telefon|Di und Do 10–12 Uhr","adresse":"Stillwasserweg 2, 80331 München"},
+  "zitat":{"text":"Schon die Antwort auf meine Anfrage war freundlich und klar.","autor":"Beispielstimme einer Ratsuchenden"}
+ },
+ "adminAufgaben":["Anfragen lesen und beantworten","Wartezeit-Hinweis aktualisieren","Urlaub und Vertretung eintragen","Datenschutzhinweis prüfen","Erledigte Anfragen löschen"],
+ "regeln":["Anfrage braucht Name und E-Mail oder Telefon","Keine Gesundheitsdaten in Pflichtfeldern abfragen","Krisenhinweis bleibt immer sichtbar"],
+ "postIdeen":["Wie läuft ein Erstgespräch ab","Neue Praxiszeiten ab Herbst","Atemübung für zwischendurch","Was Schweigepflicht bedeutet","Hinweis zu Wartezeiten und Anfragen","Wo es in Krisen schnelle Hilfe gibt"],
+ "hashtags":["psychotherapie","erstgespraech","praxis","seelischegesundheit","vertraulich","muenchen","achtsamkeit"],
+ "bildmotive":["Ruhiger Gesprächsraum mit zwei Sesseln","Pflanze am Fenster mit weichem Licht","Eingangsbereich der Praxis ohne Personen"],
+ "rechtshinweis":"Heilmittelwerbegesetz und Berufsordnung beachten: keine Heilversprechen, keine Diagnosen oder Patientenberichte; Schweigepflicht, Impressum und Datenschutz (Gesundheitsdaten) beachten."
+}

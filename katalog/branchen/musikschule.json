@@ -1,0 +1,24 @@
+{
+ "id":"musikschule","name":"Musikschule","gruppe":"Bildung & Sport",
+ "erkennung":"musikschule|instrumentalunterricht|klavierunterricht|gitarrenunterricht|gesangsunterricht|schlagzeug|probestunde|musikunterricht",
+ "marke":"Tonwerk Musikschule","titel":"Musik lernen, die zu dir passt","unter":"Klavier, Gitarre, Gesang und mehr. Probestunde anfragen und den passenden Platz finden.",
+ "links":"Instrumente;Preise;Probestunde;Kontakt","navButton":"Probestunde anfragen","heroButtons":["Probestunde anfragen","Instrumente ansehen"],
+ "akzent":["#a925b8","#b45309"],
+ "features":{"titel":"Bei uns spielst du","items":"Einzelunterricht|Persönlicher Plan, eigenes Tempo, Stücke nach Geschmack;Alle Altersgruppen|Von Kindern bis Erwachsenen, Anfänger und Wiedereinsteiger;Auftritte|Regelmäßige Vorspielabende in kleinem Rahmen"},
+ "kern":[["anfrage",{"titel":"Probestunde anfragen","typ":"Probestunde","felder":"Name*|text;E-Mail*|email;Telefon|tel;Instrument*|text;Alter|number;Vorerfahrung|area;Wunschtermin|text","button":"Probestunde anfragen"}],
+  ["termin",{"titel":"Termin für die Probestunde","button":"Probestunde buchen","hinweis":"Die Probestunde ist unverbindlich. Instrumente stellen wir zur Verfügung. Absagen bis 24 Stunden vorher.","leistungen":"Probestunde Klavier|30|15;Probestunde Gitarre|30|15;Probestunde Gesang|30|15;Probestunde Schlagzeug|30|15;Probestunde Violine|30|15","tage":"Mo,Di,Mi,Do,Fr,Sa","zeiten":"14:00,14:45,15:30,16:15,17:00,17:45,18:30"}]],
+ "zusatz":{
+  "preise":{"titel":"Unterrichtsgebühren","tarife":"Einzelunterricht 30 Minuten|69 € im Monat|Wöchentlich, vier Termine;Einzelunterricht 45 Minuten|98 € im Monat|Für Fortgeschrittene;Kleingruppe|42 € im Monat|Bis zu drei Personen"},
+  "team":{"titel":"Unsere Lehrkräfte","personen":"Clara Winter|Klavier und Gesang|Schwerpunkt Anfänger und Chor;Ben Lorenz|Gitarre und Bass|Schwerpunkt Pop und Rock;Aylin Demir|Violine|Schwerpunkt Kinder und Orchester"},
+  "ablauf":{"titel":"Der Weg zum Unterricht","schritte":"Anfrage|Instrument und Wunschzeit nennen;Probestunde|Kennenlernen und erste Töne;Vereinbarung|Fester Termin und Gebühr;Vorspielabend|Gemeinsames Auftreten"},
+  "faq":{"titel":"Häufige Fragen","fragen":"Brauche ich ein eigenes Instrument?|Für die Probestunde nicht, zum Üben zu Hause ist es später sinnvoll.;Ab welchem Alter geht es los?|Je nach Instrument etwa ab 6 Jahren, Gesang ab 10 Jahren.;Wie lange läuft der Vertrag?|Mit klarer Kündigungsfrist, Details in der Antwort.;Was passiert bei Ausfall?|Abgesagte Stunden holen wir nach Absprache nach."},
+  "zitat":{"text":"Nach drei Wochen konnte mein Sohn sein erstes Lied spielen.","autor":"Beispielstimme eines Vaters"},
+  "oeffnung":{"titel":"Unterrichtszeiten","zeiten":"Mo–Fr|14–20 Uhr;Sa|10–14 Uhr","adresse":"Tonwerkstraße 11, 04109 Leipzig"}
+ },
+ "adminAufgaben":["Anfragen und Termine bestätigen","Instrumente und Lehrkräfte pflegen","Unterrichtsgebühren anpassen","Ausfälle und Nachholtermine planen"],
+ "regeln":["Ein Zeitfenster kann nur einmal gebucht werden","Anfrage braucht Name, Kontakt und Instrument","Probestunde ist unverbindlich, Absage bis 24 Stunden vorher"],
+ "postIdeen":["Lied der Woche für Anfänger","Freie Plätze für Klavier","Vorspielabend Rückblick","Wir stellen eine Lehrkraft vor","Üben ohne Frust: drei Tipps","So läuft die erste Probestunde"],
+ "hashtags":["musikschule","klavier","gitarre","gesang","probestunde","leipzig","musik"],
+ "bildmotive":["Klavier im hellen Unterrichtsraum","Lehrer und Schüler an der Gitarre","Notenständer mit Noten"],
+ "rechtshinweis":"Impressum, Datenschutz und Einwilligung der Erziehungsberechtigten bei Minderjährigen; Vertragsdauer, Kündigung und Preise klar angeben; Fotos von Auftritten nur mit Einwilligung."
+}

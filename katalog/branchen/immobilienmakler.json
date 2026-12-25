@@ -1,0 +1,26 @@
+{
+ "id":"immobilienmakler","name":"Immobilienmakler","gruppe":"Dienstleistung",
+ "erkennung":"immobilienmakler|immobilien|maklerin|wohnung verkaufen|haus verkaufen|besichtigung|wertermittlung|exposé",
+ "marke":"Hausgold Immobilien Nordlicht","titel":"Das passende Zuhause finden und verkaufen","unter":"Ausgewählte Immobilien in Hamburg und Umgebung. Besichtigung anfragen oder Ihre Immobilie bewerten lassen.",
+ "links":"Objekte;Bewertung;Ablauf;Kontakt","navButton":"Besichtigung anfragen","heroButtons":["Objekte ansehen","Wert ermitteln lassen"],
+ "akzent":["#a14a12","#876516"],
+ "features":{"titel":"Unser Service","items":"Verkauf|Preisfindung, Exposé, Besichtigungen und Notartermin begleitet;Vermietung|Mieterauswahl, Unterlagencheck und Übergabeprotokoll;Bewertung|Marktorientierte Einschätzung mit Vor-Ort-Termin"},
+ "kern":[
+  ["katalog",{"titel":"Aktuelle Objekte","modus":"anzeige","items":"3-Zimmer-Altbauwohnung|Kauf|465000|Eimsbüttel, 82 m², Balkon, Dielenboden;Reihenhaus mit Garten|Kauf|689000|Wandsbek, 128 m², Baujahr 1998;Helle 2-Zimmer-Wohnung|Miete|1250|Winterhude, 54 m², Einbauküche, kalt;Familienhaus am Park|Kauf|879000|Bergedorf, 160 m², Doppelgarage;Dachgeschoss-Loft|Miete|1890|Altona, 96 m², Terrasse, kalt;Grundstück Bauland|Kauf|395000|Norderstedt, 620 m², erschlossen"}],
+  ["anfrage",{"titel":"Besichtigung oder Bewertung anfragen","typ":"Besichtigung / Bewertung","felder":"Name*|text;E-Mail*|email;Telefon|tel;Ich möchte*|text;Objekt oder Adresse|text;Nachricht|area","button":"Anfrage senden"}]
+ ],
+ "zusatz":{
+  "ablauf":{"titel":"So verkaufen wir Ihre Immobilie","schritte":"Erstgespräch|Wir lernen Objekt und Ziele kennen;Bewertung|Einschätzung nach Lage, Zustand und Markt;Vermarktung|Exposé, Fotos und Besichtigungen;Abschluss|Begleitung bis zur Schlüsselübergabe"},
+  "team":{"titel":"Ihr Team","personen":"Lena Ahrens|Immobilienberaterin|Verkauf und Bewertung;Piet Sommerfeld|Berater Vermietung|Kümmert sich um Mieter und Übergaben"},
+  "kennzahlen":{"titel":"Beispiel-Eckdaten","werte":"14|Jahre am Hamburger Markt;38|Objekte im Jahr vermittelt;5|Werktage bis zum Erstexposé"},
+  "faq":{"titel":"Häufige Fragen","fragen":"Was kostet die Bewertung?|Die erste Einschätzung ist unverbindlich. Details nennen wir im Gespräch.;Wer zahlt die Maklercourtage?|Das richtet sich nach dem Bestellerprinzip und Ihrem Vertrag.;Welche Unterlagen brauche ich?|Grundbuchauszug, Grundrisse und Energieausweis, wir helfen beim Zusammenstellen.;Wie läuft eine Besichtigung ab?|Wir vereinbaren feste Termine und begleiten Sie durch das Objekt."},
+  "text":{"titel":"Über uns","text":"Hausgold Immobilien Nordlicht ist ein kleines Hamburger Maklerbüro. Wir betreuen wenige Objekte gleichzeitig, damit jede Anfrage persönlich beantwortet wird."},
+  "oeffnung":{"titel":"Bürozeiten","zeiten":"Mo–Fr|9–18 Uhr;Sa|Besichtigungen nach Absprache","adresse":"Elbchaussee 58, 22765 Hamburg"}
+ },
+ "adminAufgaben":["Objekte einstellen, ändern und ausblenden","Besichtigungsanfragen beantworten","Bewertungsanfragen zuordnen","Objekt als reserviert oder verkauft markieren"],
+ "regeln":["Verkaufte Objekte werden aus der Liste entfernt","Anfrage braucht Name und Kontakt","Preise nur mit Angabe Kauf oder Miete"],
+ "postIdeen":["Neu im Angebot: Altbauwohnung in Eimsbüttel","Fünf Tipps für schöne Verkaufsfotos","Was Ihr Energieausweis aussagt","Wie wird der Wert einer Immobilie eingeschätzt?","Besichtigung vorbereitet: die Checkliste für Käufer","Verkauft: ein Reihenhaus findet neue Besitzer"],
+ "hashtags":["immobilien","immobilienmakler","hamburg","wohnungkaufen","hausverkauf","besichtigung"],
+ "bildmotive":["Helles Wohnzimmer mit Parkettboden","Reihenhaus mit Garten am Abend","Maklerin übergibt Schlüssel","Altbaufassade mit Balkonen"],
+ "rechtshinweis":"Pflichtangaben im Exposé (Energieausweis nach GEG, Courtage nach Bestellerprinzip), Erlaubnis nach § 34c GewO, Impressum und Datenschutz beachten."
+}

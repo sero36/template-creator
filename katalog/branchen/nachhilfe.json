@@ -1,0 +1,23 @@
+{
+ "id":"nachhilfe","name":"Nachhilfe und Lernförderung","gruppe":"Bildung & Sport",
+ "erkennung":"nachhilfe|lernförderung|nachhilfeunterricht|probestunde|abiturvorbereitung|hausaufgabenhilfe|mathenachhilfe|prüfungsvorbereitung",
+ "marke":"Lernwerk Nordstern","titel":"Besser verstehen, sicherer lernen","unter":"Nachhilfe in kleinen Gruppen oder einzeln. Fragen Sie eine kostenlose Probestunde an.",
+ "links":"Fächer;Preise;Probestunde;Kontakt","navButton":"Probestunde anfragen","heroButtons":["Probestunde anfragen","Preise ansehen"],
+ "akzent":["#1d6fb8","#d1470f"],
+ "features":{"titel":"So lernen wir","items":"Kleine Gruppen|Maximal vier Schüler pro Gruppe für echte Fragen;Passend zum Stoff|Wir arbeiten an Schulstoff, Lücken und Klausuren;Rückmeldung|Eltern erhalten kurze Berichte zum Lernfortschritt"},
+ "kern":[["anfrage",{"titel":"Probestunde anfragen","typ":"Probestunde","felder":"Name des Schülers*|text;Klasse*|number;Fach*|text;E-Mail der Eltern*|email;Telefon|tel;Wunschzeit|text;Worum geht es|area","button":"Probestunde anfragen"}]],
+ "zusatz":{
+  "preise":{"titel":"Preise im Überblick","tarife":"Gruppe 4 Personen|18 € pro Stunde|Zwei Stunden pro Woche möglich;Einzelstunde|38 € pro Stunde|Intensive Förderung;Prüfungsvorbereitung|ab 120 €|Paket mit sechs Stunden"},
+  "ablauf":{"titel":"Von der Anfrage zur Förderung","schritte":"Anfrage|Fach, Klasse und Wunschzeit senden;Probestunde|Wir klären Stand und Ziele;Plan|Wir vereinbaren Termine und Inhalte;Rückmeldung|Kurze Berichte an die Eltern"},
+  "team":{"titel":"Unsere Lehrkräfte","personen":"Miriam Sander|Mathematik und Physik|Lehramtsstudium, Schwerpunkt Mittelstufe;Paul Hinrichs|Deutsch und Englisch|Schwerpunkt Aufsatz und Prüfungsvorbereitung;Sofia Albrecht|Biologie und Chemie|Schwerpunkt Oberstufe"},
+  "faq":{"titel":"Häufige Fragen","fragen":"Ist die Probestunde kostenlos?|Ja, sie ist unverbindlich und kostenlos.;Wie lange läuft ein Vertrag?|Monatlich kündbar, Details nennen wir in der Antwort.;Welche Fächer gibt es?|Mathematik, Deutsch, Englisch, Naturwissenschaften und weitere nach Anfrage.;Wie läuft die Abrechnung?|Monatlich per Rechnung, Bildung-und-Teilhabe-Anträge unterstützen wir bei Bedarf."},
+  "kennzahlen":{"titel":"Lernwerk in Zahlen","werte":"4|Schüler pro Gruppe maximal;12|Fächer im Angebot;60|Minuten je Lerneinheit"},
+  "oeffnung":{"titel":"Unterrichtszeiten","zeiten":"Mo–Do|14–19 Uhr;Fr|14–17 Uhr;Sa|Prüfungsvorbereitung nach Termin","adresse":"Nordsternallee 18, 20095 Hamburg"}
+ },
+ "adminAufgaben":["Anfragen beantworten und Probestunde planen","Gruppen und Zeiten pflegen","Preise und Pakete anpassen","Rückmeldungen an Eltern dokumentieren"],
+ "regeln":["Anfrage braucht Name, Klasse, Fach und Kontakt","Probestunde ist unverbindlich","Keine Erfolgsgarantie in Texten"],
+ "postIdeen":["Lerntipp: Vokabeln mit Karten üben","Freie Gruppenplätze in Mathe","Wie läuft eine Probestunde","Wir stellen eine Lehrkraft vor","Fahrplan zur Klausurvorbereitung","Tipps gegen Prüfungsangst im Alltag"],
+ "hashtags":["nachhilfe","lernen","schule","mathe","probestunde","hamburg","pruefungsvorbereitung"],
+ "bildmotive":["Kleine Lerngruppe am Tisch","Schülerin mit Lehrerin vor dem Heft","Whiteboard mit Matheaufgabe"],
+ "rechtshinweis":"Impressum, Datenschutz und Einwilligung der Erziehungsberechtigten bei Minderjährigen; keine Erfolgs- oder Notengarantie; Widerrufs- und Kündigungsfristen klar angeben."
+}

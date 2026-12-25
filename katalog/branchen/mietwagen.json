@@ -1,0 +1,91 @@
+{
+ "id": "mietwagen",
+ "name": "Autovermietung",
+ "gruppe": "Mobilität",
+ "erkennung": "mietwagen|autovermietung|fahrzeugmiete|kleinwagen mieten|transporter mieten|mietauto|wochenendmiete|flotte",
+ "marke": "Roadly Nord",
+ "titel": "Mietwagen für jeden Anlass",
+ "unter": "Fahrzeug wählen, Zeitraum eintragen und online reservieren. Transparent und ohne lange Wartezeit.",
+ "links": "Flotte;Buchung;Preise;Kontakt",
+ "navButton": "Jetzt buchen",
+ "heroButtons": [
+  "Fahrzeug buchen",
+  "Flotte ansehen"
+ ],
+ "akzent": [
+  "#5b52d9",
+  "#2b6cb0"
+ ],
+ "features": {
+  "titel": "Darauf können Sie bauen",
+  "items": "Klare Preise|Tagespreis und Kaution vor der Buchung sichtbar;Verschiedene Klassen|Kleinwagen, Kombi und Transporter für Umzug oder Urlaub;Einfache Abholung|Fester Termin und Übergabe mit Checkliste"
+ },
+ "kern": [
+  [
+   "flotte",
+   {}
+  ],
+  [
+   "buchung",
+   {}
+  ]
+ ],
+ "zusatz": {
+  "ablauf": {
+   "titel": "So mieten Sie",
+   "schritte": "Fahrzeug wählen|Klasse und Zeitraum festlegen;Reservieren|Online mit Kontaktdaten;Abholung|Übergabe mit Fahrzeugcheck;Rückgabe|Zeit und Tankstand abstimmen"
+  },
+  "preise": {
+   "titel": "Orientierung nach Klasse",
+   "tarife": "Kleinwagen|ab 39 €|Pro Tag, Kilometer nach Paket;Kombi|ab 59 €|Pro Tag, ideal für Familien und Gepäck;Transporter|ab 79 €|Pro Tag, für Umzug und Transport"
+  },
+  "faq": {
+   "titel": "Häufige Fragen",
+   "fragen": "Was brauche ich zur Anmietung?|Gültigen Führerschein und Ausweis, mindestens das erforderliche Mindestalter.;Gibt es eine Kaution?|Ja, Höhe und Zahlungsweise stehen in der Buchung.;Sind Kilometer enthalten?|Das hängt vom Tarif, ein Kilometerpaket ist im Angebot genannt.;Kann ich stornieren?|Bis zu einem festgelegten Zeitpunkt, Bedingungen stehen in der Buchung."
+  },
+  "kennzahlen": {
+   "titel": "Flotte in Zahlen",
+   "werte": "24|Fahrzeuge in der Flotte;3|Klassen von Klein bis Transporter;7|Tage die Woche erreichbar"
+  },
+  "oeffnung": {
+   "titel": "Station",
+   "zeiten": "Mo–Fr|8–18 Uhr;Sa|9–14 Uhr;Rückgabe außerhalb|nach Absprache",
+   "adresse": "Hafenstraße 18, 20457 Hamburg"
+  }
+ },
+ "adminAufgaben": [
+  "Reservierungen bestätigen",
+  "Flotte und Preise pflegen",
+  "Fahrzeuge sperren bei Wartung",
+  "Kaution und Übergabe dokumentieren"
+ ],
+ "regeln": [
+  "Ein Fahrzeug kann im selben Zeitraum nur einmal gebucht werden",
+  "Mindestalter und Führerschein werden bei Übergabe geprüft",
+  "Kaution und Stornobedingungen vor der Buchung anzeigen"
+ ],
+ "postIdeen": [
+  "Welcher Wagen passt zum Wochenendtrip?",
+  "Transporter mieten: Tipps für den Umzug",
+  "Checkliste für die Fahrzeugübergabe",
+  "Neu in der Flotte: Kombi für Familien",
+  "Urlaub mit dem Mietwagen planen",
+  "Rückgabe leicht gemacht"
+ ],
+ "hashtags": [
+  "mietwagen",
+  "autovermietung",
+  "fahrzeugmiete",
+  "transporter",
+  "wochenende",
+  "hamburg",
+  "mobilitaet"
+ ],
+ "bildmotive": [
+  "Kleinwagen vor einer Hafenkulisse",
+  "Fahrzeugübergabe am Schalter",
+  "Kombi mit offenem Kofferraum",
+  "Transporter vor einem Wohnhaus"
+ ],
+ "rechtshinweis": "Preisangaben mit Mehrwertsteuer, Kaution, Haftungsbeschränkung und Stornobedingungen müssen klar sein, Widerrufsrecht entfällt bei Terminbuchung nach § 312g BGB, im Zweifel rechtlich prüfen."
+}

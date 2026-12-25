@@ -1,0 +1,98 @@
+{
+ "id": "autowerkstatt",
+ "name": "Autowerkstatt",
+ "gruppe": "Mobilität",
+ "erkennung": "autowerkstatt|kfz-werkstatt|reifenwechsel|inspektion|bremsen|ölwechsel|klimaservice|hu-vorbereitung",
+ "marke": "Schraubwerk Möller",
+ "titel": "Werkstatt-Termin in einer Minute",
+ "unter": "Inspektion, Reifenwechsel oder HU-Vorbereitung online buchen. Ehrliche Beratung, feste Preise vorab.",
+ "links": "Leistungen;Termin;Preise;Kontakt",
+ "navButton": "Termin buchen",
+ "heroButtons": [
+  "Termin buchen",
+  "Leistungen ansehen"
+ ],
+ "akzent": [
+  "#c2410c",
+  "#a16207"
+ ],
+ "features": {
+  "titel": "Unsere Werkstatt",
+  "items": "Terminbuchung|Zeitfenster online wählen, ohne Warteschleife;Transparente Preise|Sie kennen vorab die Richtwerte und bestätigen zusätzliche Arbeiten;Alle Marken|Inspektion, Bremsen und Reifen für viele Fahrzeugtypen"
+ },
+ "kern": [
+  [
+   "termin",
+   {
+    "titel": "Werkstatt-Termin buchen",
+    "button": "Termin verbindlich buchen",
+    "hinweis": "Bitte Kennzeichen und Fahrzeugschein zum Termin mitbringen. Absage bis 24 Stunden vorher.",
+    "leistungen": "Inspektion|120|0;Reifenwechsel|45|35;HU-Vorbereitung|60|49;Bremsencheck|45|0;Klimaservice|60|79;Ölwechsel|45|0",
+    "tage": "Mo,Di,Mi,Do,Fr",
+    "zeiten": "07:30,08:30,09:30,10:30,11:30,13:00,14:00,15:00"
+   }
+  ]
+ ],
+ "zusatz": {
+  "ablauf": {
+   "titel": "So läuft Ihr Termin",
+   "schritte": "Buchen|Leistung und Zeitfenster wählen;Abgeben|Kurzes Gespräch und Schlüsselübergabe;Prüfen|Wir melden zusätzliche Arbeiten vorab;Abholen|Rechnung und Hinweise zur nächsten Wartung"
+  },
+  "team": {
+   "titel": "Ihr Werkstattteam",
+   "personen": "Stefan Möller|Kfz-Meister|Leitet die Werkstatt und berät bei Reparaturen;Aylin Demir|Serviceberaterin|Nimmt Ihr Fahrzeug an und erklärt die Rechnung"
+  },
+  "preise": {
+   "titel": "Richtwerte für Standardleistungen",
+   "tarife": "Reifenwechsel|ab 35 €|Für vier Räder, ohne Neureifen;HU-Vorbereitung|ab 49 €|Sichtprüfung vor der Hauptuntersuchung;Klimaservice|ab 79 €|Prüfung und Füllung nach Bedarf"
+  },
+  "faq": {
+   "titel": "Häufige Fragen",
+   "fragen": "Muss ich Termine vorher buchen?|Ja, mit Termin sparen Sie Wartezeit und wir halten Material bereit.;Was ist bei der HU-Vorbereitung enthalten?|Eine Sichtprüfung der wichtigen Punkte, die Hauptuntersuchung führt eine Prüfstelle durch.;Gibt es Ersatzfahrzeuge?|Nach Verfügbarkeit, bitte beim Termin anfragen.;Dürfen Sie Garantiearbeiten ausführen?|Bitte klären Sie Ihre Garantie vorab mit uns."
+  },
+  "kennzahlen": {
+   "titel": "Werkstatt in Zahlen",
+   "werte": "20|Jahre Werkstattbetrieb;6|Hebebühnen;48|Stunden bis zum nächsten freien Termin"
+  },
+  "oeffnung": {
+   "titel": "Öffnungszeiten",
+   "zeiten": "Mo–Fr|7:30–17 Uhr;Sa|nach Absprache",
+   "adresse": "Schmiedeweg 5, 90402 Nürnberg"
+  }
+ },
+ "adminAufgaben": [
+  "Termine bestätigen oder verschieben",
+  "Leistungen, Dauer und Preise pflegen",
+  "Hebebühnen-Kapazität im Kalender prüfen",
+  "Urlaubstage sperren"
+ ],
+ "regeln": [
+  "Ein Zeitfenster kann nur einmal gebucht werden",
+  "Zusätzliche Arbeiten brauchen vorher Ihre Freigabe",
+  "Absage bis 24 Stunden vorher kostenlos"
+ ],
+ "postIdeen": [
+  "Wann Reifenwechsel wirklich nötig ist",
+  "Das passiert bei einer Inspektion",
+  "Bremsen quietschen: Was tun?",
+  "HU-Vorbereitung: Diese Punkte prüfen wir",
+  "Ein Blick in die Werkstatt",
+  "Winterreifen-Check vor dem ersten Frost"
+ ],
+ "hashtags": [
+  "autowerkstatt",
+  "kfzwerkstatt",
+  "reifenwechsel",
+  "inspektion",
+  "bremsencheck",
+  "auto",
+  "nuernberg"
+ ],
+ "bildmotive": [
+  "Mechaniker prüft die Bremsscheibe",
+  "Fahrzeug auf der Hebebühne",
+  "Reifenwechsel an einem Kombi",
+  "Serviceannahme mit Beraterin"
+ ],
+ "rechtshinweis": "Preise mit Mehrwertsteuer angeben, Kostenvoranschlag und Zustimmung zu Zusatzarbeiten sowie Gewährleistung sind rechtlich relevant, Impressum und Datenschutz Pflicht."
+}

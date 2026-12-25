@@ -1,0 +1,23 @@
+{
+ "id":"restaurant","name":"Restaurant","gruppe":"Gastronomie",
+ "erkennung":"restaurant|speisekarte|tischreservierung|mittagstisch|gasthaus|abendkarte|küche|wirtshaus",
+ "marke":"Gasthaus Zum Silbernen Krug","titel":"Frisch gekocht, herzlich serviert","unter":"Saisonale Küche aus der Region, hausgemachte Klassiker und ein Tisch, der auf dich wartet. Jetzt online reservieren.",
+ "links":"Speisekarte;Reservieren;Über uns;Kontakt","navButton":"Tisch reservieren","heroButtons":["Tisch reservieren","Speisekarte ansehen"],
+ "akzent":["#b4532a","#8a5a00"],
+ "features":{"titel":"Das macht uns aus","items":"Regional|Gemüse, Fleisch und Käse von Betrieben aus der Umgebung;Hausgemacht|Brühen, Saucen und Desserts kochen wir täglich frisch;Für jeden etwas|Vegetarische und vegane Gerichte stehen fest auf der Karte"},
+ "kern":[["anfrage",{"titel":"Tisch reservieren","typ":"Tischreservierung","felder":"Name*|text;E-Mail*|email;Telefon|tel;Datum*|date;Uhrzeit*|time;Personenzahl*|number;Besondere Wünsche|area","button":"Reservierung anfragen"}],["katalog",{"titel":"Unsere Speisekarte","modus":"anzeige","items":"Hausgemachte Kürbissuppe|Vorspeisen|7,50|Mit gerösteten Kernen und Kürbiskernöl;Wildkräutersalat|Vorspeisen|9,80|Saisonale Blätter, Ziegenfrischkäse, Walnüsse;Schweinebraten mit Kruste|Hauptgerichte|17,90|Dunkelbiersauce, Semmelknödel, Blaukraut;Gebratener Zander|Hauptgerichte|21,50|Auf Linsengemüse mit Zitronenbutter;Pilzrisotto|Vegetarisch|15,80|Cremig, mit Waldpilzen und Hartkäse;Apfelstrudel|Dessert|6,90|Warm, mit Vanillesauce;Schokoladenmousse|Dessert|6,50|Mit Beerenkompott"}]],
+ "zusatz":{
+  "ablauf":{"titel":"So reservierst du","schritte":"Wunschtermin wählen|Datum, Uhrzeit und Personenzahl angeben;Anfrage senden|Wir prüfen die Auslastung;Bestätigung erhalten|Per E-Mail oder Anruf;Genießen|Dein Tisch ist vorbereitet"},
+  "team":{"titel":"Das Team am Herd und im Service","personen":"Anselm Kraus|Küchenchef|Kocht am liebsten mit dem, was der Markt gerade bietet;Lena Ostermann|Restaurantleitung|Kümmert sich um Reservierungen und Gäste mit Allergien"},
+  "kennzahlen":{"titel":"Gasthaus in Zahlen","werte":"12|Jahre am Standort;45|Sitzplätze innen;30|Plätze im Biergarten"},
+  "faq":{"titel":"Häufige Fragen","fragen":"Kann ich Allergien angeben?|Ja, bitte nenne sie bei der Reservierung, wir beraten dich im Service zu den Inhaltsstoffen.;Bis wann kann ich stornieren?|Bis zwei Stunden vor dem Termin ohne Kosten, am besten telefonisch.;Gibt es vegane Gerichte?|Ja, die Karte enthält vegetarische und vegane Optionen.;Nehmt ihr Gruppen auf?|Ab acht Personen bitte telefonisch anfragen, dann planen wir gemeinsam."},
+  "zitat":{"text":"Die Portionen sind ehrlich, der Service aufmerksam und der Braten richtig gut.","autor":"Beispielstimme eines Gastes"},
+  "oeffnung":{"titel":"Öffnungszeiten","zeiten":"Di–Sa|11:30–14:30 und 17:30–22 Uhr;So|11:30–20 Uhr;Mo|Ruhetag","adresse":"Brunnengasse 7, 90403 Nürnberg"}
+ },
+ "adminAufgaben":["Reservierungen bestätigen oder ablehnen","Speisekarte und Tagesgericht pflegen","Ruhetage und Betriebsferien eintragen","Tischkapazität pro Abend festlegen","Gästewünsche und Allergiehinweise einsehen"],
+ "regeln":["Reservierung braucht Datum, Uhrzeit, Personenzahl und Kontakt","Reservierungen nur zu den Öffnungszeiten","Ab einer bestimmten Gruppengröße nur nach Rückruf","Allergiehinweise werden an das Team weitergegeben"],
+ "postIdeen":["Das Tagesgericht heute","Blick in die Küche beim Vorbereiten der Saucen","Neu auf der Karte: Pilzrisotto","Freie Tische für das Wochenende","Unser Biergarten ist wieder geöffnet","Wir stellen unser Serviceteam vor"],
+ "hashtags":["restaurant","gasthaus","regionalekueche","hausgemacht","nuernberg","reservieren","mittagstisch"],
+ "bildmotive":["Gedeckter Tisch im Gastraum bei warmem Licht","Küchenchef beim Anrichten eines Hauptgerichts","Biergarten am Abend mit Lichterkette","Teller mit Schweinebraten und Knödeln"],
+ "rechtshinweis":"Allergene und Zusatzstoffe müssen auf der Karte gekennzeichnet sein (LMIV), Preise inklusive Mehrwertsteuer angeben; Impressum und Datenschutz Pflicht."
+}

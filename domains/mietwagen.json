@@ -1,0 +1,43 @@
+{
+  "erkennung": "mietwagen|autovermietung|fahrzeugvermietung|leihwagen|mietfahrzeug|abholstation",
+  "demo": {
+    "marke": "DriveNow Rent",
+    "titel": "Dein Mietwagen in 2 Minuten gebucht",
+    "unter": "Faire Preise, flexible Abholung, keine versteckten Kosten.",
+    "links": "Flotte;Buchen;Kontakt"
+  },
+  "nav": "Jetzt buchen",
+  "hero": [
+    "Jetzt buchen",
+    "Flotte ansehen"
+  ],
+  "module": [
+    [
+      "flotte",
+      {}
+    ],
+    [
+      "buchung",
+      {}
+    ]
+  ],
+  "features": [
+    "Warum bei uns mieten",
+    "Faire Preise|Alles inklusive;Flexibel|Kostenlose Stornierung bis 24 Stunden vorher;Gepflegt|Jedes Fahrzeug vor Übergabe geprüft"
+  ],
+  "pflicht": [
+    "flotte",
+    "buchung"
+  ],
+  "admin": [
+    "Buchungsübersicht mit Status",
+    "Flottenverwaltung",
+    "Kennzahlen"
+  ],
+  "regeln": [
+    "Rückgabe nach Abholung",
+    "Keine Doppelbuchung im Zeitraum",
+    "Preis = Tage × Tagespreis"
+  ],
+  "offen": []
+}

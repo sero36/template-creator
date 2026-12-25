@@ -1,0 +1,104 @@
+{
+ "id": "garten-landschaftsbau",
+ "name": "Garten- und Landschaftsbau",
+ "gruppe": "Handwerk",
+ "erkennung": "landschaftsbau|gartenbau|gartengestaltung|pflasterarbeiten|rollrasen|heckenschnitt|terrasse|bepflanzung",
+ "marke": "Grünform Winter",
+ "titel": "Gärten, die man gern nutzt",
+ "unter": "Schicken Sie Fotos Ihres Gartens und erhalten Sie eine Einschätzung mit Leistungen und Terminvorschlag.",
+ "links": "Leistungen;Angebot;Referenzen;Kontakt",
+ "navButton": "Angebot anfragen",
+ "heroButtons": [
+  "Angebot anfragen",
+  "Leistungen ansehen"
+ ],
+ "akzent": [
+  "#2e7d4f",
+  "#0f766e"
+ ],
+ "features": {
+  "titel": "Unser Leistungskatalog",
+  "items": "Gartenanlage|Planung und Neuanlage von Beeten, Rasen und Wegen;Pflaster und Terrasse|Wege und Sitzplätze mit sauberem Unterbau;Pflege|Schnitt, Rasenpflege und Winterdienst nach Vertrag"
+ },
+ "kern": [
+  [
+   "anfrage",
+   {
+    "titel": "Gartenprojekt anfragen",
+    "typ": "angebot",
+    "felder": "Name*|text;E-Mail*|email;Telefon|tel;Was soll gemacht werden?*|area;Gartengröße in qm|number;Fotos vom Garten|datei;Gewünschter Zeitraum|date",
+    "button": "Angebot anfordern"
+   }
+  ],
+  [
+   "katalog",
+   {
+    "titel": "Leistungskatalog",
+    "modus": "anzeige",
+    "items": "Rasen neu anlegen|Rasen|6|Preis pro qm, Richtwert inkl. Vorbereitung;Terrasse pflastern|Pflaster|85|Preis pro qm, Richtwert inkl. Unterbau;Heckenschnitt|Pflege|45|Preis pro Stunde, Richtwert;Beetanlage|Bepflanzung|0|Preis nach Pflanzplan"
+   }
+  ]
+ ],
+ "zusatz": {
+  "ablauf": {
+   "titel": "Vom Wunsch zum Garten",
+   "schritte": "Anfrage|Fotos und Wünsche senden;Besichtigung|Aufmaß und Beratung vor Ort;Angebot|Leistungen nachvollziehbar aufgeführt;Umsetzung|Bauen, Pflanzen, Abnahme"
+  },
+  "team": {
+   "titel": "Das Gartenteam",
+   "personen": "Carla Winter|Landschaftsgärtnermeisterin|Plant Gärten und berät zu Pflanzen;Emre Kaya|Vorarbeiter|Leitet Pflaster und Erdarbeiten"
+  },
+  "kennzahlen": {
+   "titel": "Betrieb in Zahlen",
+   "werte": "12|Jahre Gartenbau;7|Mitarbeitende;200|Gärten betreut"
+  },
+  "faq": {
+   "titel": "Häufige Fragen",
+   "fragen": "Wann ist die beste Pflanzzeit?|Meist Frühjahr und Herbst, je nach Pflanze beraten wir Sie.;Entsorgen Sie Grünschnitt?|Ja, Entsorgung kann im Angebot enthalten sein.;Brauche ich eine Baugenehmigung für die Terrasse?|Das hängt vom Vorhaben ab, wir geben Hinweise, klären aber rechtlich nicht.;Pflegen Sie auch bestehende Gärten?|Ja, regelmäßig oder einmalig nach Absprache."
+  },
+  "zitat": {
+   "text": "Der Garten sieht aus wie auf der Skizze. Danke für die klare Planung und die Fotos zwischendurch.",
+   "autor": "Beispielstimme einer Gartenbesitzerin"
+  },
+  "oeffnung": {
+   "titel": "Erreichbarkeit",
+   "zeiten": "Mo–Fr|7–16 Uhr;Beratung|nach Absprache",
+   "adresse": "Gärtnerweg 11, 28195 Bremen"
+  }
+ },
+ "adminAufgaben": [
+  "Anfragen sichten und Besichtigung planen",
+  "Leistungskatalog und Richtpreise pflegen",
+  "Referenzbilder hochladen",
+  "Saisonale Aktionen eintragen"
+ ],
+ "regeln": [
+  "Preise im Katalog sind unverbindliche Richtwerte",
+  "Angebote werden erst nach Besichtigung verbindlich",
+  "Fotos nur für die Bearbeitung der Anfrage"
+ ],
+ "postIdeen": [
+  "Gartenplanung: Wo fängt man an?",
+  "Vorher und nachher: Terrasse neu gepflastert",
+  "Rasen im Herbst vorbereiten",
+  "Heckenschnitt: Das ist erlaubt",
+  "Stauden für Halbschatten",
+  "Ein Tag mit dem Gartenteam"
+ ],
+ "hashtags": [
+  "gartenbau",
+  "landschaftsbau",
+  "gartengestaltung",
+  "terrasse",
+  "rollrasen",
+  "pflanzen",
+  "bremen"
+ ],
+ "bildmotive": [
+  "Neu angelegte Terrasse mit Beeten",
+  "Landschaftsgärtner beim Pflastern",
+  "Frisch gepflanzte Staudenbeete",
+  "Gepflegte Hecke"
+ ],
+ "rechtshinweis": "Impressum und Datenschutz für Fotos sind Pflicht, Richtpreise als unverbindlich kennzeichnen, Hinweise auf Baugenehmigungen nur allgemein formulieren."
+}

@@ -1,0 +1,12 @@
+{
+  "hinweis": "Erwartungen schrieb Claude als Referenz (Maßstab: so würde Claude die Anforderungen ableiten). Nicht unabhängig geprüft. Keine dieser Branchen hat ein Wissenspaket.",
+  "faelle": [
+    {"branche":"Yogastudio","html":"<title>Yoga Flow | Studio</title><h1>Yoga für Körper und Geist</h1><h2>Kurse</h2><p>Unser Kursprogramm umfasst Hatha, Vinyasa und Yin Yoga für alle Level.</p><p>Probestunde buchen und Platz im Kurs sichern. Anmeldung online.</p><p>Öffnungszeiten Studio: Mo–Fr 8–21 Uhr.</p>","module":["anfrage","oeffnung","katalog"],"luecken":[]},
+    {"branche":"Fahrschule","html":"<title>Fahrschule Ziel</title><h1>Führerschein ohne Stress</h1><p>Anmeldung zur Theorie und Praxis jederzeit möglich, Preisliste und Leistungen im Überblick.</p><p>Theorie online lernen im Kundenbereich mit Login.</p>","module":["anfrage","katalog"],"luecken":["Konten"]},
+    {"branche":"Theater","html":"<title>Kleines Theater</title><h1>Spielplan der Saison</h1><p>Alle Vorstellungen und Tickets online. Tickets online bezahlen mit PayPal oder Kreditkarte. Anfahrt und Standort im Zentrum.</p>","module":["anfrage","katalog"],"luecken":["Zahlung","Karte"]},
+    {"branche":"Immobilienmakler","html":"<title>Makler Nord</title><h1>Ihre Immobilie in guten Händen</h1><p>Unsere aktuellen Objekte und Exposé zum Download. Besichtigung vereinbaren, Bewertung anfragen.</p><p>Unterlagen hochladen im Kundenportal.</p>","module":["anfrage","katalog"],"luecken":["Dokumenten","Konten"]},
+    {"branche":"Steuerberater","html":"<title>Kanzlei Weiß</title><h1>Steuerberatung mit Weitblick</h1><p>Erstgespräch vereinbaren. Mandanten können Unterlagen hochladen. Aktuelles und Newsletter zu Steuerthemen.</p>","module":["anfrage"],"luecken":["Dokumenten","Blog"]},
+    {"branche":"Tierpension","html":"<title>Tierpension Pfote</title><h1>Urlaub für Ihren Hund</h1><p>Unterkunft zum Mieten pro Tag, Platz im Zwinger reservieren. Preise ab 18 € pro Tag. Öffnungszeiten Empfang: täglich 9–17 Uhr.</p>","module":["anfrage","oeffnung","katalog"],"luecken":["Zeitraum"]},
+    {"branche":"Fotostudio","html":"<title>Lichtbild Studio</title><h1>Porträts und Hochzeiten</h1><p>Unsere Pakete und Preise. Termin vereinbaren für Ihr Shooting. Online Galerie mit Login für Kunden.</p>","module":["anfrage","katalog"],"luecken":["Konten"]}
+  ]
+}

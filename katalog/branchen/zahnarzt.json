@@ -1,0 +1,24 @@
+{
+ "id":"zahnarzt","name":"Zahnarztpraxis","gruppe":"Gesundheit",
+ "erkennung":"zahnarzt|zahnärzt|zahnreinigung|prophylaxe|zahnersatz|kieferorthop|implantat|zahnschmerz",
+ "marke":"Praxis am Lindenhof","titel":"Gesunde Zähne, entspannt behandelt","unter":"Moderne Zahnmedizin in ruhiger Atmosphäre. Termine auch kurzfristig online.",
+ "links":"Leistungen;Team;Termin;Kontakt","navButton":"Termin buchen","heroButtons":["Termin buchen","Unsere Leistungen"],
+ "akzent":["#1f6f8b","#6064c9"],
+ "features":{"titel":"Was Sie bei uns erwartet","items":"Schmerzarm|Sanfte Verfahren und auf Wunsch eine Behandlung mit Beruhigung;Digital|Röntgen mit geringer Strahlung und digitale Planung;Familienfreundlich|Vom Kind bis zu Senioren, mit Zeit für Fragen"},
+ "kern":[["termin",{"titel":"Online-Termin buchen","button":"Termin verbindlich buchen","hinweis":"Bitte Versichertenkarte mitbringen. Absagen bis 24 Stunden vorher kostenlos.","leistungen":"Kontrolle|30|0;Professionelle Zahnreinigung|60|89;Akuter Zahnschmerz|30|0;Beratung Zahnersatz|45|0","tage":"Mo,Di,Mi,Do,Fr","zeiten":"08:00,08:30,09:00,09:30,10:00,10:30,11:00,14:00,14:30,15:00,15:30,16:00"}]],
+ "zusatz":{
+  "ablauf":{"titel":"So läuft Ihr Besuch","schritte":"Termin wählen|Online in wenigen Klicks;Ankommen|Kurze Anmeldung, wenig Wartezeit;Behandlung|Erklärt, bevor wir beginnen;Nachsorge|Klare Hinweise und Erinnerung zur nächsten Kontrolle"},
+  "team":{"titel":"Ihr Praxisteam","personen":"Dr. Mira Lindner|Zahnärztin|Schwerpunkt Prophylaxe und Kinder;Jonas Weber|Zahnmedizinischer Fachangestellter|Kümmert sich um Ihre Anmeldung und Abrechnung"},
+  "kennzahlen":{"titel":"Praxis in Zahlen","werte":"15|Jahre Erfahrung;3|Behandlungszimmer;98|Prozent pünktliche Termine"},
+  "preise":{"titel":"Orientierung bei Selbstzahlerleistungen","tarife":"Zahnreinigung|ab 89 €|Inklusive Politur und Beratung;Bleaching|ab 290 €|Schonend, mit Voruntersuchung;Beratung|0 €|Erstgespräch zu Zahnersatz"},
+  "faq":{"titel":"Häufige Fragen","fragen":"Behandeln Sie auch Kassenpatienten?|Ja, wir sind eine Kassenpraxis und beraten zu Zuzahlungen.;Was tun bei akutem Zahnschmerz?|Rufen Sie uns an oder buchen Sie online einen Termin für Akutfälle.;Wie lange dauert eine Zahnreinigung?|Etwa eine Stunde inklusive Beratung.;Kann ich meine Angst besprechen?|Sehr gern, wir nehmen uns dafür Zeit."},
+  "zitat":{"text":"Endlich eine Praxis, in der ich ohne Anspannung im Stuhl sitze.","autor":"Beispielstimme einer Patientin"},
+  "oeffnung":{"titel":"Sprechzeiten","zeiten":"Mo–Do|8–17 Uhr;Fr|8–13 Uhr;Notfall|nach Absprache","adresse":"Lindenallee 12, 50667 Köln"}
+ },
+ "adminAufgaben":["Termine bestätigen oder verschieben","Leistungen und Dauer pflegen","Sprechzeiten anpassen","Urlaubstage sperren"],
+ "regeln":["Ein Zeitfenster kann nur einmal gebucht werden","Termin braucht Name und Kontakt","Absage bis 24 Stunden vorher"],
+ "postIdeen":["Tipp der Woche: So putzen Sie richtig","Wir stellen unser Team vor","Warum die Kontrolle zweimal im Jahr zählt","Erinnerung: freie Termine diese Woche","Antworten auf Ihre Fragen zur Zahnreinigung"],
+ "hashtags":["zahnarzt","zahngesundheit","prophylaxe","zahnreinigung","koeln","praxisalltag"],
+ "bildmotive":["Helles Behandlungszimmer","Praxisteam am Empfang","Lächelnde Patientin nach der Kontrolle"],
+ "rechtshinweis":"Heilmittelwerbegesetz beachten: keine Heilversprechen, keine Vorher-Nachher-Werbung ohne Prüfung; Impressum und Datenschutz Pflicht."
+}

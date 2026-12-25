@@ -1,0 +1,98 @@
+{
+ "id": "elektriker",
+ "name": "Elektrobetrieb",
+ "gruppe": "Handwerk",
+ "erkennung": "elektriker|elektroinstallation|elektrotechnik|sicherungskasten|steckdose|wallbox|smart home|stromausfall",
+ "marke": "Voltwerk Brandt",
+ "titel": "Strom sicher und sauber installiert",
+ "unter": "Von der Steckdose bis zur Wallbox: Schildern Sie uns Ihr Anliegen mit Fotos, wir melden uns zeitnah.",
+ "links": "Leistungen;Ablauf;Anfrage;Kontakt",
+ "navButton": "Anfrage senden",
+ "heroButtons": [
+  "Anfrage mit Fotos",
+  "Unsere Leistungen"
+ ],
+ "akzent": [
+  "#9a6a1d",
+  "#b45309"
+ ],
+ "features": {
+  "titel": "Was Sie von uns erwarten können",
+  "items": "Fotos statt Rätselraten|Mit Bildern vom Zählerschrank können wir Aufwand besser einschätzen;Dringlichkeit wählbar|Sie geben an, ob es eilt, und wir priorisieren entsprechend;Saubere Dokumentation|Sie erhalten nach Abschluss eine nachvollziehbare Übersicht der Arbeiten"
+ },
+ "kern": [
+  [
+   "anfrage",
+   {
+    "titel": "Elektro-Anfrage mit Fotos",
+    "typ": "elektro",
+    "felder": "Name*|text;E-Mail*|email;Telefon|tel;Was soll gemacht werden?*|area;Dringlichkeit (normal oder dringend)*|text;Fotos vom Zählerschrank oder der Stelle|datei;Wunschtermin|date",
+    "button": "Anfrage absenden"
+   }
+  ]
+ ],
+ "zusatz": {
+  "ablauf": {
+   "titel": "So läuft Ihr Auftrag",
+   "schritte": "Anfrage|Beschreiben Sie das Anliegen und laden Sie Fotos hoch;Rückmeldung|Wir melden uns und klären offene Fragen;Termin vor Ort|Wir prüfen die Lage und nennen den Aufwand;Ausführung|Arbeiten nach Absprache mit Abschlusskontrolle"
+  },
+  "team": {
+   "titel": "Ihr Team vor Ort",
+   "personen": "Markus Brandt|Elektroinstallateurmeister|Plant Anlagen und kümmert sich um größere Projekte;Selin Aydın|Elektronikerin|Spezialistin für Smart Home und Ladetechnik;Tobias Krämer|Geselle|Erster Ansprechpartner bei Störungen und Reparaturen"
+  },
+  "kennzahlen": {
+   "titel": "Betrieb in Zahlen",
+   "werte": "18|Jahre im Handwerk;4|Fahrzeuge im Einsatz;24|Stunden bis zur ersten Rückmeldung"
+  },
+  "faq": {
+   "titel": "Häufige Fragen",
+   "fragen": "Was tun bei einem Stromausfall im Haus?|Prüfen Sie zuerst die Sicherungen. Bleibt es dunkel, schicken Sie uns eine dringende Anfrage.;Brauche ich Fotos?|Sie helfen sehr, sind aber keine Pflicht. Ohne Fotos klären wir mehr per Telefon.;Installieren Sie Wallboxen?|Ja, nach Prüfung der Hausanlage und Anmeldung beim Netzbetreiber.;Erhalte ich vorab einen Preis?|Nach der Anfrage nennen wir eine Einschätzung, bei Bedarf nach einem Vor-Ort-Termin."
+  },
+  "zitat": {
+   "text": "Foto hochgeladen, am nächsten Tag kam die Rückmeldung mit Termin. So geht Handwerk heute.",
+   "autor": "Beispielstimme eines Hausbesitzers"
+  },
+  "oeffnung": {
+   "titel": "Erreichbarkeit",
+   "zeiten": "Mo–Fr|7–17 Uhr;Sa|nach Absprache;Störungen|Anfrage mit Dringlichkeit stellen",
+   "adresse": "Gewerbering 7, 30159 Hannover"
+  }
+ },
+ "adminAufgaben": [
+  "Eingehende Anfragen sichten und priorisieren",
+  "Dringende Anfragen zuerst beantworten",
+  "Besichtigungstermine eintragen",
+  "Leistungen und Texte pflegen",
+  "Urlaubs- und Betriebszeiten anpassen"
+ ],
+ "regeln": [
+  "Dringende Anfragen werden vor normalen angezeigt",
+  "Ohne Name und Kontaktweg keine Anfrage",
+  "Fotos werden nur für diese Anfrage verwendet",
+  "Preisangaben sind Einschätzungen und keine verbindlichen Festpreise"
+ ],
+ "postIdeen": [
+  "Wann ein Sicherungskasten erneuert werden sollte",
+  "Vorher und nachher: neue Unterverteilung",
+  "Wallbox für zuhause: Das sollten Sie wissen",
+  "Unser Team stellt sich vor",
+  "Tipp: So fotografieren Sie Ihren Zählerschrank",
+  "Steckdosen sicher nutzen im Winter"
+ ],
+ "hashtags": [
+  "elektriker",
+  "elektroinstallation",
+  "wallbox",
+  "smarthome",
+  "handwerk",
+  "hannover",
+  "zaehlerschrank"
+ ],
+ "bildmotive": [
+  "Elektriker prüft einen Sicherungskasten",
+  "Montage einer Wallbox an der Hauswand",
+  "Saubere Verkabelung in einer Unterverteilung",
+  "Elektrikerin mit Prüfgerät im Wohnraum"
+ ],
+ "rechtshinweis": "Arbeiten an Elektroanlagen nur durch eingetragene Fachbetriebe, Impressum mit Handwerkskammer-Angaben und Datenschutz für hochgeladene Fotos sind Pflicht."
+}

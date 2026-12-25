@@ -1,0 +1,23 @@
+{
+ "id":"nagelstudio","name":"Nagelstudio","gruppe":"Beauty",
+ "erkennung":"nagelstudio|nageldesign|gelnägel|maniküre|nagelmodellage|shellac|nagellack|acrylnägel",
+ "marke":"Nagelwerk Pastell","titel":"Gepflegte Nägel, Ihr Design","unter":"Maniküre, Gel und Nail Art mit sauberem Handwerk. Termin online wählen.",
+ "links":"Leistungen;Galerie;Termin;Kontakt","navButton":"Termin buchen","heroButtons":["Termin buchen","Leistungen ansehen"],
+ "akzent":["#c0265c","#9333ea"],
+ "features":{"titel":"Im Studio","items":"Saubere Hygiene|Desinfizierte Werkzeuge und frische Feilen für jede Kundin;Farbberatung|Von dezent bis auffällig, passend zu Hand und Anlass;Haltbare Ergebnisse|Sorgfältige Vorbereitung für ein gepflegtes Ergebnis"},
+ "kern":[["termin",{"titel":"Termin im Nagelstudio","button":"Termin buchen","hinweis":"Bitte bei Auffüllung den letzten Termin nennen. Absagen bis 12 Stunden vorher kostenlos.","leistungen":"Maniküre klassisch|40|28;Gel-Lack Hände|50|38;Neumodellage Gel|90|58;Auffüllen Gel|75|45;Nail Art pro Hand|20|12;Ablösen Gel|30|15","tage":"Mo,Di,Mi,Do,Fr,Sa","zeiten":"09:30,10:30,11:30,13:00,14:00,15:00,16:00,17:00"}]],
+ "zusatz":{
+  "preise":{"titel":"Preise im Überblick","tarife":"Maniküre|ab 28 €|Feilen, Nagelhaut, Pflegeöl;Gel-Lack|ab 38 €|Farbe nach Wahl;Neumodellage|ab 58 €|Form und Länge nach Wunsch"},
+  "ablauf":{"titel":"So läuft der Termin","schritte":"Beratung|Form, Länge und Farbe;Vorbereitung|Hygienisch und schonend;Design|Lack, Gel oder Nail Art;Pflege|Öl und Tipps für zu Hause"},
+  "text":{"titel":"Über das Studio","text":"Nagelwerk Pastell ist ein kleines Studio mit zwei Plätzen. Wir arbeiten ruhig, sauber und nehmen uns Zeit für Ihre Wünsche."},
+  "faq":{"titel":"Häufige Fragen","fragen":"Wie lange hält Gel-Lack?|Das hängt von Nagel und Alltag ab, meist mehrere Wochen.;Kann ich ein Beispielfoto mitbringen?|Gern, das hilft bei der Design-Wahl.;Gibt es Hinweise bei Allergien?|Bitte nennen Sie diese bei der Buchung.;Wie läuft das Ablösen?|Schonend mit Feile und Entferner, mit Pflege danach."},
+  "zitat":{"text":"Sauber gearbeitet und genau mein Wunschdesign.","autor":"Beispielstimme einer Kundin"},
+  "oeffnung":{"titel":"Öffnungszeiten","zeiten":"Mo–Fr|9:30–18 Uhr;Sa|9:30–15 Uhr","adresse":"Pastellgasse 4, 70173 Stuttgart"}
+ },
+ "adminAufgaben":["Termine bestätigen oder verschieben","Leistungen, Dauer und Preise pflegen","Galerie-Bilder austauschen","Urlaubstage sperren"],
+ "regeln":["Ein Zeitfenster kann nur einmal gebucht werden","Dauer der Leistung blockiert die passenden Slots","Absage bis 12 Stunden vorher"],
+ "postIdeen":["Design der Woche","Pflegetipp: Nagelöl im Alltag","Neue Farben im Studio","Freie Termine diese Woche","Vorher-Beratung: So finden wir die Form","Einblick in unsere Hygiene"],
+ "hashtags":["nagelstudio","nageldesign","nailart","gelnaegel","manikuere","stuttgart","pastell"],
+ "bildmotive":["Hände mit pastellfarbenem Nagellack","Arbeitsplatz mit Lampe und Lackauswahl","Nail Art im Detail"],
+ "rechtshinweis":"Impressum, Datenschutz und Preisangaben nach Preisangabenverordnung; Hygiene- und Allergiehinweise beachten, Fotos nur mit Einwilligung."
+}

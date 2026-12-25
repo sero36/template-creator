@@ -1,0 +1,23 @@
+{
+ "id":"barbershop","name":"Barbershop","gruppe":"Beauty",
+ "erkennung":"barbershop|barbier|bartpflege|herrenfriseur|fade|rasur|herrenschnitt|bartschnitt",
+ "marke":"Eisenkamm Barbers","titel":"Scharfe Schnitte, saubere Rasur","unter":"Herrenschnitt, Bartpflege und Rasur im klassischen Barbershop. Termin online sichern, ohne Wartezeit.",
+ "links":"Leistungen;Barbers;Termin;Kontakt","navButton":"Termin buchen","heroButtons":["Termin buchen","Preise ansehen"],
+ "akzent":["#8a5a1f","#b8322a"],
+ "features":{"titel":"Im Shop","items":"Handwerk|Präzise Konturen, Fade und Schere nach Wunsch;Heiße Rasur|Mit warmem Handtuch und Pflege danach;Planbar|Feste Slots, keine langen Wartezeiten"},
+ "kern":[["termin",{"titel":"Termin im Barbershop","button":"Termin buchen","hinweis":"Bitte pünktlich kommen. Absagen bis 3 Stunden vorher kostenlos.","leistungen":"Haarschnitt|30|25;Haarschnitt und Bart|45|38;Bart trimmen|20|15;Klassische Rasur|30|28;Fade und Konturen|40|30;Kinderhaarschnitt|25|18","tage":"Di,Mi,Do,Fr,Sa","zeiten":"09:00,09:30,10:00,10:30,11:00,11:30,13:00,13:30,14:00,15:00,16:00,17:00"}]],
+ "zusatz":{
+  "preise":{"titel":"Preisliste","tarife":"Haarschnitt|25 €|Waschen und Styling inklusive;Schnitt und Bart|38 €|Beliebt;Klassische Rasur|28 €|Mit Handtuch und Pflege"},
+  "team":{"titel":"Die Barbers","personen":"Emre Kaya|Barber und Inhaber|Schwerpunkt Fade und Konturen;Jan Roloff|Barber|Schwerpunkt klassischer Schnitt und Rasur"},
+  "ablauf":{"titel":"Dein Termin","schritte":"Ankommen|Kurze Absprache zum Wunschlook;Waschen|Kopfhaut und Haar vorbereiten;Schnitt und Bart|Mit Maschine, Schere oder Rasiermesser;Finish|Styling und Pflegetipps"},
+  "faq":{"titel":"Häufige Fragen","fragen":"Brauche ich einen Termin?|Mit Termin bist du sicher dran, Laufkundschaft nur bei freien Slots.;Wie lange dauert ein Fade?|Meist rund 40 Minuten.;Kann ich ein Foto zeigen?|Ja, das hilft uns bei der Planung.;Wie bezahle ich?|Vor Ort, bar oder mit Karte."},
+  "oeffnung":{"titel":"Öffnungszeiten","zeiten":"Di–Fr|9–18:30 Uhr;Sa|9–16 Uhr","adresse":"Eisenstraße 9, 44137 Dortmund"},
+  "zitat":{"text":"Pünktlich dran, sauberer Schnitt, kein Warten.","autor":"Beispielstimme eines Kunden"}
+ },
+ "adminAufgaben":["Termine bestätigen oder verschieben","Leistungen und Preise pflegen","Barber-Urlaub sperren","Öffnungszeiten anpassen"],
+ "regeln":["Ein Zeitfenster kann nur einmal gebucht werden","Dauer der Leistung blockiert die passenden Slots","Absage bis 3 Stunden vorher"],
+ "postIdeen":["Fade der Woche","Bartpflege-Tipp für den Winter","Freie Slots am Wochenende","Wir stellen die Barbers vor","So läuft eine klassische Rasur","Neuer Preis für Schnitt und Bart"],
+ "hashtags":["barbershop","barber","fade","bartpflege","herrenschnitt","dortmund","rasur"],
+ "bildmotive":["Barberstuhl mit Spiegel im warmen Licht","Barber formt einen Bart","Werkzeuge auf Holzablage ohne Logos"],
+ "rechtshinweis":"Impressum, Datenschutz und Preisangaben nach Preisangabenverordnung; Fotos von Kunden nur mit Einwilligung."
+}

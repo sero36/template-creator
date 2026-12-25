@@ -1,0 +1,25 @@
+{
+ "id":"webagentur","name":"Webagentur","gruppe":"Technik",
+ "erkennung":"webagentur|webdesign|webseite|website erstellen|onlineshop|suchmaschinenoptimierung|relaunch|webentwicklung",
+ "marke":"Pixelhof Studio","titel":"Websites, die Anfragen bringen","unter":"Design, Entwicklung und Betreuung für kleine und mittlere Unternehmen. Projektanfrage mit Ziel und Budget in zwei Minuten.",
+ "links":"Leistungen;Referenzen;Projekt;Kontakt","navButton":"Projekt anfragen","heroButtons":["Projekt anfragen","Referenzen ansehen"],
+ "akzent":["#c0302a","#7460b8"],
+ "features":{"titel":"Was wir bauen","items":"Websites|Schnelle, mobile Seiten mit klarem Aufbau;Onlineshops|Produkte, Zahlung und Versand an Ihren Betrieb angepasst;Relaunch|Neuer Auftritt ohne Verlust Ihrer Sichtbarkeit;Suchmaschinen|Technik und Inhalte für gute Auffindbarkeit;Wartung|Updates, Sicherung und kleine Änderungen im Monatsplan;Beratung|Konzept, Struktur und Texte zusammen mit Ihnen"},
+ "kern":[
+  ["anfrage",{"titel":"Projekt anfragen","typ":"Projektanfrage","felder":"Name*|text;E-Mail*|email;Telefon|tel;Firma oder Website|text;Projektart*|text;Ziel*|area;Budgetrahmen|text;Wunschstart|date;Briefing (optional)|datei","button":"Projekt anfragen"}]
+ ],
+ "zusatz":{
+  "ablauf":{"titel":"So arbeiten wir","schritte":"Briefing|Ziele, Zielgruppe und Budget;Konzept|Struktur, Design und Angebot;Umsetzung|Entwicklung mit festen Zwischenständen;Start|Livegang, Einweisung und Betreuung"},
+  "text":{"titel":"Referenzen (Beispielprojekte)","text":"Hier erscheinen ausgewählte Projekte mit Aufgabe, Lösung und Ergebnis. Beispiele: Relaunch eines Handwerksbetriebs, Shop für eine Manufaktur, Buchungsseite für ein Studio."},
+  "team":{"titel":"Das Studio","personen":"Svea Lorenz|Gestaltung|UI-Design und Markenauftritt;Matthias Kruse|Entwicklung|Frontend und Technik;Alina Tran|Projektleitung|Briefing und Abstimmung"},
+  "preise":{"titel":"Orientierung zum Budget","tarife":"Onepager|ab 1.800 €|Eine Seite, Kontaktformular, mobil optimiert;Unternehmensseite|ab 4.500 €|Bis 8 Seiten, Redaktionssystem, Grundoptimierung;Onlineshop|ab 9.000 €|Produkte, Zahlung, Versand und Rechtstexte-Anbindung"},
+  "faq":{"titel":"Häufige Fragen","fragen":"Wie lange dauert ein Projekt?|Eine Unternehmensseite meist sechs bis zehn Wochen, je nach Inhalten.;Wer liefert Texte und Bilder?|Sie oder wir. Wir beraten und vermitteln Texter und Fotografen.;Wem gehört die Website?|Nach Bezahlung erhalten Sie die vereinbarten Nutzungsrechte.;Gibt es Wartung?|Ja, als monatlicher Plan mit Updates und Sicherung."},
+  "kennzahlen":{"titel":"Beispiel-Eckdaten","werte":"9|Jahre Agenturerfahrung;60|Projekte umgesetzt;3|Wochen bis zum ersten Entwurf"}
+ },
+ "adminAufgaben":["Projektanfragen nach Budget und Start prüfen","Referenzen ergänzen","Angebote versenden","Wartungsverträge im Blick halten"],
+ "regeln":["Anfrage braucht Name, Kontakt und Projektziel","Wunschstart nicht in der Vergangenheit","Preise sind Orientierung, verbindlich erst im Angebot"],
+ "postIdeen":["Vorher-Nachher: Relaunch einer Handwerkerseite","Fünf Fehler auf Unternehmensseiten","Wie lange lädt Ihre Seite?","Checkliste vor dem Livegang","Wir stellen das Studio vor","Barrierefreiheit: kleine Schritte mit großer Wirkung"],
+ "hashtags":["webagentur","webdesign","website","relaunch","onlineshop","entwicklung"],
+ "bildmotive":["Studio-Tisch mit Skizzen und Laptop","Webseite auf Laptop, Tablet und Smartphone","Team bei der Abstimmung am Whiteboard"],
+ "rechtshinweis":"Impressum, Datenschutz und Nutzungsrechte klar vertraglich regeln; Referenzen nur mit Zustimmung der Kunden; Barrierefreiheit und Cookie-Einwilligung beachten."
+}

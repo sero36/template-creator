@@ -1,0 +1,104 @@
+{
+ "id": "fahrschule",
+ "name": "Fahrschule",
+ "gruppe": "Bildung & Sport",
+ "erkennung": "fahrschule|führerschein|probefahrstunde|theorieunterricht|fahrstunden|klasse b|motorrad|fahrlehrer",
+ "marke": "Fahrschule Kurswechsel",
+ "titel": "Führerschein ohne Umwege",
+ "unter": "Probefahrstunde anfragen, Preise der Klassen sehen und direkt starten. Freundlich und klar.",
+ "links": "Klassen;Preise;Anfrage;Kontakt",
+ "navButton": "Probefahrt anfragen",
+ "heroButtons": [
+  "Probefahrt anfragen",
+  "Preise ansehen"
+ ],
+ "akzent": [
+  "#3b6fd8",
+  "#7c5ccf"
+ ],
+ "features": {
+  "titel": "Das bieten wir",
+  "items": "Probefahrstunde|Erste Fahrstunde kennenlernen, ohne Verpflichtung;Theorie flexibel|Unterricht abends und in Kompaktwochen, auch digital ergänzend;Klar kalkuliert|Preise der Klassen offen, Sonderfahrten transparent"
+ },
+ "kern": [
+  [
+   "anfrage",
+   {
+    "titel": "Probefahrstunde oder Anmeldung",
+    "typ": "fahrschule",
+    "felder": "Name*|text;E-Mail*|email;Telefon|tel;Führerscheinklasse*|text;Geburtsdatum|date;Wunschstart|date;Nachricht|area",
+    "button": "Anfrage absenden"
+   }
+  ],
+  [
+   "katalog",
+   {
+    "titel": "Klassen und Preise",
+    "modus": "anzeige",
+    "items": "Klasse B Grundbetrag|Pkw|390|Beispielwert, Anmeldung und Theorie;Fahrstunde 45 Minuten|Praxis|58|Übungsfahrt, Beispielwert;Sonderfahrt|Praxis|68|Überland, Autobahn, Nacht, je Einheit;Klasse A1 Grundbetrag|Motorrad|420|Beispielwert, mit Zusatzstunden"
+   }
+  ]
+ ],
+ "zusatz": {
+  "ablauf": {
+   "titel": "Ihr Weg zum Führerschein",
+   "schritte": "Anfrage|Probefahrstunde oder Anmeldung;Theorie|Unterricht und Lernmaterial;Praxis|Fahrstunden mit festem Fahrlehrer;Prüfung|Vorbereitung auf Theorie und Praxis"
+  },
+  "team": {
+   "titel": "Ihr Fahrlehrerteam",
+   "personen": "Peter Kuhn|Fahrlehrer|Geduldig bei Prüfungsangst;Sandra Lehmann|Fahrlehrerin|Schwerpunkt Motorrad und Intensivkurse"
+  },
+  "preise": {
+   "titel": "Orientierung nach Paket",
+   "tarife": "Starter|390 €|Anmeldung und Theorie, Beispielwert;Fahrstunde|58 €|Pro 45 Minuten, Beispielwert;Prüfungsfahrt|180 €|Je Prüfung, Beispielwert"
+  },
+  "faq": {
+   "titel": "Häufige Fragen",
+   "fragen": "Ab welchem Alter kann ich anfangen?|Das hängt von Klasse und Begleitprogramm, wir beraten Sie individuell.;Wie viele Stunden brauche ich?|Das ist individuell, dazu gibt es Sonderfahrten und Übungsstunden.;Kann ich zuerst eine Probestunde nehmen?|Ja, Anfragen sind unverbindlich.;Welche Unterlagen sind nötig?|Ausweis, Sehtest und Erste-Hilfe-Nachweis, Details besprechen wir persönlich."
+  },
+  "zitat": {
+   "text": "Ich war sehr nervös, aber die Probestunde war entspannt. Danach habe ich mich angemeldet.",
+   "autor": "Beispielstimme einer Fahrschülerin"
+  },
+  "oeffnung": {
+   "titel": "Büro",
+   "zeiten": "Mo–Do|14–19 Uhr;Fr|14–17 Uhr;Theorie|abends nach Plan",
+   "adresse": "Lernplatz 2, 01067 Dresden"
+  }
+ },
+ "adminAufgaben": [
+  "Anfragen und Anmeldungen bearbeiten",
+  "Probefahrstunden vergeben",
+  "Preise der Klassen pflegen",
+  "Theoriekurse und Termine eintragen"
+ ],
+ "regeln": [
+  "Preise gelten als Beispielwerte und werden vom Betreiber festgelegt",
+  "Anfragen von Minderjährigen erfordern Einverständnis der Eltern",
+  "Personenbezogene Daten nur zur Bearbeitung der Anfrage"
+ ],
+ "postIdeen": [
+  "Das passiert in der ersten Fahrstunde",
+  "Typische Fehler in der Theorieprüfung",
+  "Tipps gegen Prüfungsangst",
+  "Neue Kompaktwoche startet",
+  "Unser Team stellt sich vor",
+  "Motorrad lernen: Klasse A1 erklärt"
+ ],
+ "hashtags": [
+  "fahrschule",
+  "fuehrerschein",
+  "fahrstunden",
+  "probefahrstunde",
+  "theorie",
+  "dresden",
+  "fahrlehrer"
+ ],
+ "bildmotive": [
+  "Fahrlehrerin im Gespräch am Auto",
+  "Übungswagen vor der Fahrschule",
+  "Theorieraum mit Monitor",
+  "Fahrschüler am Steuer"
+ ],
+ "rechtshinweis": "Fahrschulrecht, Preisaushang, Datenschutz bei Minderjährigen und Impressum beachten, keine Erfolgsversprechen zur Prüfung machen."
+}

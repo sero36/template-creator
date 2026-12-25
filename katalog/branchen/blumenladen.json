@@ -1,0 +1,23 @@
+{
+ "id":"blumenladen","name":"Blumenladen","gruppe":"Handel",
+ "erkennung":"blumenladen|floristik|blumenstrauß|blumenabo|trauerfloristik|hochzeitsfloristik|schnittblumen|florist",
+ "marke":"Blütenwerk Sonnhild","titel":"Blumen, die Freude weitergeben","unter":"Handgebundene Sträuße aus saisonalen Blumen, mit Lieferung in der Stadt und als Abo für zu Hause.",
+ "links":"Sträuße;Lieferung;Floristik;Kontakt","navButton":"Strauß bestellen","heroButtons":["Strauß bestellen","Sträuße ansehen"],
+ "akzent":["#be185d","#15803d"],
+ "features":{"titel":"Floristik mit Gefühl","items":"Saisonal|Wir kaufen frisch ein, was gerade blüht;Handgebunden|Jeder Strauß entsteht einzeln und nach deinen Wünschen;Lieferung vor die Tür|Liefergebiet Innenstadt, auch mit Grußkarte"},
+ "kern":[["katalog",{"titel":"Unsere Sträuße","modus":"anzeige","items":"Frühlingsstrauß|Sträuße|24,90|Tulpen, Ranunkeln und Eukalyptus;Rosenstrauß rot|Sträuße|34,90|Zehn langstielige Rosen, mit Schleierkraut;Wiesenblumen|Sträuße|27,50|Locker gebunden, in sommerlichen Farben;Pflanzenschale|Pflanzen|32,00|Drei Zimmerpflanzen in Keramikschale;Hochzeitsstrauß|Anlässe|0|Individuell, Preis nach Beratung;Trauerfloristik|Anlässe|0|Kränze und Gestecke nach Gespräch"}],["anfrage",{"titel":"Lieferung oder Blumenabo anfragen","typ":"Lieferung oder Abo","felder":"Name*|text;Telefon*|tel;E-Mail|email;Wunschdatum*|date;Lieferadresse*|text;Strauß oder Abo-Wunsch*|area;Grußkarte mit Text|area","button":"Anfrage senden"}]],
+ "zusatz":{
+  "ablauf":{"titel":"So bekommst du deinen Strauß","schritte":"Strauß wählen|Oder Wunsch und Budget nennen;Termin angeben|Datum und Adresse eintragen;Wir binden|Frisch am Liefertag;Zustellung|Persönlich, auf Wunsch mit Karte"},
+  "team":{"titel":"Unser Floristenteam","personen":"Sonnhild Aurich|Floristmeisterin|Bindet am liebsten wilde, lockere Sträuße;Paul Neubert|Florist|Zuständig für Lieferungen und Hochzeitsdekoration"},
+  "preise":{"titel":"Abo und Lieferung","tarife":"Wochenstrauß Abo|ab 22 €|Jede Woche ein saisonaler Strauß;Lieferung Innenstadt|5 €|Ab 30 € Warenwert frei;Hochzeitsfloristik|nach Beratung|Gespräch und Skizze inklusive"},
+  "faq":{"titel":"Häufige Fragen","fragen":"Wie lange halten die Blumen?|Bei richtiger Pflege meist eine Woche oder länger, wir geben Pflegetipps mit.;Kann ich einen Wunschtermin angeben?|Ja, bitte mindestens einen Tag vorher bestellen.;Kann ich das Abo pausieren?|Ja, bis zu vier Wochen im Jahr ohne Kosten.;Liefert ihr auch außerhalb der Stadt?|Auf Anfrage, wir nennen dir die Kosten vorher."},
+  "zitat":{"text":"Der Strauß kam pünktlich und sah schöner aus als auf dem Foto.","autor":"Beispielstimme einer Kundin"},
+  "oeffnung":{"titel":"Öffnungszeiten","zeiten":"Mo–Fr|9–18 Uhr;Sa|9–14 Uhr","adresse":"Rosenhof 5, 28195 Bremen"}
+ },
+ "adminAufgaben":["Lieferanfragen und Abos bestätigen","Sträuße und Saisonangebote pflegen","Liefertouren planen","Preise für Anlässe nach Beratung eintragen"],
+ "regeln":["Lieferung braucht Datum, Adresse und Telefonnummer","Bestellung für den Folgetag bis 16 Uhr","Abo pausieren oder kündigen ist jederzeit zum Monatsende möglich"],
+ "postIdeen":["Strauß der Woche","Wie lange halten Tulpen in der Vase","Neue Pflanzenschalen eingetroffen","Muttertag früh bestellen","Hinter den Kulissen im Großmarkt","Pflegetipps für Schnittblumen"],
+ "hashtags":["blumen","florist","blumenstrauss","blumenabo","bremen","hochzeitsfloristik","schnittblumen"],
+ "bildmotive":["Bunter Wiesenstrauß in Kraftpapier","Floristin bindet einen Strauß","Ladeninneres mit Blumen in Eimern","Lieferfahrrad mit Blumen"],
+ "rechtshinweis":"Preise inklusive Mehrwertsteuer, bei Online-Bestellung Widerrufsrecht und die Ausnahme für schnell verderbliche Ware erklären; Impressum und Datenschutz Pflicht."
+}

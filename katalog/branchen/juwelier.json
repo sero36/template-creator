@@ -1,0 +1,23 @@
+{
+ "id":"juwelier","name":"Juwelier","gruppe":"Handel",
+ "erkennung":"juwelier|schmuck|trauringe|goldschmied|verlobungsring|uhren|goldschmiede|reparatur",
+ "marke":"Goldschmiede Aurelia","titel":"Schmuck mit Geschichte","unter":"Trauringe, Unikate und Reparaturen aus eigener Werkstatt. Lass dich in Ruhe beraten.",
+ "links":"Kollektion;Beratung;Werkstatt;Kontakt","navButton":"Beratung buchen","heroButtons":["Beratungstermin buchen","Kollektion ansehen"],
+ "akzent":["#8a5a00","#0f766e"],
+ "features":{"titel":"Unsere Werkstatt","items":"Eigene Fertigung|Unikate und Trauringe entstehen in unserer Goldschmiede;Persönliche Beratung|Wir nehmen uns Zeit für deine Wünsche und dein Budget;Reparatur und Umarbeitung|Alte Stücke bekommen neues Leben"},
+ "kern":[["katalog",{"titel":"Auswahl aus der Kollektion","modus":"anzeige","items":"Trauring Linie|Trauringe|0|Schlicht, Gold oder Silber, individuell gravierbar;Solitärring|Ringe|0|Mit einzelnem Stein, Fassung nach Wunsch;Perlenkette|Ketten|0|Süßwasserperlen mit Silberverschluss;Ohrstecker Tropfen|Ohrringe|0|Kleine Tropfenform, hypoallergen;Armband Glieder|Armbänder|0|Feine Gliederkette mit Karabiner;Anhänger Initiale|Anhänger|0|Buchstabe nach Wahl, handgesägt"}],["termin",{"titel":"Beratungstermin buchen","button":"Termin verbindlich buchen","hinweis":"Bitte bringe Anlass und Budgetidee mit. Absagen bis 24 Stunden vorher kostenlos.","leistungen":"Beratung Trauringe|60|0;Beratung Schmuck und Geschenk|45|0;Reparatur Annahme|20|0;Altgold-Schätzung|30|0","tage":"Di,Mi,Do,Fr,Sa","zeiten":"10:00,11:00,12:00,14:00,15:00,16:00,17:00"}]],
+ "zusatz":{
+  "ablauf":{"titel":"Vom Wunsch zum Schmuckstück","schritte":"Beratung|Wünsche, Material und Budget klären;Entwurf|Skizze oder digitale Vorschau;Fertigung|Handarbeit in der Werkstatt;Übergabe|Anprobe, Gravur und Pflegehinweise"},
+  "team":{"titel":"Handwerk und Beratung","personen":"Aurelia Winkler|Goldschmiedemeisterin|Fertigt Unikate aus Gold und Silber;Jakob Stein|Berater|Begleitet Paare bei der Wahl der Trauringe"},
+  "kennzahlen":{"titel":"Werkstatt in Zahlen","werte":"4|Wochen Fertigung für Trauringe;3|Goldschmiede im Team;1|Beratungsraum nur für dich"},
+  "faq":{"titel":"Häufige Fragen","fragen":"Wie lange dauert die Fertigung von Trauringen?|Meist vier bis sechs Wochen, in dringenden Fällen sprechen wir über Möglichkeiten.;Kann ich eigenes Altgold verwenden?|Ja, wir schätzen den Materialwert in der Beratung.;Gibt es Reparatur ohne Termin?|Kleine Reparaturen kannst du in den Öffnungszeiten abgeben, für Beratung bitte Termin buchen.;Welche Materialien gibt es?|Gold in mehreren Farben, Silber und Platin, je nach Entwurf."},
+  "zitat":{"text":"Wir haben unsere Ringe gemeinsam entworfen und uns die ganze Zeit gut aufgehoben gefühlt.","autor":"Beispielstimme eines Paares"},
+  "oeffnung":{"titel":"Öffnungszeiten","zeiten":"Di–Fr|10–18 Uhr;Sa|10–15 Uhr;Mo|nach Vereinbarung","adresse":"Goldschmiedgasse 9, 69117 Heidelberg"}
+ },
+ "adminAufgaben":["Beratungstermine bestätigen","Kollektion mit Fotos pflegen","Reparaturaufträge erfassen","Urlaubs- und Werkstatttage sperren"],
+ "regeln":["Ein Beratungstermin kann nur einmal belegt werden","Preise nur nach Beratung, wenn kein Festpreis genannt ist","Schmuck wird nicht ohne persönliche Übergabe versendet"],
+ "postIdeen":["Entstehung eines Trauringes in Bildern","Neues Stück der Woche","Pflegetipp: Silberschmuck reinigen","Beratungstermine diese Woche frei","Alte Erbstücke neu gestaltet","Wir stellen unsere Werkstatt vor"],
+ "hashtags":["juwelier","schmuck","trauringe","goldschmiede","handarbeit","heidelberg","unikat"],
+ "bildmotive":["Goldschmiedin bei der Arbeit an einem Ring","Auslage mit Ringen und Ketten auf dunklem Samt","Paar bei der Beratung am Tisch","Nahaufnahme eines Solitärrings"],
+ "rechtshinweis":"Edelmetallangaben (Feingehalt) korrekt kennzeichnen, keine unbelegten Wertversprechen; bei Fernabsatz Widerrufsrecht klären; Impressum und Datenschutz Pflicht."
+}

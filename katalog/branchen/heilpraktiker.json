@@ -1,0 +1,23 @@
+{
+ "id":"heilpraktiker","name":"Heilpraktikerpraxis","gruppe":"Gesundheit",
+ "erkennung":"heilpraktiker|naturheilkunde|akupunktur|ganzheitlich|osteopathie|naturheilpraxis|schröpfen|phytotherapie",
+ "marke":"Naturheilpraxis Birkenhain","titel":"Naturheilkundliche Begleitung mit Zeit","unter":"Ausführliches Erstgespräch und ergänzende Verfahren. Termin online buchen, keine Notfallversorgung.",
+ "links":"Angebot;Über mich;Termin;Kontakt","navButton":"Termin buchen","heroButtons":["Termin buchen","Mein Angebot"],
+ "akzent":["#4f7a2e","#8a5a2b"],
+ "features":{"titel":"Wie ich arbeite","items":"Zeit zum Zuhören|Das Erstgespräch dauert 60 Minuten und lässt Raum für Ihre Fragen;Ergänzend|Verfahren begleiten die ärztliche Behandlung und ersetzen sie nicht;Transparent|Kosten und Ablauf nenne ich vorab, die Abrechnung erfolgt privat"},
+ "kern":[["termin",{"titel":"Termin vereinbaren","button":"Termin buchen","hinweis":"Die Behandlung ist eine Privatleistung. Absagen bis 48 Stunden vorher kostenlos. Kein Ersatz für ärztliche Notfallversorgung.","leistungen":"Erstgespräch|60|90;Folgetermin|45|65;Akupunktur|45|70;Ernährungsberatung|60|80;Entspannungsverfahren|45|60","tage":"Mo,Di,Mi,Do","zeiten":"09:00,10:15,11:30,14:00,15:15,16:30,17:45"}]],
+ "zusatz":{
+  "text":{"titel":"Über mich","text":"Ich arbeite seit mehreren Jahren als Heilpraktikerin mit Schwerpunkt Gesprächsführung und ergänzenden Verfahren. Die Erlaubnis nach dem Heilpraktikergesetz liegt vor, Nachweise erhalten Sie auf Anfrage."},
+  "ablauf":{"titel":"Ablauf der Behandlung","schritte":"Erstgespräch|Anliegen, Vorgeschichte und Erwartungen;Vereinbarung|Wir besprechen mögliche Verfahren und Kosten;Behandlung|Termine in Ihrem Tempo;Rückmeldung|Gemeinsame Auswertung und weitere Schritte"},
+  "preise":{"titel":"Honorar als Orientierung","tarife":"Erstgespräch|90 €|60 Minuten, Anamnese und Planung;Folgetermin|65 €|45 Minuten;Akupunktur|70 €|45 Minuten inklusive Nachgespräch"},
+  "faq":{"titel":"Häufige Fragen","fragen":"Übernimmt die Kasse die Kosten?|Gesetzliche Kassen erstatten meist nichts, private Zusatzversicherungen teils anteilig.;Ersetzt das den Arztbesuch?|Nein. Bei akuten oder schweren Beschwerden gehen Sie bitte zur Ärztin oder zum Arzt.;Wie viele Termine brauche ich?|Das lässt sich nicht pauschal sagen und wird im Gespräch besprochen.;Was soll ich mitbringen?|Befunde, Medikamentenliste und Ihre Fragen."},
+  "oeffnung":{"titel":"Praxiszeiten","zeiten":"Mo–Do|9–18 Uhr nach Termin;Fr|nach Vereinbarung","adresse":"Birkenhain 5, 79098 Freiburg"},
+  "zitat":{"text":"Ich fühlte mich ernst genommen und gut informiert.","autor":"Beispielstimme einer Patientin"}
+ },
+ "adminAufgaben":["Termine bestätigen oder verschieben","Verfahren und Honorare pflegen","Urlaubstage sperren","Hinweistexte auf Rechtskonformität prüfen"],
+ "regeln":["Ein Zeitfenster kann nur einmal gebucht werden","Keine Heil- oder Wirkversprechen in Texten","Hinweis Privatleistung und Absagefrist anzeigen"],
+ "postIdeen":["Wie läuft ein Erstgespräch ab","Entspannungsübung für den Feierabend","Einblick in die Praxisräume","Freie Termine diese Woche","Ernährungsrhythmus im Herbst","Fragen zur Abrechnung kurz erklärt"],
+ "hashtags":["heilpraktiker","naturheilkunde","ganzheitlich","akupunktur","entspannung","freiburg","praxis"],
+ "bildmotive":["Ruhiger Behandlungsraum mit Naturmaterialien","Teekanne und Notizbuch auf dem Gesprächstisch","Akupunkturnadeln auf einem Tablett"],
+ "rechtshinweis":"Heilmittelwerbegesetz beachten: keine Heil- oder Wirkversprechen, keine Erfahrungsberichte zu Krankheiten; Erlaubnis nach Heilpraktikergesetz, Impressum und Datenschutz angeben."
+}

@@ -1,0 +1,22 @@
+{
+ "id":"online-shop-mode","name":"Online-Shop Mode","gruppe":"Handel",
+ "erkennung":"modeshop|online-shop|kleidung|streetwear|damenmode|herrenmode|outfit|kollektion",
+ "marke":"Linienwerk Studio","titel":"Mode, die lange gefällt","unter":"Zeitlose Schnitte aus weichen Stoffen. Neue Kollektion, faire Größen und einfache Rückgabe.",
+ "links":"Shop;Kollektion;Versand;Kontakt","navButton":"Zum Shop","heroButtons":["Jetzt shoppen","Neue Kollektion"],
+ "akzent":["#0e7490","#b45309"],
+ "features":{"titel":"Darum bei uns","items":"Klare Schnitte|Kleidung, die sich kombinieren lässt und lange passt;Weiche Stoffe|Baumwolle, Leinen und Viskose-Mischungen mit angenehmem Griff;Einfach zurück|Rückgabe innerhalb von 30 Tagen, Retourenlabel liegt bei"},
+ "kern":[["katalog",{"titel":"Neu im Shop","modus":"shop","items":"Oversize-Hemd Leinen|Oberteile|59,90|Lockerer Schnitt, Knopfleiste, in Sand und Salbei;Basic T-Shirt Bio-Baumwolle|Oberteile|24,90|Fester Jersey, in sechs Farben;Strickpullover Rundhals|Strick|69,00|Feine Wolle-Mischung, weich und warm;Weite Stoffhose|Hosen|64,90|Hoher Bund, Bügelfalte, Seitentaschen;Straight Jeans|Hosen|79,90|Fünf-Pocket-Schnitt, dunkelblau gewaschen;Midi-Kleid Viskose|Kleider|74,90|Fließender Stoff, Gürtel zum Binden;Wende-Jacke|Jacken|119,00|Zwei Looks in einem, wasserabweisend;Leder-Look Gürtel|Accessoires|29,90|Schlichte Schließe, Länge anpassbar"}]],
+ "zusatz":{
+  "ablauf":{"titel":"Bestellen in vier Schritten","schritte":"Auswählen|Artikel und Größe in den Warenkorb;Bezahlen|Sichere Zahlung, Bestätigung per Mail;Versand|Lieferung in zwei bis vier Werktagen;Anprobieren|30 Tage Zeit für Umtausch oder Rückgabe"},
+  "kennzahlen":{"titel":"Shop in Zahlen","werte":"30|Tage Rückgabe;3|Werktage Versand im Schnitt;12|Farben je Basic-Teil"},
+  "faq":{"titel":"Häufige Fragen","fragen":"Wie lange dauert der Versand?|Meist zwei bis vier Werktage innerhalb Deutschlands.;Wie funktioniert die Rückgabe?|Du kannst unbenutzte Ware 30 Tage nach Erhalt zurücksenden, das Label liegt dem Paket bei.;Wie finde ich meine Größe?|Jede Produktseite hat eine Maßtabelle, bei Fragen helfen wir gern.;Welche Zahlungsarten gibt es?|Rechnung, Lastschrift, Kreditkarte und Überweisung."},
+  "text":{"titel":"Über Linienwerk","text":"Linienwerk Studio entwirft Mode für den Alltag: reduziert, bequem und gut kombinierbar. Wir setzen auf wenige, durchdachte Teile statt auf ständige Neuheiten."},
+  "zitat":{"text":"Das Hemd sitzt perfekt und der Stoff fühlt sich richtig hochwertig an.","autor":"Beispielstimme einer Kundin"}
+ },
+ "adminAufgaben":["Neue Artikel mit Größen und Preisen einstellen","Bestellungen bearbeiten und versenden","Retouren erfassen und erstatten","Lagerbestand und Aktionspreise pflegen"],
+ "regeln":["Preise inklusive Mehrwertsteuer anzeigen","Nicht verfügbare Größen nicht bestellbar","Rückgabefrist und Versandkosten vor dem Kauf sichtbar"],
+ "postIdeen":["Outfit der Woche mit drei Teilen","Neu eingetroffen: Linen Collection","So kombinierst du das Oversize-Hemd","Hinter den Kulissen: Stoffauswahl","Größen-Guide in 30 Sekunden","Rückgabe leicht gemacht"],
+ "hashtags":["mode","fashion","outfit","slowfashion","onlineshop","kollektion","basics"],
+ "bildmotive":["Model im Leinenhemd vor hellem Hintergrund","Flatlay mit Pullover, Hose und Gürtel","Detailaufnahme von Stoff und Naht","Kleiderstange mit neuer Kollektion"],
+ "rechtshinweis":"Widerrufsbelehrung, Preisangaben mit Versandkosten, Impressum, Datenschutz und Textilkennzeichnung (Materialangaben) sind Pflicht."
+}

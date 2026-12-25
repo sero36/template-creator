@@ -1,0 +1,95 @@
+{
+ "id": "gebaeudereinigung",
+ "name": "Gebäudereinigung",
+ "gruppe": "Dienstleistung",
+ "erkennung": "gebäudereinigung|büroreinigung|treppenhausreinigung|glasreinigung|unterhaltsreinigung|grundreinigung|hausmeisterdienst|fensterreinigung",
+ "marke": "Klarblick Service",
+ "titel": "Saubere Räume ohne Aufwand für Sie",
+ "unter": "Nennen Sie Fläche und Intervall, wir senden ein Angebot für Büro, Praxis oder Treppenhaus.",
+ "links": "Leistungen;Angebot;Ablauf;Kontakt",
+ "navButton": "Angebot anfragen",
+ "heroButtons": [
+  "Angebot anfragen",
+  "Leistungen ansehen"
+ ],
+ "akzent": [
+  "#0369a1",
+  "#0e7490"
+ ],
+ "features": {
+  "titel": "Unsere Leistungen",
+  "items": "Unterhaltsreinigung|Regelmäßig nach festem Plan, auch außerhalb der Geschäftszeiten;Glas und Fassade|Fenster, Rahmen und Wintergärten;Grundreinigung|Einmalig vor Einzug, nach Umbau oder zum Frühjahr"
+ },
+ "kern": [
+  [
+   "anfrage",
+   {
+    "titel": "Reinigungsangebot anfragen",
+    "typ": "angebot",
+    "felder": "Name*|text;Firma oder Objekt|text;E-Mail*|email;Telefon|tel;Reinigungsfläche in qm*|number;Intervall (z. B. wöchentlich)*|text;Art des Objekts|text;Gewünschter Start|date",
+    "button": "Angebot anfordern"
+   }
+  ]
+ ],
+ "zusatz": {
+  "ablauf": {
+   "titel": "So starten wir",
+   "schritte": "Anfrage|Fläche, Objekt und Intervall nennen;Begehung|Kurze Besichtigung, falls nötig;Angebot|Mit Leistungsverzeichnis;Start|Fester Plan und feste Ansprechperson"
+  },
+  "kennzahlen": {
+   "titel": "Betrieb in Zahlen",
+   "werte": "10|Jahre Reinigung;25|Mitarbeitende;120|Objekte im Plan"
+  },
+  "preise": {
+   "titel": "Orientierung nach Leistung",
+   "tarife": "Büroreinigung|ab 0,90 €|Je qm und Reinigung bei festem Plan;Treppenhaus|ab 45 €|Pro Reinigung nach Etagenzahl;Glasreinigung|ab 3 €|Je qm Glasfläche, erreichbar"
+  },
+  "faq": {
+   "titel": "Häufige Fragen",
+   "fragen": "Was brauche ich für ein Angebot?|Fläche, Objektart und gewünschten Rhythmus genügen zunächst.;Bringen Sie Material mit?|Ja, Geräte und Reinigungsmittel stellen wir.;Arbeiten Sie nachts oder früh?|Nach Absprache auch außerhalb der Geschäftszeiten.;Wie sicher sind Schlüssel?|Schlüsselübergabe wird dokumentiert, Details besprechen wir persönlich."
+  },
+  "zitat": {
+   "text": "Seit dem Wechsel ist das Büro morgens immer ordentlich, und wir haben eine feste Kontaktperson.",
+   "autor": "Beispielstimme einer Büroleiterin"
+  },
+  "text": {
+   "titel": "Über uns",
+   "text": "Wir reinigen Büros, Praxen und Wohnanlagen mit festen Teams. Pläne und Aufgaben dokumentieren wir, damit Sie jederzeit wissen, was erledigt ist."
+  }
+ },
+ "adminAufgaben": [
+  "Angebotsanfragen bearbeiten",
+  "Reinigungspläne je Objekt pflegen",
+  "Teams und Einsatzzeiten zuordnen",
+  "Leistungsverzeichnis aktualisieren"
+ ],
+ "regeln": [
+  "Angebote beruhen auf Fläche und Intervall",
+  "Ohne Fläche kein Angebot",
+  "Schlüsselübergabe wird dokumentiert"
+ ],
+ "postIdeen": [
+  "Checkliste für ein sauberes Büro",
+  "Fenster putzen: Das macht den Unterschied",
+  "Warum feste Teams wichtig sind",
+  "Grundreinigung nach dem Umbau",
+  "Treppenhaus: Was gehört dazu?",
+  "Ein Tag im Reinigungsteam"
+ ],
+ "hashtags": [
+  "gebaeudereinigung",
+  "bueroreinigung",
+  "glasreinigung",
+  "grundreinigung",
+  "sauberkeit",
+  "hausmeisterservice",
+  "service"
+ ],
+ "bildmotive": [
+  "Reinigungskraft wischt einen Büroflur",
+  "Gereinigte Glasfront",
+  "Treppenhaus mit sauberem Geländer",
+  "Reinigungswagen mit Material"
+ ],
+ "rechtshinweis": "Impressum, Datenschutz und Hinweise zu Haftpflicht und Mindestlohn sind sensibel, rechtliche Angaben im Betrieb prüfen lassen, keine erfundenen Zertifikate."
+}

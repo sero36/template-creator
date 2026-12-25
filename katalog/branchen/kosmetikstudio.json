@@ -1,0 +1,23 @@
+{
+ "id":"kosmetikstudio","name":"Kosmetikstudio","gruppe":"Beauty",
+ "erkennung":"kosmetikstudio|kosmetikerin|gesichtsbehandlung|wimpern|augenbrauen|hautpflege|waxing|fußpflege",
+ "marke":"Studio Seidenglanz","titel":"Pflege, die zu Ihrer Haut passt","unter":"Gesichtsbehandlungen, Wimpern und Wellness-Auszeit. Termin online reservieren.",
+ "links":"Behandlungen;Preise;Termin;Kontakt","navButton":"Termin buchen","heroButtons":["Termin buchen","Behandlungen ansehen"],
+ "akzent":["#b0456e","#8c4a9b"],
+ "features":{"titel":"Wohlfühlzeit im Studio","items":"Hautanalyse|Wir schauen vorab, was Ihre Haut gerade braucht;Ruhige Atmosphäre|Eigener Behandlungsraum, gedämpftes Licht;Verträgliche Pflege|Auf Wunsch Produkte ohne Duftstoffe, bitte Allergien nennen"},
+ "kern":[["termin",{"titel":"Behandlung reservieren","button":"Termin buchen","hinweis":"Bitte Allergien und Hautbesonderheiten bei der Buchung angeben. Absagen bis 24 Stunden vorher kostenlos.","leistungen":"Basis-Gesichtsbehandlung|60|65;Intensivpflege Gesicht|90|95;Wimpernlifting|60|70;Augenbrauen Form und Farbe|30|28;Maniküre|45|35;Fußpflege|50|42","tage":"Di,Mi,Do,Fr,Sa","zeiten":"09:00,10:00,11:00,12:00,14:00,15:00,16:00,17:00"}]],
+ "zusatz":{
+  "preise":{"titel":"Beliebte Behandlungen","tarife":"Basispflege|65 €|Reinigung, Peeling, Maske;Wimpernlifting|70 €|Mit Farbe und Pflege;Intensivpflege|95 €|Längere Behandlung mit Massage"},
+  "ablauf":{"titel":"Ablauf der Behandlung","schritte":"Gespräch|Hauttyp, Wünsche und Allergien;Reinigung|Sanfte Vorbereitung der Haut;Behandlung|Je nach Auswahl;Pflege|Abschluss und Tipps für zu Hause"},
+  "text":{"titel":"Über das Studio","text":"Das Studio Seidenglanz ist ein kleines Studio mit einem Behandlungsraum. Hier zählt Ruhe, ehrliche Beratung und Pflege ohne Verkaufsdruck."},
+  "faq":{"titel":"Häufige Fragen","fragen":"Wie oft sollte ich zur Gesichtsbehandlung kommen?|Das hängt von Haut und Wunsch ab, wir beraten Sie gern.;Kann ich Make-up tragen?|Ja, wir reinigen vor der Behandlung.;Ist Wimpernlifting für mich geeignet?|Wir prüfen das vorab im Gespräch.;Gibt es Gutscheine?|Ja, bitte fragen Sie im Studio an."},
+  "zitat":{"text":"Ich gehe jedes Mal entspannter heraus, als ich gekommen bin.","autor":"Beispielstimme einer Kundin"},
+  "oeffnung":{"titel":"Öffnungszeiten","zeiten":"Di–Fr|9–18 Uhr;Sa|9–14 Uhr","adresse":"Rosenstraße 14, 45127 Essen"}
+ },
+ "adminAufgaben":["Termine bestätigen oder verschieben","Behandlungen und Preise pflegen","Allergiehinweise der Kundinnen beachten","Öffnungszeiten und Urlaub pflegen"],
+ "regeln":["Ein Zeitfenster kann nur einmal gebucht werden","Termin braucht Name und Kontakt","Absage bis 24 Stunden vorher"],
+ "postIdeen":["Pflegetipp für die kalte Jahreszeit","Neue Behandlung im Studio","Einblick in den Behandlungsraum","Freie Termine diese Woche","Was beim Wimpernlifting passiert","Geschenkidee: Gutschein im Studio erfragen"],
+ "hashtags":["kosmetikstudio","hautpflege","gesichtsbehandlung","wimpern","beauty","essen","selfcare"],
+ "bildmotive":["Behandlungsliege mit weichen Handtüchern","Kosmetikerin bei der Gesichtsbehandlung","Hautpflegeprodukte in Glasflaschen ohne Logos"],
+ "rechtshinweis":"Impressum, Datenschutz und Preisangaben nach Preisangabenverordnung; keine Wirkversprechen zu Hautkrankheiten, Gesundheitsdaten nur mit Einwilligung."
+}

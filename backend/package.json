@@ -1,0 +1,12 @@
+{
+  "name": "template-creator-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Backend für den Template Creator: Mehrmandanten-API, Admin, Support-Zugang, Social-Anbindung. Keine Abhängigkeiten (Node 22+, eingebautes SQLite).",
+  "engines": {"node": ">=22.13"},
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.mjs",
+    "test": "node --disable-warning=ExperimentalWarning --test test/api.test.mjs test/fetch.test.mjs"
+  }
+}

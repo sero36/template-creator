@@ -1,0 +1,24 @@
+{
+ "id":"hotel-pension","name":"Hotel und Pension","gruppe":"Freizeit & Reisen",
+ "erkennung":"pension|hotel|zimmer|übernachtung|frühstücksbuffet|ferienwohnung|gästezimmer|urlaub",
+ "marke":"Pension Seeblick Hirschau","titel":"Ankommen und abschalten","unter":"Helle Zimmer, Frühstück mit regionalen Produkten und Wege direkt ab Haus. Frag dein Wunschdatum an.",
+ "links":"Zimmer;Anfrage;Umgebung;Kontakt","navButton":"Zimmer anfragen","heroButtons":["Zimmer anfragen","Zimmer ansehen"],
+ "akzent":["#0369a1","#a16207"],
+ "features":{"titel":"Dein Aufenthalt","items":"Frühstück inklusive|Mit Brot vom Bäcker, Käse aus der Region und Eiern vom Hof;Ruhige Lage|Spazierwege und Radrouten beginnen direkt an der Tür;Familiär geführt|Wir geben Tipps für Ausflüge und Restaurants"},
+ "kern":[["anfrage",{"titel":"Zimmer anfragen","typ":"Zimmeranfrage","felder":"Name*|text;E-Mail*|email;Telefon|tel;Anreise*|date;Abreise*|date;Personenzahl*|number;Zimmerwunsch und Anmerkungen|area","button":"Verfügbarkeit anfragen"}],["katalog",{"titel":"Unsere Zimmer","modus":"anzeige","items":"Einzelzimmer Komfort|Einzelzimmer|79,00|18 Quadratmeter, Schreibtisch, Dusche, pro Nacht;Doppelzimmer Seeblick|Doppelzimmer|119,00|24 Quadratmeter, Balkon, pro Nacht;Doppelzimmer Garten|Doppelzimmer|105,00|Ruhig gelegen, Terrasse, pro Nacht;Familienzimmer|Familie|149,00|Für bis zu vier Personen, zwei Räume, pro Nacht;Ferienwohnung|Wohnung|135,00|Küche, Wohnraum, Schlafzimmer, ab drei Nächten"}]],
+ "zusatz":{
+  "ablauf":{"titel":"Von der Anfrage zum Check-in","schritte":"Anfrage|Daten und Wünsche senden;Rückmeldung|Wir prüfen die Verfügbarkeit;Bestätigung|Mit Preis und Stornobedingungen;Ankunft|Check-in ab 15 Uhr"},
+  "team":{"titel":"Deine Gastgeber","personen":"Karin und Jürgen Brandl|Gastgeber|Führen das Haus seit 2012 und kennen jede Wanderroute;Tim Brandl|Rezeption|Hilft bei Reservierung und Tourentipps"},
+  "kennzahlen":{"titel":"Pension in Zahlen","werte":"12|Zimmer;15|Minuten bis zum See;11|Uhr Check-out"},
+  "preise":{"titel":"Orientierung pro Nacht","tarife":"Einzelzimmer|ab 79 €|Mit Frühstück;Doppelzimmer|ab 105 €|Mit Frühstück;Familienzimmer|ab 149 €|Für bis zu vier Personen"},
+  "faq":{"titel":"Häufige Fragen","fragen":"Ist Frühstück im Preis enthalten?|Ja, das Frühstücksbuffet ist inklusive.;Dürfen Hunde mit?|Auf Anfrage, bitte beim Zimmerwunsch angeben, ein Aufpreis kann anfallen.;Gibt es Parkplätze?|Ja, kostenlos am Haus.;Wie kann ich stornieren?|Kostenlos bis sieben Tage vor Anreise, danach nach Absprache."},
+  "zitat":{"text":"Das Frühstück war reichhaltig, das Zimmer ruhig und die Gastgeber herzlich.","autor":"Beispielstimme einer Reisenden"},
+  "oeffnung":{"titel":"Rezeption","zeiten":"Täglich|8–20 Uhr;Check-in|ab 15 Uhr;Check-out|bis 11 Uhr","adresse":"Seestraße 3, 83278 Traunstein"}
+ },
+ "adminAufgaben":["Zimmeranfragen bestätigen oder ablehnen","Belegungskalender pflegen","Preise und Saisonzeiten anpassen","Zimmerfotos und Texte aktualisieren"],
+ "regeln":["Anfrage braucht Anreise, Abreise und Personenzahl","Abreise liegt nach der Anreise","Zimmer nur im Rahmen ihrer Belegungsgrenze","Bestätigung erst nach persönlicher Rückmeldung"],
+ "postIdeen":["Seeblick-Zimmer im Morgenlicht","Frühstück mit regionalen Produkten","Wandertipp für das Wochenende","Freie Zimmer im Herbst","Hinter den Kulissen: Zimmer vorbereiten","Radtour direkt ab Haus"],
+ "hashtags":["pension","urlaub","uebernachtung","seeblick","wanderurlaub","traunstein","gastgeber"],
+ "bildmotive":["Helles Doppelzimmer mit Balkon und Seeblick","Gedeckter Frühstückstisch","Hausfassade mit Garten","Wanderweg in der Umgebung"],
+ "rechtshinweis":"Preise inklusive Steuern und Kurtaxe ausweisen, Storno- und Übernachtungsbedingungen nennen; Impressum, Datenschutz und Meldeschein-Pflichten beachten."
+}

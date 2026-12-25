@@ -1,0 +1,213 @@
+{
+ "nav": {
+  "n": "Navigation",
+  "d": {
+   "marke": "Marke",
+   "logo": "",
+   "links": "Start;Leistungen;Preise;Kontakt",
+   "button": "Loslegen"
+  },
+  "f": {
+   "marke": "t",
+   "logo": "t",
+   "links": "t",
+   "button": "t"
+  }
+ },
+ "hero": {
+  "n": "Hero",
+  "d": {
+   "titel": "Deine Idee, online in Minuten",
+   "unter": "Ein klarer Satz, der erklärt, was du anbietest und für wen.",
+   "button1": "Jetzt starten",
+   "button2": "Mehr erfahren"
+  },
+  "f": {
+   "titel": "t",
+   "unter": "a",
+   "button1": "t",
+   "button2": "t"
+  }
+ },
+ "features": {
+  "n": "Features",
+  "d": {
+   "titel": "Was dich erwartet",
+   "items": "Schnell|Läuft sofort ohne Einrichtung;Flexibel|Passt sich jedem Gerät an;Sicher|Deine Daten bleiben bei dir"
+  },
+  "f": {
+   "titel": "t",
+   "items": "a"
+  }
+ },
+ "bild": {
+  "n": "Bild",
+  "d": {
+   "alt": "Bildplatzhalter",
+   "src": ""
+  },
+  "f": {
+   "alt": "t",
+   "src": "t"
+  }
+ },
+ "text": {
+  "n": "Text",
+  "d": {
+   "titel": "Über uns",
+   "text": "Erzähle hier deine Geschichte. Kurze Absätze lesen sich auf dem Handy am besten."
+  },
+  "f": {
+   "titel": "t",
+   "text": "a"
+  }
+ },
+ "preise": {
+  "n": "Preise",
+  "d": {
+   "titel": "Preise",
+   "tarife": "Basic|9 €|Für den Einstieg;Pro|29 €|Für Profis;Team|79 €|Für Gruppen"
+  },
+  "f": {
+   "titel": "t",
+   "tarife": "a"
+  }
+ },
+ "zitat": {
+  "n": "Zitat",
+  "d": {
+   "text": "Genau das Werkzeug, das uns gefehlt hat.",
+   "autor": "Alex M., Kundin"
+  },
+  "f": {
+   "text": "a",
+   "autor": "t"
+  }
+ },
+ "cta": {
+  "n": "Call-to-Action",
+  "d": {
+   "titel": "Bereit loszulegen?",
+   "button": "Kostenlos testen"
+  },
+  "f": {
+   "titel": "t",
+   "button": "t"
+  }
+ },
+ "faq": {
+  "n": "FAQ",
+  "d": {
+   "titel": "Häufige Fragen",
+   "fragen": "Was kostet es?|Der Einstieg ist kostenlos.;Brauche ich Vorkenntnisse?|Nein, alles ist per Klick bedienbar."
+  },
+  "f": {
+   "titel": "t",
+   "fragen": "a"
+  }
+ },
+ "katalog": {
+  "n": "Katalog / Angebot",
+  "d": {
+   "titel": "Unser Angebot",
+   "modus": "anzeige",
+   "items": "Produkt A|Kategorie|9,90|Kurze Beschreibung;Produkt B|Kategorie|14,50|Kurze Beschreibung;Produkt C|Kategorie|19,00|Kurze Beschreibung"
+  },
+  "f": {
+   "titel": "t",
+   "modus": "o:anzeige,shop",
+   "items": "a"
+  }
+ },
+ "anfrage": {
+  "n": "Anfrageformular",
+  "d": {
+   "titel": "Anfrage senden",
+   "typ": "Anfrage",
+   "felder": "Name*|text;E-Mail*|email;Nachricht*|area",
+   "button": "Absenden"
+  },
+  "f": {
+   "titel": "t",
+   "typ": "t",
+   "felder": "a",
+   "button": "t"
+  }
+ },
+ "oeffnung": {
+  "n": "Öffnungszeiten",
+  "d": {
+   "titel": "Öffnungszeiten & Anfahrt",
+   "zeiten": "Mo–Fr|8–18 Uhr;Sa|9–13 Uhr;So|geschlossen",
+   "adresse": "Musterstraße 1, 12345 Musterstadt"
+  },
+  "f": {
+   "titel": "t",
+   "zeiten": "a",
+   "adresse": "t"
+  }
+ },
+ "social": {
+  "n": "Social Media",
+  "d": {
+   "titel": "Folgen Sie uns",
+   "instagram": "",
+   "facebook": "",
+   "tiktok": "",
+   "youtube": "",
+   "google": ""
+  },
+  "f": {
+   "titel": "t",
+   "instagram": "t",
+   "facebook": "t",
+   "tiktok": "t",
+   "youtube": "t",
+   "google": "t"
+  }
+ },
+ "aktuelles": {
+  "n": "Aktuelles / Beiträge",
+  "d": {
+   "titel": "Aktuelles",
+   "leer": "Hier erscheinen Ihre neuesten Beiträge."
+  },
+  "f": {
+   "titel": "t",
+   "leer": "t"
+  }
+ },
+ "flotte": {
+  "n": "Fahrzeug-Flotte",
+  "d": {
+   "titel": "Unsere Flotte",
+   "autos": "Citi Mini|Kleinwagen|39|4|Schaltung;Metro Kompakt|Kompaktklasse|49|5|Automatik;Volt E|Elektro|69|5|Automatik;Terra SUV|SUV|79|5|Automatik;Familia Van|Van|89|7|Automatik"
+  },
+  "f": {
+   "titel": "t",
+   "autos": "a"
+  }
+ },
+ "buchung": {
+  "n": "Buchungsmaske",
+  "d": {
+   "titel": "Jetzt Mietwagen buchen",
+   "button": "Verbindlich buchen",
+   "hinweis": "Kostenlose Stornierung bis 24 Stunden vor Abholung."
+  },
+  "f": {
+   "titel": "t",
+   "button": "t",
+   "hinweis": "t"
+  }
+ },
+ "footer": {
+  "n": "Footer",
+  "d": {
+   "text": "© 2026 Deine Marke · Impressum · Datenschutz"
+  },
+  "f": {
+   "text": "t"
+  }
+ }
+}

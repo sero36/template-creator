@@ -1,0 +1,25 @@
+{
+ "id":"saas-startup","name":"SaaS-Startup","gruppe":"Technik",
+ "erkennung":"saas|software|startup|cloud-software|dashboard|abonnement|demo|workflow-tool",
+ "marke":"Taktwerk","titel":"Projekte planen statt Tabellen pflegen","unter":"Die Web-App für kleine Teams: Aufgaben, Zeiten und Berichte an einem Ort. Zeigen wir Ihnen in einer Demo.",
+ "links":"Funktionen;Preise;Demo;Kontakt","navButton":"Demo vereinbaren","heroButtons":["Demo vereinbaren","Preise ansehen"],
+ "akzent":["#4f46e5","#0e7490"],
+ "features":{"titel":"Was Taktwerk kann","items":"Aufgaben|Boards, Fristen und Zuständigkeiten für das ganze Team;Zeiterfassung|Zeiten pro Projekt erfassen, auswerten und exportieren;Berichte|Auslastung und Fortschritt als klare Übersicht;Integrationen|Kalender und Mail über offene Schnittstellen verbinden;Rechte|Rollen für Team, Gäste und Kunden;Datenschutz|Hosting in Rechenzentren in der EU, Daten exportierbar"},
+ "kern":[
+  ["anfrage",{"titel":"Demo anfragen","typ":"Demo","felder":"Name*|text;Geschäftliche E-Mail*|email;Telefon|tel;Firma|text;Teamgröße|number;Was möchten Sie sehen?|area","button":"Demo anfragen"}]
+ ],
+ "zusatz":{
+  "preise":{"titel":"Tarife","tarife":"Start|0 €|Bis 3 Nutzer, ein Projekt, Basisfunktionen;Team|12 € pro Nutzer/Monat|Unbegrenzte Projekte, Berichte, Integrationen;Business|ab 24 € pro Nutzer/Monat|Rollen, SSO und persönlicher Support"},
+  "ablauf":{"titel":"So starten Sie","schritte":"Demo|Wir zeigen die App an Ihrem Anwendungsfall;Testphase|Zwei Wochen mit Ihrem Team ausprobieren;Einrichtung|Daten importieren und Rollen vergeben;Betrieb|Updates und Support inklusive"},
+  "kennzahlen":{"titel":"Beispiel-Eckdaten","werte":"4|Minuten bis zum ersten Projekt;99,5|Prozent angestrebte Verfügbarkeit;24|Stunden Antwortzeit im Support"},
+  "faq":{"titel":"Häufige Fragen","fragen":"Kann ich kündigen?|Ja, monatlich zum Ende des Abrechnungszeitraums.;Wo liegen meine Daten?|In Rechenzentren in der EU, Export jederzeit möglich.;Gibt es eine Schnittstelle?|Ja, eine REST-Schnittstelle und Webhooks.;Bekomme ich eine Rechnung?|Ja, mit ausgewiesener Umsatzsteuer, auch jährlich zahlbar."},
+  "zitat":{"text":"Wir haben unsere Tabellen abgeschafft und sehen endlich, wer woran arbeitet.","autor":"Beispielstimme einer Projektleiterin"},
+  "team":{"titel":"Das Produktteam","personen":"Niklas Freese|Gründer und Produkt|Entwickelt die Roadmap;Paula Cordes|Kundenerfolg|Begleitet Teams bei der Einführung"}
+ },
+ "adminAufgaben":["Demo-Anfragen qualifizieren und beantworten","Tarife und Preise pflegen","Release-Notizen veröffentlichen","FAQ aus Support-Fragen ergänzen"],
+ "regeln":["Demo-Anfrage braucht Name und geschäftliche E-Mail","Tarife zeigen Preise netto und brutto","Kein Kauf über die Seite, nur Anfrage"],
+ "postIdeen":["Neu: Berichte mit Auslastungsansicht","Tipp: Projektboard in fünf Minuten einrichten","Kunden-Story: Agentur ersetzt Tabellen","Release-Notizen im Überblick","Zeiterfassung ohne Aufwand","Roadmap: Das planen wir als Nächstes"],
+ "hashtags":["saas","startup","projektmanagement","zeiterfassung","teamarbeit","produktivitaet"],
+ "bildmotive":["App-Dashboard auf Laptop und Smartphone","Team vor einem Board im Büro","Berichtsansicht mit Diagrammen"],
+ "rechtshinweis":"Impressum, Datenschutz, AGB und Auftragsverarbeitungsvertrag bereitstellen; Preisangaben für Unternehmen netto, für Verbraucher brutto nach Preisangabenverordnung."
+}

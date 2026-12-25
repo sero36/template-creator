@@ -1,0 +1,24 @@
+{
+ "id":"yoga-studio","name":"Yoga-Studio","gruppe":"Bildung & Sport",
+ "erkennung":"yogastudio|yogakurs|probestunde|hatha|vinyasa|meditation|entspannung|achtsamkeit",
+ "marke":"Atemraum Yoga","titel":"Komm an. Atme durch.","unter":"Yoga für Einsteiger und Geübte in kleinen Gruppen. Buche deine Probestunde online.",
+ "links":"Kurse;Termine;Studio;Kontakt","navButton":"Kurs buchen","heroButtons":["Probestunde buchen","Kurse ansehen"],
+ "akzent":["#4d7c0f","#0f766e"],
+ "features":{"titel":"Dein Raum zum Ankommen","items":"Kleine Gruppen|Maximal zwölf Personen, damit Platz für Korrekturen bleibt;Für jedes Level|Anfängerkurse, Mittelstufe und sanfte Abendstunde;Ruhige Atmosphäre|Warmer Raum, Matten und Zubehör vorhanden"},
+ "kern":[["termin",{"titel":"Kurs oder Probestunde buchen","button":"Platz verbindlich buchen","hinweis":"Bitte bringe ein Handtuch mit und komme zehn Minuten früher. Absagen bis vier Stunden vorher kostenlos.","leistungen":"Probestunde Einsteiger|60|10;Hatha Yoga|75|16;Vinyasa Flow|75|16;Yin Yoga am Abend|75|16;Rücken-Yoga|60|16","tage":"Mo,Di,Mi,Do,Fr,Sa","zeiten":"07:30,09:00,10:30,17:30,19:00,20:30"}]],
+ "zusatz":{
+  "ablauf":{"titel":"Deine erste Stunde","schritte":"Buchen|Kurs und Zeit online wählen;Ankommen|Matte, Block und Decke liegen bereit;Üben|In deinem Tempo, ohne Leistungsdruck;Ausklang|Kurze Entspannung und Tee"},
+  "team":{"titel":"Deine Lehrenden","personen":"Anja Falkenrath|Yogalehrerin|Unterrichtet Hatha und Rücken-Yoga mit Fokus auf Atmung;Samir Rahimi|Yogalehrer|Leitet Vinyasa und Yin am Abend"},
+  "kennzahlen":{"titel":"Studio in Zahlen","werte":"12|Plätze je Kurs;18|Kurse pro Woche;3|Level-Stufen"},
+  "preise":{"titel":"Preise im Überblick","tarife":"Probestunde|10 €|Einmalig für Neukunden;Zehnerkarte|140 €|Zehn Stunden, sechs Monate gültig;Monatsabo|69 €|Unbegrenzt Kurse, monatlich kündbar"},
+  "faq":{"titel":"Häufige Fragen","fragen":"Brauche ich Vorkenntnisse?|Nein, die Einsteigerkurse starten bei null.;Was soll ich anziehen?|Bequeme Kleidung, in der du dich frei bewegen kannst.;Kann ich kurzfristig absagen?|Bis vier Stunden vorher kostenlos.;Gibt es Matten?|Ja, Matten und Zubehör kannst du kostenlos nutzen."},
+  "zitat":{"text":"Nach der Stunde bin ich ruhiger und gerader. Die Gruppe ist angenehm klein.","autor":"Beispielstimme einer Teilnehmerin"},
+  "oeffnung":{"titel":"Studio-Zeiten","zeiten":"Mo–Fr|7–21:30 Uhr;Sa|8:30–13 Uhr","adresse":"Lindenstraße 18, 79098 Freiburg"}
+ },
+ "adminAufgaben":["Kurse und Zeiten pflegen","Buchungen bestätigen oder umbuchen","Teilnehmerlisten ansehen","Ausfälle mitteilen"],
+ "regeln":["Ein Platz kann nur einmal vergeben werden","Maximal zwölf Teilnehmende je Kurs","Absage bis vier Stunden vorher kostenfrei"],
+ "postIdeen":["Übung des Tages für zwischendurch","Neuer Kurs: Yin am Abend","Atemübung zum Mitmachen","Probestunde: Das erwartet dich","Was du zum ersten Mal mitbringst","Unsere Lehrenden stellen sich vor"],
+ "hashtags":["yoga","yogastudio","achtsamkeit","entspannung","probestunde","freiburg","atmung"],
+ "bildmotive":["Yogaraum mit Matten und warmem Licht","Gruppe in einer Dehnübung","Lehrerin korrigiert sanft die Haltung","Tee und Decken im Ankommensbereich"],
+ "rechtshinweis":"Keine Heilversprechen, Hinweis auf Eigenverantwortung bei gesundheitlichen Einschränkungen; Preise inklusive Mehrwertsteuer; Impressum und Datenschutz Pflicht."
+}

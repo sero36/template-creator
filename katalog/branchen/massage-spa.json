@@ -1,0 +1,24 @@
+{
+ "id":"massage-spa","name":"Massage und Spa","gruppe":"Beauty",
+ "erkennung":"massage|wellness|entspannungsmassage|hot stone|aromamassage|gutschein|sauna|wellnessmassage",
+ "marke":"Oase Sonnenhof Spa","titel":"Abschalten, durchatmen, loslassen","unter":"Entspannende Massagen und Wellness-Rituale. Termin online buchen oder einen Gutschein anfragen.",
+ "links":"Anwendungen;Gutschein;Termin;Kontakt","navButton":"Termin buchen","heroButtons":["Termin buchen","Gutschein anfragen"],
+ "akzent":["#3f7d6b","#8b6b3d"],
+ "features":{"titel":"Ihre Auszeit","items":"Ruhe|Gedämpftes Licht, warme Liegen und Raum zum Ankommen;Individuell|Druck, Öl und Dauer nach Ihrem Wunsch;Wellness|Anwendungen zur Entspannung, keine medizinische Behandlung"},
+ "kern":[["termin",{"titel":"Anwendung buchen","button":"Termin buchen","hinweis":"Wellness-Anwendungen sind keine medizinische Behandlung. Bitte Beschwerden vorab nennen. Absagen bis 24 Stunden vorher kostenlos.","leistungen":"Entspannungsmassage|60|68;Aromaölmassage|75|85;Hot-Stone-Massage|75|92;Rücken und Nacken|30|42;Fußreflexzonen-Wellness|45|55;Paar-Auszeit|90|180","tage":"Mo,Di,Mi,Do,Fr,Sa","zeiten":"10:00,11:30,13:00,14:30,16:00,17:30"}],
+  ["anfrage",{"titel":"Gutschein anfragen","typ":"Gutschein","felder":"Name*|text;E-Mail*|email;Telefon|tel;Gewünschte Anwendung|text;Wunschbetrag in Euro|number;Nachricht oder Widmung|area","button":"Gutschein anfragen"}]],
+ "zusatz":{
+  "preise":{"titel":"Anwendungen im Überblick","tarife":"Entspannungsmassage|68 €|60 Minuten;Hot Stone|92 €|75 Minuten mit warmen Steinen;Paar-Auszeit|180 €|90 Minuten für zwei Personen"},
+  "ablauf":{"titel":"Ihre Auszeit im Ablauf","schritte":"Ankommen|Tee und kurzes Gespräch;Anwendung|Ruhig und nach Ihren Wünschen;Nachruhen|Zeit zum Ausklingen;Verabschiedung|Tipps zur Entspannung für zu Hause"},
+  "text":{"titel":"Über das Spa","text":"Unser kleines Spa bietet drei Behandlungsräume und eine Ruhezone. Wir legen Wert auf Sauberkeit, Diskretion und wenige Gäste gleichzeitig."},
+  "faq":{"titel":"Häufige Fragen","fragen":"Wie läuft der Gutschein ab?|Sie senden die Anfrage, wir melden uns mit Betrag und Versandweg zurück.;Ist die Massage medizinisch?|Nein, es sind Wellness-Anwendungen zur Entspannung.;Was soll ich mitbringen?|Nichts, Handtücher und Slip stellen wir.;Gibt es Alternativen bei Beschwerden?|Bitte sprechen Sie vorab mit uns oder Ihrem Arzt."},
+  "zitat":{"text":"Ich bin selten so ruhig aus einem Termin gegangen.","autor":"Beispielstimme einer Kundin"},
+  "oeffnung":{"titel":"Öffnungszeiten","zeiten":"Mo–Fr|10–19 Uhr;Sa|10–17 Uhr","adresse":"Sonnenhofweg 6, 88045 Friedrichshafen"}
+ },
+ "adminAufgaben":["Termine bestätigen oder verschieben","Gutschein-Anfragen bearbeiten","Anwendungen und Preise pflegen","Urlaub und Betriebsferien sperren"],
+ "regeln":["Ein Zeitfenster kann nur einmal gebucht werden","Gutschein-Anfrage braucht Name und E-Mail","Wellness ist keine medizinische Behandlung, Hinweis bleibt sichtbar"],
+ "postIdeen":["Entspannungstipp für den Abend","Geschenkidee: Gutschein anfragen","Neue Anwendung im Angebot","Einblick in die Ruhezone","Freie Termine diese Woche","Was bei einer Hot-Stone-Massage passiert"],
+ "hashtags":["massage","wellness","spa","entspannung","auszeit","gutschein","bodensee"],
+ "bildmotive":["Massageliege mit warmen Handtüchern","Öle und Steine auf Holz","Ruhezone mit Kerzenlicht und Pflanzen"],
+ "rechtshinweis":"Impressum, Datenschutz und Preisangaben beachten; Wellness von Heilbehandlung trennen, keine Heilversprechen; Gutscheinbedingungen und Widerrufsrecht klären."
+}
