@@ -1,0 +1,15 @@
+const {chromium}=require('playwright');const path=require('path');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1400,height:900}});
+const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('dialog',d=>d.accept());
+await p.goto('file://'+path.join(__dirname,'index.html'));const r=[],ok=(n,c)=>r.push((c?'OK     ':'FEHLER ')+n);
+await p.click('[data-mt=uadm]');await p.click('[data-t=kunden]');const n0=await p.locator('#stuBody tbody tr, #stuBody table tr').count();
+await p.fill('#kNew [name=name]','Bäckerei Sonnenkorn');await p.selectOption('#kNew [name=branche]','baeckerei');await p.selectOption('#kNew [name=var]','glas');await p.fill('#kNew [name=notiz]','Erstgespräch 12.1.');await p.click('#kNew button');
+ok('Kunde erscheint in der Liste',(await p.locator('#stuBody').innerText()).includes('Bäckerei Sonnenkorn')&&await p.locator('#stuBody table tr').count()===n0+1);
+await p.locator('tr[data-cid] [data-st]').first().selectOption('live');
+await p.reload();await p.click('[data-mt=uadm]');await p.click('[data-t=kunden]');
+ok('bleibt nach Neuladen, Status live gespeichert',await p.evaluate(()=>{const c=JSON.parse(localStorage.getItem('tc-studio')).kunden[0];return c.name==='Bäckerei Sonnenkorn'&&c.status==='live'&&c.notiz.includes('Erstgespräch')&&c.doc.variante==='glas'}));
+await p.locator('tr[data-cid] [data-open]').first().click();
+ok('Im Editor öffnen lädt die Kundenseite',await p.evaluate(()=>TC.doc.name==='Bäckerei Sonnenkorn'&&TC.doc.variante==='glas'));
+await p.click('[data-mt=uadm]');await p.click('[data-t=kunden]');await p.locator('tr[data-cid] [data-del]').first().click();
+ok('Entfernen nimmt den Eintrag heraus',!(await p.locator('#stuBody').innerText()).includes('Bäckerei Sonnenkorn'));
+ok('keine JS-Fehler '+errs.join('|'),!errs.length);console.log(r.join('\n'));await b.close()})();
