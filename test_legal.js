@@ -1,0 +1,12 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const cx=await b.newContext({viewport:{width:390,height:844}});const p=await cx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.goto('file://'+__dirname+'/index.html');
+const html=await p.evaluate(()=>{const sp=window.TC_KAT.find(k=>k.id==='zahnarzt');TC.load(JSON.stringify(window.katDoc(sp,'klassisch')));return exportHtml()});
+await cx.route('http://tc.test/',r=>r.fulfill({contentType:'text/html',body:html}));const q=await cx.newPage();q.on('pageerror',e=>errs.push(e.message));await q.goto('http://tc.test/');
+const r=[],ok=(n,c)=>r.push((c?'OK     ':'FEHLER ')+n);
+ok('Impressum-Link vorhanden',await q.locator('a[data-legal=impressum]').count()===1);
+await q.locator('a[data-legal=impressum]').click();
+ok('Impressum-Dialog zeigt Platzhalter und Namen',/Impressum/.test(await q.locator('#legal').innerText())&&/\[Straße/.test(await q.locator('#legal').innerText()));
+await q.locator('#legal button').click();await q.locator('a[data-legal=datenschutz]').click();
+ok('Datenschutz-Dialog',/DSGVO/.test(await q.locator('#legal').innerText()));
+ok('keine JS-Fehler '+errs.join('|'),!errs.length);console.log(r.join('\n'));await b.close()})();
