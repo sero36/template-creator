@@ -257,11 +257,13 @@ main{overflow:auto;padding:22px;display:flex;justify-content:center;align-items:
 .page.v-glas .card,.page.v-glas .kzrow>div{background:rgba(255,255,255,.06);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:rgba(255,255,255,.18);border-radius:22px}.page.v-glas{background-image:radial-gradient(900px 400px at 10% -5%,color-mix(in srgb,var(--pa) 35%,transparent),transparent),radial-gradient(700px 400px at 95% 10%,color-mix(in srgb,var(--pb) 30%,transparent),transparent)}
 
 .page input[type=file]{min-height:44px;padding:8px}
+
+.socgrid{display:grid;grid-template-columns:1fr;gap:18px}@media(min-width:700px){.socgrid{grid-template-columns:1fr 1fr}}.socgrid label{display:block;margin-bottom:10px;font-size:14px}.socgrid select,.socgrid textarea{width:100%;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--pline);background:var(--pcard);color:var(--ptx)}
 </style>
 </head>
 <body>
 <header>
-  <span class="logo">◆ Template Creator</span><div class="seg" id="mainTabs" role="tablist" aria-label="Bereich"><button class="btn on" data-mt="web" role="tab" aria-selected="true">Kundenwebseite</button><button class="btn" data-mt="kadm" role="tab" aria-selected="false">Kunden-Admin-Panel</button><button class="btn" data-mt="uadm" role="tab" aria-selected="false">Unser Admin-Panel</button></div><span class="tag">Stand 25.12. 23:00</span>
+  <span class="logo">◆ Template Creator</span><div class="seg" id="mainTabs" role="tablist" aria-label="Bereich"><button class="btn on" data-mt="web" role="tab" aria-selected="true">Kundenwebseite</button><button class="btn" data-mt="kadm" role="tab" aria-selected="false">Kunden-Admin-Panel</button><button class="btn" data-mt="uadm" role="tab" aria-selected="false">Unser Admin-Panel</button></div><span class="tag">Stand 25.12. 23:40</span>
   <span class="sp"></span>
   <div class="seg" role="group" aria-label="Ansicht"><button class="btn on" data-w="desktop"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Desktop</span></button><button class="btn" data-w="tablet"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M11 18h2"/></svg><span>Tablet</span></button><button class="btn" data-w="handy"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><span>Handy</span></button></div>
   <button class="btn" id="live" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5l12 7-12 7z"/></svg><span>Live testen</span></button>
@@ -603,7 +605,7 @@ function exportHtml(){
  const fl=doc.blocks.find(b=>b.type==='flotte'),
   autos=P(fl?fl.props.autos:DEF_AUTOS).map(([name,klasse,preis,sitze,getriebe],i)=>({id:'a'+(i+1),name,klasse,preis:+preis||0,sitze,getriebe})),
   meta={};Object.entries(LIB).forEach(([k,v])=>meta[k]={n:v.n,f:v.f,d:v.d});
- const cfg=JSON.stringify({slug:slug(),name:doc.name.replace(' (Neugestaltung)',''),pin:'1234',autos,svg:CAR_SVG,mod:hasModules(),meta,doc:{version:1,name:doc.name,theme:doc.theme,variante:VARS.includes(doc.variante)?doc.variante:'',akzent:okAk(doc.akzent)?doc.akzent:null,blocks:doc.blocks.map(b=>({id:b.id,type:b.type,props:b.props}))}}).replace(/</g,'\\u003c');
+ const cfg=JSON.stringify({slug:slug(),name:doc.name.replace(' (Neugestaltung)',''),pin:'1234',autos,svg:CAR_SVG,mod:hasModules(),meta,doc:{version:1,name:doc.name,theme:doc.theme,variante:VARS.includes(doc.variante)?doc.variante:'',akzent:okAk(doc.akzent)?doc.akzent:null,marketing:doc.marketing||null,blocks:doc.blocks.map(b=>({id:b.id,type:b.type,props:b.props}))}}).replace(/</g,'\\u003c');
  const helpers=`const VARS=${JSON.stringify(VARS)};const esc=${esc.toString()},eurf=${eurf.toString()},L=${L.toString()},P=${P.toString()},safeUrl=${safeUrl.toString()},DEF_AUTOS=${JSON.stringify(DEF_AUTOS)},CAR_SVG=${JSON.stringify(CAR_SVG)};const R={${Object.keys(LIB).map(k=>k+':'+LIB[k].r.toString()).join(',')}};`;
  return `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(doc.name)}</title><style>body{margin:0}.frame{container-type:inline-size}${$('#pagecss').textContent}</style></head><body><div class="frame"><div class="${pageCls(doc)}" style="${pageSt(doc)}">${doc.blocks.map(b=>LIB[b.type].r(b.props)).join('')}</div></div><script type="application/json" id="cfg">${cfg}<\/script><script>${helpers}(${runtime.toString()})()<\/script></body></html>`;
 }
@@ -682,7 +684,7 @@ function katDoc(sp,v){
  order.slice(v==='bold'?1:0).forEach(k=>{if(Z[k]&&!B.some(b=>b[0]===Z[k][0]))B.push(Z[k])});
  B.push(['cta',{titel:'Bereit für den nächsten Schritt?',button:sp.heroButtons[0]}]);
  B.push(['footer',{text:'© 2026 '+sp.marke+' · Impressum · Datenschutz'}]);
- return{name:sp.marke,theme:KVAR[v].theme,variante:v,akzent:sp.akzent,blocks:B.map(([type,props])=>({type,props}))};
+ return{name:sp.marke,theme:KVAR[v].theme,variante:v,akzent:sp.akzent,marketing:{ideen:sp.postIdeen,tags:sp.hashtags},blocks:B.map(([type,props])=>({type,props}))};
 }
 window.TC_KAT=KAT;window.katDoc=katDoc;
 function domainBlocks(d,name){
@@ -864,7 +866,7 @@ const dlg=$('#dlg'),show=v=>{dlg.hidden=!v;dlg.style.display=v?'grid':'none'};
 $('#imp').onclick=()=>show(true);$('#impCancel').onclick=()=>show(false);
 $('#impFetch').onclick=async()=>{try{const r=await fetch($('#impUrl').value.trim());$('#impHtml').value=await r.text();$('#impHint').textContent='Geladen.'}catch{$('#impHint').textContent='Laden vom Browser aus blockiert (CORS). Bitte Quelltext einfügen. Ein Server-Abruf folgt.'}};
 function loadJson(t){const j=JSON.parse(t);if(j.erkennung&&j.module){const l=registerDomain(j);say('Wissenspaket „'+l+'“ aufgenommen');return}const bl=validate({blocks:(j.blocks||[]).map(b=>[b.type,b.props||{}])});if(!bl.length)throw Error('Keine gültigen Bausteine');
- commit();doc={...doc,name:j.name||doc.name,theme:['modern','hell','warm'].includes(j.theme)?j.theme:doc.theme,variante:VARS.includes(j.variante)?j.variante:'',akzent:okAk(j.akzent)?j.akzent:null,blocks:bl.map(([t,p])=>mk(t,p))};sel=null;draw();say(bl.length+' Bausteine aus JSON geladen')}
+ commit();doc={...doc,marketing:(j.marketing&&typeof j.marketing==='object')?{ideen:(Array.isArray(j.marketing.ideen)?j.marketing.ideen:[]).slice(0,12).map(x=>String(x).slice(0,160)),tags:(Array.isArray(j.marketing.tags)?j.marketing.tags:[]).slice(0,12).map(x=>String(x).replace(/[^\wÄÖÜäöüß]/g,'').slice(0,30))}:null,name:j.name||doc.name,theme:['modern','hell','warm'].includes(j.theme)?j.theme:doc.theme,variante:VARS.includes(j.variante)?j.variante:'',akzent:okAk(j.akzent)?j.akzent:null,blocks:bl.map(([t,p])=>mk(t,p))};sel=null;draw();say(bl.length+' Bausteine aus JSON geladen')}
 $('#impGo').onclick=()=>{const raw=$('#impHtml').value.trim();if(raw.startsWith('{')){try{loadJson(raw);show(false)}catch(e){say('JSON-Fehler: '+e.message)}return}
  if(!$('#impOk').checked){say('Bitte Verwendungsrecht bestätigen');return}if(!$('#impHtml').value.trim()){say('Kein HTML eingefügt');return}runImport($('#impHtml').value,$('#impUrl').value.trim());show(false)};
 function runtime(){
@@ -884,7 +886,7 @@ function runtime(){
  const persist=()=>{for(;;){try{localStorage.setItem(K+'-doc',JSON.stringify(doc));localStorage.setItem(K+'-hist',JSON.stringify(hist));return true}catch(e){if(hist.length<=1)return false;hist.shift()}}};
  function clean(d){ // gleiche Schemaprüfung für Kunde, Support und KI: unbekannte Bausteine/Felder fliegen raus
   if(!d||!Array.isArray(d.blocks))throw Error('Kein gültiges Template (blocks fehlt).');
-  const o={version:1,name:String(d.name||doc.name||'').slice(0,80),theme:['modern','hell','warm'].includes(d.theme)?d.theme:doc.theme,variante:VARS.includes(d.variante)?d.variante:(doc.variante||''),akzent:(Array.isArray(d.akzent)&&d.akzent.length===2&&d.akzent.every(c=>/^#[0-9a-f]{6}$/i.test(c)))?d.akzent:(doc.akzent||null),blocks:[]};
+  const o={version:1,name:String(d.name||doc.name||'').slice(0,80),theme:['modern','hell','warm'].includes(d.theme)?d.theme:doc.theme,variante:VARS.includes(d.variante)?d.variante:(doc.variante||''),akzent:(Array.isArray(d.akzent)&&d.akzent.length===2&&d.akzent.every(c=>/^#[0-9a-f]{6}$/i.test(c)))?d.akzent:(doc.akzent||null),marketing:d.marketing||doc.marketing||null,blocks:[]};
   d.blocks.slice(0,60).forEach((b,i)=>{const m=b&&META[b.type];if(!m)return;const p={};
    Object.keys(m.d).forEach(k=>{const v=b.props&&b.props[k];if(typeof v!=='string')p[k]=m.d[k];else if((k==='logo'||k==='src')&&/^data:image\//.test(v))p[k]=v.length<2e6?v:'';else p[k]=v.slice(0,1200)});
    o.blocks.push({id:'b'+i+Math.random().toString(36).slice(2,5),type:b.type,props:p})});
@@ -979,7 +981,7 @@ function runtime(){
  const fr=Q('.frame'),adm=document.createElement('div');adm.id='adm';adm.hidden=true;document.body.appendChild(adm);
  let tab=null,draft=null,msg={t:'',ok:true};const note=(t,ok)=>{msg={t:t||'',ok:ok!==false}};
  const has=t=>doc.blocks.some(b=>b.type===t),hasShop=()=>doc.blocks.some(b=>b.type==='katalog'&&b.props.modus==='shop');
- const TABS=()=>[...(has('buchung')||has('flotte')?[['buchungen','Buchungen'],['flotte','Flotte']]:[]),...(has('katalog')?[['angebot','Angebot']]:[]),...(has('anfrage')?[['anfragen','Anfragen']]:[]),...(has('termin')?[['termine','Termine']]:[]),...(hasShop()?[['bestellungen','Bestellungen']]:[]),['website','Website bearbeiten'],['verlauf','Verlauf & Support']];
+ const TABS=()=>[...(has('buchung')||has('flotte')?[['buchungen','Buchungen'],['flotte','Flotte']]:[]),...(has('katalog')?[['angebot','Angebot']]:[]),...(has('anfrage')?[['anfragen','Anfragen']]:[]),...(has('termin')?[['termine','Termine']]:[]),...(hasShop()?[['bestellungen','Bestellungen']]:[]),['social','Social Media'],['website','Website bearbeiten'],['verlauf','Verlauf & Support']];
  function login(){
   adm.className='page '+doc.theme+' admin';adm.style.cssText=doc.akzent?'--pa:'+doc.akzent[0]+';--pb:'+doc.akzent[1]:'';
   adm.innerHTML=`<div class="alogin"><h2>Admin-Anmeldung</h2><p style="color:var(--pmu)">Demo-PIN: ${esc(cfg.pin)} (nur Vorschau, nicht sicher)</p><input id="pin" type="password" inputmode="numeric" placeholder="PIN" aria-label="PIN"><button class="btn1" id="pinGo" style="border:0;cursor:pointer;font:inherit">Anmelden</button><p class="fmsg err" id="pinMsg"></p></div>`;
@@ -987,6 +989,45 @@ function runtime(){
   Q('#pinGo',adm).onclick=go;Q('#pin',adm).onkeydown=e=>{if(e.key==='Enter')go()};
  }
 
+
+ // ---- Social-Media: Beitragstext, Bild und Video (alles lokal im Browser, nichts wird hochgeladen)
+ const SOC={i:0,fmt:'4:5'};
+ function socData(){const g=t=>(doc.blocks.find(b=>b.type===t)||{props:{}}).props,m=doc.marketing||{},hero=g('hero'),nav=g('nav'),ft=g('features');
+  const feats=P(ft.items||'').map(x=>x[0]).filter(Boolean).slice(0,3);
+  const ideen=(m.ideen&&m.ideen.length?m.ideen:[hero.titel||nav.marke,...feats.map(f=>f+': '+(P(ft.items).find(x=>x[0]===f)||[,''])[1]),'Jetzt Kontakt aufnehmen']).filter(Boolean);
+  const tags=(m.tags&&m.tags.length?m.tags:[String(nav.marke||'').replace(/[^\wÄÖÜäöüß]/g,'')]).filter(Boolean);
+  return{marke:nav.marke||cfg.name,ideen,tags,hero:hero.unter||'',cta:hero.button1||'Kontakt',ak:doc.akzent||['#6c8cff','#a47bff'],link:''}}
+ function socText(d,i){const idee=d.ideen[i%d.ideen.length];return `${idee}\n\n${d.hero}\n\n👉 ${d.cta}: Link in der Bio.\n\n${d.tags.map(t=>'#'+t).join(' ')}`.replace(/\n{3,}/g,'\n\n')}
+ function drawCard(c,d,idee,t){ // t = 0..1 Fortschritt der Animation
+  const W=c.width,H=c.height,x=c.getContext('2d'),e=k=>Math.min(1,Math.max(0,k)),ease=k=>1-Math.pow(1-e(k),3);
+  const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,d.ak[0]);g.addColorStop(1,d.ak[1]);x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.fillStyle='rgba(0,0,0,.28)';x.fillRect(0,0,W,H);
+  x.globalAlpha=.18;x.fillStyle='#fff';x.beginPath();x.arc(W*(.85+.05*Math.sin(t*3)),H*.15,W*.32*ease(t*1.5),0,7);x.fill();x.globalAlpha=1;
+  x.fillStyle='#fff';x.textBaseline='top';const pad=W*.09;
+  x.font=`600 ${W*.04}px system-ui,sans-serif`;x.globalAlpha=ease(t*4);x.fillText(String(d.marke).toUpperCase(),pad,pad);x.globalAlpha=1;
+  // Umbruch
+  const fs=W*.085;x.font=`800 ${fs}px system-ui,sans-serif`;const words=String(idee).split(' '),lines=[];let cur='';
+  words.forEach(w=>{const tst=cur?cur+' '+w:w;if(x.measureText(tst).width>W-2*pad&&cur){lines.push(cur);cur=w}else cur=tst});if(cur)lines.push(cur);
+  const L=lines.slice(0,6),y0=H*.28;L.forEach((l,i)=>{const k=ease(t*3-i*.25);x.globalAlpha=k;x.fillText(l,pad,y0+i*fs*1.15+(1-k)*30);});x.globalAlpha=1;
+  const bw=W*.5,bh=W*.12,by=H-pad-bh,k2=ease(t*3-1.2);x.globalAlpha=k2;x.fillStyle='#fff';x.beginPath();x.roundRect?x.roundRect(pad,by,bw,bh,bh/2):x.rect(pad,by,bw,bh);x.fill();x.fillStyle=d.ak[0];x.font=`700 ${W*.038}px system-ui,sans-serif`;x.textBaseline='middle';x.fillText(d.cta,pad+bh*.5,by+bh/2);x.globalAlpha=1}
+ function tabSocial(){
+  const d=socData(),sz=SOC.fmt==='4:5'?[1080,1350]:(SOC.fmt==='9:16'?[1080,1920]:[1080,1080]);
+  return `<h3>Social Media</h3><p class="hint">Beitragstext, Bild und Video werden direkt im Browser erzeugt. Nichts wird hochgeladen. Veröffentlichen Sie selbst in Instagram oder Facebook (automatisches Posten braucht ein Konto, das Ihr Studio einrichtet).</p>
+  <div class="socgrid"><div><label>Idee<select id="socI">${d.ideen.map((x,i)=>`<option value="${i}"${i===SOC.i?' selected':''}>${esc(x.slice(0,70))}</option>`).join('')}</select></label>
+  <label>Format<select id="socF">${['4:5','1:1','9:16'].map(f=>`<option${f===SOC.fmt?' selected':''}>${f}</option>`).join('')}</select></label>
+  <label>Beitragstext<textarea id="socT" rows="9">${esc(socText(d,SOC.i))}</textarea></label>
+  <div class="row"><button class="mini" data-act="socCopy">Text kopieren</button><button class="mini" data-act="socImg">Bild erzeugen</button><button class="mini" data-act="socVid">Video erzeugen (6 s)</button></div><p class="fmsg" id="socM" role="status"></p></div>
+  <div><canvas id="socC" width="${sz[0]}" height="${sz[1]}" style="width:100%;max-width:340px;border-radius:14px;border:1px solid var(--pline)"></canvas><div id="socOut"></div></div></div>`}
+ function socDraw(t){const c=Q('#socC',adm);if(!c)return;const d=socData();drawCard(c,d,d.ideen[SOC.i%d.ideen.length],t==null?1:t)}
+ function socVideo(){const c=Q('#socC',adm),m=Q('#socM',adm),out=Q('#socOut',adm),d=socData();
+  if(!c.captureStream||typeof MediaRecorder==='undefined'){m.className='fmsg err';m.textContent='Dieser Browser kann kein Video aufnehmen. Bitte Chrome, Edge oder Safari 14.1+ verwenden.';return}
+  const mt=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm','video/mp4'].find(x=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(x));
+  let rec;try{rec=new MediaRecorder(c.captureStream(30),mt?{mimeType:mt,videoBitsPerSecond:3e6}:{})}catch(e){m.className='fmsg err';m.textContent='Video-Aufnahme nicht möglich: '+e.message;return}
+  const chunks=[];rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+  rec.onstop=()=>{const type=rec.mimeType||mt||'video/webm',b=new Blob(chunks,{type}),u=URL.createObjectURL(b);SOC.last={size:b.size,type};
+   out.innerHTML=`<video controls playsinline src="${u}" style="width:100%;max-width:340px;border-radius:14px;margin-top:10px"></video><p><a class="mini" download="beitrag.${/mp4/.test(type)?'mp4':'webm'}" href="${u}">Video speichern</a> <small>${(b.size/1024).toFixed(0)} KB</small></p>`;m.className='fmsg ok';m.textContent='Video fertig.'};
+  const idee=d.ideen[SOC.i%d.ideen.length],T=6000,t0=performance.now();rec.start();m.className='fmsg';m.textContent='Video wird aufgenommen …';
+  (function f(){const k=(performance.now()-t0)/T;drawCard(c,d,idee,Math.min(1,k));if(k<1)requestAnimationFrame(f);else setTimeout(()=>rec.stop(),150)})()}
  function tabTermine(){
   const L=[...st.termine].sort((a,b)=>(a.datum+a.zeit).localeCompare(b.datum+b.zeit)),cnt=x=>st.termine.filter(t=>t.status===x).length,heuteN=st.termine.filter(t=>t.datum===heute&&t.status!=='storniert'&&t.status!=='gesperrt').length;
   return `<div class="akpi"><div><b>${cnt('offen')}</b><span>Neue Termine</span></div><div><b>${cnt('bestätigt')}</b><span>Bestätigt</span></div><div><b>${heuteN}</b><span>Heute</span></div><div><b>${cnt('gesperrt')}</b><span>Gesperrte Zeiten</span></div></div>
@@ -1021,13 +1062,14 @@ function runtime(){
   if(SS.get(K+'-a')!=='1')return login();
   adm.className='page '+doc.theme+' admin';adm.style.cssText=doc.akzent?'--pa:'+doc.akzent[0]+';--pb:'+doc.akzent[1]:'';
   if(!TABS().some(t=>t[0]===tab))tab=TABS()[0][0];
-  adm.innerHTML=`<div class="ahead"><b style="font-size:20px">${esc(cfg.name)} · Admin</b><span><a href="#">Zur Website</a><button class="mini" data-act="out">Abmelden</button></span></div><div class="tabs">${TABS().map(([k,n])=>`<button class="tab ${k===tab?'on':''}" data-tab="${k}">${n}</button>`).join('')}</div>${{buchungen:tabBuch,flotte:tabFlotte,angebot:tabAngebot,anfragen:tabAnfragen,termine:tabTermine,bestellungen:tabBest,website:tabWeb,verlauf:tabVerl}[tab]()}<p class="fmsg ${msg.ok?'ok':'err'}" id="amsg" role="status">${esc(msg.t)}</p>`;
+  adm.innerHTML=`<div class="ahead"><b style="font-size:20px">${esc(cfg.name)} · Admin</b><span><a href="#">Zur Website</a><button class="mini" data-act="out">Abmelden</button></span></div><div class="tabs">${TABS().map(([k,n])=>`<button class="tab ${k===tab?'on':''}" data-tab="${k}">${n}</button>`).join('')}</div>${{buchungen:tabBuch,flotte:tabFlotte,angebot:tabAngebot,anfragen:tabAnfragen,termine:tabTermine,bestellungen:tabBest,website:tabWeb,verlauf:tabVerl,social:tabSocial}[tab]()}<p class="fmsg ${msg.ok?'ok':'err'}" id="amsg" role="status">${esc(msg.t)}</p>`;if(tab==='social')socDraw();
   if(tab==='website')Q('[data-theme]',adm).value=draft.theme;
  }
  adm.addEventListener('input',e=>{const t=e.target,eb=t.closest('.eb');if(t.dataset.f&&eb&&draft)draft.blocks[+eb.dataset.i].props[t.dataset.f]=t.value;if(t.hasAttribute('data-theme')&&draft)draft.theme=t.value});
  adm.addEventListener('change',e=>{const t=e.target;if(t.dataset.kf){const k=st.katalog.find(x=>x.id===t.closest('tr').dataset.kid);if(k){k[t.dataset.kf]=t.dataset.kf==='preis'?Math.max(0,parseFloat(t.value)||0):t.value;save();renderKatalog();note('Gespeichert.',true)}return}
   if(!t.dataset.img||!t.files[0])return;const i=+t.closest('.eb').dataset.i,k=t.dataset.img;
   readImg(t.files[0],k==='logo'?500:1400,(url,err)=>{if(err)note(err,false);else{draft.blocks[i].props[k]=url;note('Bild übernommen. Zum Anzeigen auf der Seite „Veröffentlichen“ klicken.',true)}admin()})});
+ adm.addEventListener('change',e=>{if(e.target.id==='socI'){SOC.i=+e.target.value;Q('#socT',adm).value=socText(socData(),SOC.i);socDraw()}if(e.target.id==='socF'){SOC.fmt=e.target.value;admin()}});
  adm.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='tsperr'){const d=Object.fromEntries(new FormData(e.target)).datum;if(!d||d<heute){note('Bitte ein Datum ab heute wählen.',false);return admin()}const T=(doc.blocks.find(b=>b.type==='termin')||{props:{zeiten:''}}).props.zeiten.split(',').map(x=>x.trim()).filter(Boolean);let n=0;T.forEach(z=>{if(!st.termine.some(x=>x.datum===d&&x.zeit===z&&x.status!=='storniert')){st.termine.push({id:'S'+Date.now().toString(36)+n++,datum:d,zeit:z,leistung:'Gesperrt',kunde:'',email:'',status:'gesperrt',erstellt:Date.now()})}});save();note('Tag gesperrt ('+n+' Zeitfenster).',true);return admin()}if(e.target.id==='addkat'){const d=Object.fromEntries(new FormData(e.target));if(!d.name.trim()||!(parseFloat(d.preis)>=0)||d.preis===''){note('Bitte Name und Preis angeben.',false);return admin()}
   st.katalog.push({id:'k'+Date.now().toString(36),name:d.name.trim(),kat:d.kat.trim(),preis:parseFloat(d.preis),text:d.text.trim()});save();renderKatalog();note('Eintrag hinzugefügt.',true);return admin()}
   if(e.target.id!=='addcar')return;const d=Object.fromEntries(new FormData(e.target));
@@ -1048,6 +1090,9 @@ function runtime(){
   else if(a==='copy'){const t=JSON.stringify(doc);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{note('Stand kopiert.',true);admin()},()=>{note('Kopieren nicht erlaubt.',false);admin()})}
   else if(a==='tok'||a==='tno'){const t=st.termine.find(x=>x.id===tr.dataset.tid);if(t){t.status=a==='tok'?'bestätigt':'storniert';save()}admin()}
   else if(a==='tfree'){st.termine=st.termine.filter(x=>x.id!==tr.dataset.tid);save();note('Zeitfenster wieder frei.',true);admin()}
+  else if(a==='socCopy'){const t=Q('#socT',adm).value;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{Q('#socM',adm).className='fmsg ok';Q('#socM',adm).textContent='Text kopiert.'},()=>{Q('#socM',adm).className='fmsg err';Q('#socM',adm).textContent='Kopieren nicht erlaubt. Bitte den Text markieren und manuell kopieren.'})}
+  else if(a==='socImg'){const c=Q('#socC',adm);socDraw(1);const u=c.toDataURL('image/png');Q('#socOut',adm).innerHTML=`<p><a class="mini" download="beitrag.png" href="${u}">Bild speichern</a></p>`;Q('#socM',adm).className='fmsg ok';Q('#socM',adm).textContent='Bild fertig.'}
+  else if(a==='socVid'){socVideo()}
   else if(a==='delk'){st.katalog=st.katalog.filter(x=>x.id!==tr.dataset.kid);save();renderKatalog();note('Eintrag gelöscht.',true);admin()}
   else if(a==='qdone'||a==='qdel'){const x=st.anfragen.findIndex(q=>q.id===tr.dataset.aid);if(x>=0){if(a==='qdel')st.anfragen.splice(x,1);else st.anfragen[x].status='erledigt';save()}admin()}
   else if(a==='oship'||a==='ocancel'){const o=st.bestellungen.find(q=>q.id===tr.dataset.oid);if(o){o.status=a==='oship'?'versendet':'storniert';save()}admin()}
