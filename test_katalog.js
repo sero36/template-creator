@@ -14,7 +14,7 @@ const fresh=async html=>{if(page2)await page2.close();cur=html;page2=await ctx.n
 const fail=(k,id,v,t)=>F[k].push(id+'/'+v+': '+t);
 for(const id of specs){if(ONLY&&!ONLY.split(',').includes(id))continue;
  for(const v of V){n++;
-  let html;try{html=await p.evaluate(([id,v])=>{const sp=TC_KAT.find(s=>s.id===id),d=katDoc(sp,v);TC.load(d);const o=TC.doc;if(!o||o.blocks.length<6)throw Error('zu wenige Bausteine: '+(o&&o.blocks.length));if(o.variante!==v)throw Error('Variante nicht übernommen');if(!o.akzent)throw Error('Akzent fehlt');return TC.exportHtml()},[id,v])}catch(e){fail('Aufbau',id,v,e.message.slice(0,120));continue}
+  let html;try{html=await p.evaluate(([id,v])=>{const sp=TC_KAT.find(s=>s.id===id),d=katDoc(sp,v);TC.load(d);const o=TC.doc;if(!o||o.blocks.length<6)throw Error('zu wenige Bausteine: '+(o&&o.blocks.length));if(o.variante!==v)throw Error('Variante nicht übernommen');const kb=sp.kern.concat(v==='klassisch'?Object.entries(sp.zusatz||{}).map(([k,p])=>[k,p]):[]);for(const [ty,pr] of kb){const bl=o.blocks.find(b=>b.type===ty);if(!bl)throw Error('Baustein fehlt: '+ty);for(const [kk,vv] of Object.entries(pr))if(typeof vv==='string'&&bl.props[kk]!==vv)throw Error('Inhalt verändert/abgeschnitten: '+ty+'.'+kk)}if(!o.akzent)throw Error('Akzent fehlt');return TC.exportHtml()},[id,v])}catch(e){fail('Aufbau',id,v,e.message.slice(0,120));continue}
   // Inhalt
   const txt=html.replace(/<script[\s\S]*?<\/script>/g,' ').replace(/<style[\s\S]*?<\/style>/g,' ').replace(/<[^>]+>/g,' ');
   if(/lorem|platzhalter|produkt [abc]\b|musterstra/i.test(txt))fail('Inhalt',id,v,'Platzhaltertext');
