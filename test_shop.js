@@ -1,0 +1,11 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const cx=await b.newContext({viewport:{width:390,height:844}});const p=await cx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.goto('file://'+__dirname+'/index.html');
+const html=await p.evaluate(()=>{const sp=window.TC_KAT.find(k=>k.id==='online-shop-mode');TC.load(JSON.stringify(window.katDoc(sp,'klassisch')));return exportHtml()});
+await b.contexts()[0].route('http://tc.test/',r=>r.fulfill({contentType:'text/html',body:html}));const q=await b.contexts()[0].newPage({viewport:{width:390,height:844}});q.on('pageerror',e=>errs.push(e.message));await q.goto('http://tc.test/');
+const r=[],ok=(n,c)=>r.push((c?'OK     ':'FEHLER ')+n);
+ok('Größenwahl sichtbar',await q.locator('.item select').count()>0);
+await q.locator('.item select').first().selectOption('XL');await q.locator('.buy').first().click();
+ok('Warenkorb zeigt Größe',/Gr\. XL/.test(await q.locator('[data-fc=cart]').innerText()));
+ok('Warenkorb-Symbol im Knopf',await q.locator('.buy svg').count()>0);
+ok('keine JS-Fehler '+errs.join('|'),!errs.length);console.log(r.join('\n'));await b.close()})();
