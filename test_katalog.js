@@ -44,7 +44,7 @@ for(const id of specs){if(ONLY&&!ONLY.split(',').includes(id))continue;
     const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     // Anfragen
     for(const f of [...document.querySelectorAll('form[data-fc=anfrage]')]){out.forms++;
-     for(const el of f.querySelectorAll('[data-l]')){const t=el.dataset.t;if(t==='datei')continue;el.value=t==='email'?'test@example.org':t==='tel'?'0221 123456':t==='date'?new Date(Date.now()+864e5*5).toISOString().slice(0,10):t==='time'?'10:00':t==='number'?'3':'Testeingabe';el.dispatchEvent(new Event('input',{bubbles:true}))}
+     for(const el of f.querySelectorAll('[data-l]')){const t=el.dataset.t;if(t==='datei')continue;if(el.tagName==='SELECT'){el.selectedIndex=1;continue}el.value=t==='email'?'test@example.org':t==='tel'?'0221 123456':t==='date'?new Date(Date.now()+864e5*5).toISOString().slice(0,10):t==='time'?'10:00':t==='number'?'3':'Testeingabe';el.dispatchEvent(new Event('input',{bubbles:true}))}
      f.querySelector('[name=dsgvo]').checked=true;f.requestSubmit();await sleep(120);if(f.querySelector('.fmsg.ok'))out.ok++;else out.msgs.push(f.querySelector('.fmsg').textContent)}
     // Termine
     for(const f of [...document.querySelectorAll('form[data-fc=termin]')]){out.forms++;out.termin++;

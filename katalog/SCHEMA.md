@@ -27,7 +27,7 @@ Eine Datei je Branche: `katalog/branchen/<id>.json`. Aus jeder Branche entstehen
 | `rechtshinweis` | 1 Satz zu branchentypischen Rechtspflichten (z. B. Heilmittelwerbegesetz, Impressum, Widerruf) |
 
 ## Funktionsbausteine in `kern` (`[typ, props]`)
-- `anfrage`: `{titel, typ, felder, button}`. `felder` = `Label*\|feldtyp;…`, `*` = Pflicht, Feldtypen: `text,email,tel,date,time,number,area,datei`. Mindestens Name, Kontakt (E-Mail oder Telefon).
+- `anfrage`: `{titel, typ, felder, button}`. `felder` = `Label*\|feldtyp;…`, `*` = Pflicht, Feldtypen: `text,email,tel,date,time,number,area,datei` sowie `wahl:Option1,Option2,…` (Auswahlliste). Mindestens Name, Kontakt (E-Mail oder Telefon).
 - `termin`: `{titel, button, hinweis, leistungen, tage, zeiten}`. `leistungen` = `Name\|Minuten\|Preis in €;…` (Preis `0` = auf Anfrage), `tage` = z. B. `Mo,Di,Mi,Do,Fr`, `zeiten` = Uhrzeiten `HH:MM` mit `,` (Slots). Doppelbuchungen werden automatisch verhindert.
 - `katalog`: `{titel, modus, items}`. `modus` = `anzeige` oder `shop`. `items` = `Name\|Kategorie\|Preis\|Beschreibung;…` (4–8 Einträge, Preis als Zahl mit Komma, `0` = ohne Preis).
 - `flotte` + `buchung`: nur für Fahrzeug-/Geräte-Vermietung (feste Beispieldaten, keine Props nötig: `{}`).

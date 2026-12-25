@@ -26,7 +26,7 @@
    {
     "titel": "Elektro-Anfrage mit Fotos",
     "typ": "elektro",
-    "felder": "Name*|text;E-Mail*|email;Telefon|tel;Was soll gemacht werden?*|area;Dringlichkeit (normal oder dringend)*|text;Fotos vom Zählerschrank oder der Stelle|datei;Wunschtermin|date",
+    "felder": "Name*|text;E-Mail*|email;Telefon|tel;Was soll gemacht werden?*|area;Dringlichkeit*|wahl:Normal – innerhalb einer Woche,Zeitnah – in 2 bis 3 Tagen,Dringend – heute oder morgen;Fotos vom Zählerschrank oder der Stelle|datei;Wunschtermin|date",
     "button": "Anfrage absenden"
    }
   ]
