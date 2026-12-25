@@ -1053,7 +1053,7 @@ function runtime(){
   else if(a==='oship'||a==='ocancel'){const o=st.bestellungen.find(q=>q.id===tr.dataset.oid);if(o){o.status=a==='oship'?'versendet':'storniert';save()}admin()}
   else if(a==='out'){SS.del(K+'-a');admin()}
  });
- function route(){const on=location.hash==='#admin';adm.hidden=!on;fr.style.display=on?'none':'';if(on)admin()}
+ function route(){const on=location.hash==='#admin'||window.name==='tc-admin';adm.hidden=!on;fr.style.display=on?'none':'';if(on)admin()}
  addEventListener('hashchange',route);route();
 }
 $('#live').innerHTML=ic('▶')+'<span>Live testen</span>';
@@ -1164,7 +1164,7 @@ function vFn(){
 // ===== Reiter =====
 (()=>{const $$=x=>document.querySelector(x),tabs=[...document.querySelectorAll('[data-mt]')],kad=$$('#kadm'),fr=$$('#kfr');
  const url=()=>URL.createObjectURL(new Blob([exportHtml()],{type:'text/html'}));
- const loadK=()=>{if(!TC.doc.blocks.length){fr.srcdoc='<p style="font:16px system-ui;padding:24px">Noch keine Seite. Baue zuerst im Reiter „Kundenwebseite“ eine Seite oder wähle ein Template.</p>';return}fr.removeAttribute('srcdoc');fr.src=url()+'#admin'};
+ const loadK=()=>{if(!TC.doc.blocks.length){fr.srcdoc='<p style="font:16px system-ui;padding:24px">Noch keine Seite. Baue zuerst im Reiter „Kundenwebseite“ eine Seite oder wähle ein Template.</p>';return}fr.removeAttribute('src');fr.srcdoc=exportHtml().replace('<body>','<body><script>window.name="tc-admin"<\/script>')};
  const go=t=>{tabs.forEach(b=>{const on=b.dataset.mt===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
   kad.hidden=t!=='kadm';document.getElementById('studio').classList.toggle('on',t==='uadm');if(t==='kadm')loadK();if(t==='uadm'){document.getElementById('stuBtn').click()}
   document.body.dataset.mt=t};
