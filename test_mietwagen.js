@@ -22,15 +22,15 @@ await q.goto('file://'+OUT+'export_mietwagen.html');
 ok('Flotte zeigt 5 Fahrzeuge',await q.locator('[data-fc=flotte] .card').count()===5);
 const day=n=>new Date(Date.now()+n*864e5).toISOString().slice(0,10);
 const book=async(o)=>{await q.reload();await q.fill('[name=name]',o.name??'Erika Muster');await q.fill('[name=email]',o.email??'erika@example.org');await q.selectOption('[name=auto]',o.auto??'a2');
- if(o.von)await q.fill('[name=von]',o.von);if(o.bis)await q.fill('[name=bis]',o.bis);await q.click('form[data-fc=buchung] button');return(await q.locator('.fmsg').first().innerText())};
+ if(o.von)await q.fill('[name=von]',o.von);if(o.bis)await q.fill('[name=bis]',o.bis);await q.check('form[data-fc=buchung] [name=dsgvo]');await q.click('form[data-fc=buchung] button');return(await q.locator('.fmsg').first().innerText())};
 ok('Fehler: Rückgabe vor Abholung',/nach der Abholung/.test(await book({von:day(5),bis:day(3)})));
 ok('Fehler: Vergangenheit',/Vergangenheit/.test(await book({von:'2020-01-01',bis:'2020-01-03'})));
 ok('Fehler: ungültige E-Mail',/E-Mail/.test(await book({email:'xx',von:day(5),bis:day(6)})));
 await q.reload();await q.fill('[name=name]','Erika Muster');await q.fill('[name=email]','erika@example.org');await q.selectOption('[name=auto]','a2');await q.fill('[name=von]',day(10));await q.fill('[name=bis]',day(13));
 ok('Preisvorschau 3 Tage × 49 € = 147 €',/3 Tage.*147/.test(await q.locator('.fsum').innerText()));
-await q.click('form[data-fc=buchung] button');const m=await q.locator('.fmsg').first().innerText();
+await q.check('form[data-fc=buchung] [name=dsgvo]');await q.click('form[data-fc=buchung] button');const m=await q.locator('.fmsg').first().innerText();
 ok('Buchung erfolgreich mit Nummer ('+m.slice(0,40)+'…)',/B1001/.test(m));
-ok('Doppelbuchung desselben Autos abgelehnt',/nicht verfügbar/.test(await (async()=>{await q.fill('[name=name]','Max Zweit');await q.fill('[name=email]','max@example.org');await q.selectOption('[name=auto]','a2');await q.fill('[name=von]',day(11));await q.fill('[name=bis]',day(12));await q.click('form[data-fc=buchung] button');return q.locator('.fmsg').first().innerText()})()));
+ok('Doppelbuchung desselben Autos abgelehnt',/nicht verfügbar/.test(await (async()=>{await q.fill('[name=name]','Max Zweit');await q.fill('[name=email]','max@example.org');await q.selectOption('[name=auto]','a2');await q.fill('[name=von]',day(11));await q.fill('[name=bis]',day(12));await q.check('form[data-fc=buchung] [name=dsgvo]');await q.click('form[data-fc=buchung] button');return q.locator('.fmsg').first().innerText()})()));
 await q.screenshot({path:'screenshot_buchung.png',fullPage:false});
 // Admin
 await q.goto('file://'+OUT+'export_mietwagen.html#admin');await q.reload();
