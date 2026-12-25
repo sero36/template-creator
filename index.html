@@ -296,6 +296,14 @@ main{overflow:auto;padding:22px;display:flex;justify-content:center;align-items:
 .page .hero .hv.scene svg{width:100%;height:100%;filter:none;position:relative}.page .hero .hv.scene{place-items:stretch}.page .hero .hv.scene::before{opacity:.5}
 .page .item .ph svg{width:52px;height:52px;color:rgba(255,255,255,.92);filter:drop-shadow(0 4px 10px rgba(0,0,0,.25))}.page .item .ph small{max-width:calc(100% - 20px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .page .item .gr{display:flex;align-items:center;gap:8px;font-size:14px;margin:8px 0;color:var(--pmu)}.page .item .gr select{width:auto;min-height:44px;padding:6px 10px}.page .item .buy{display:inline-flex;align-items:center;gap:8px;justify-content:center}
+
+/* ===== Datums-/Zeit-/Upload-Felder ===== */
+.page{color-scheme:light}.page.t-modern,.page.modern{color-scheme:dark}
+.page input[type=date],.page input[type=time]{appearance:none;-webkit-appearance:none;min-height:46px;background-image:none}
+.page input[type=date]::-webkit-calendar-picker-indicator,.page input[type=time]::-webkit-calendar-picker-indicator{opacity:.9;cursor:pointer;padding:6px;border-radius:8px;background-color:color-mix(in srgb,var(--pa) 28%,transparent)}
+.page input[type=file]{padding:6px;cursor:pointer;color:var(--pmu)}
+.page input[type=file]::file-selector-button{margin-right:12px;padding:10px 16px;border:0;border-radius:10px;font:inherit;font-weight:600;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--pa),var(--pb))}
+.page .bform select{appearance:none;-webkit-appearance:none;padding-right:38px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
 </style>
 </head>
 <body>
