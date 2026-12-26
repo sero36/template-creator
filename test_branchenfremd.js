@@ -12,4 +12,12 @@ await p.evaluate(()=>{TC.doc.blocks=[]});await p.click('#wBtn');await p.fill('#w
 const n0=await p.evaluate(()=>TC.doc.blocks.length);await p.fill('#kiIn','xyz qwerty');await p.click('#kiGo');await p.waitForTimeout(150);
 ok('Unverständlicher Befehl hängt keine Bausteine an',await p.evaluate(()=>TC.doc.blocks.length)===n0);
 ok('...und sagt ehrlich, dass er ihn nicht verstanden hat',/nicht verstanden/.test(await p.textContent('#msg')));
+await p.fill('#kiIn','ändere die Farbe zu rot');await p.click('#kiGo');await p.waitForTimeout(150);
+ok('„ändere die Farbe zu rot“ setzt die Akzentfarbe',await p.evaluate(()=>JSON.stringify(TC.doc.akzent))===JSON.stringify(['#e5484d','#f2994a']));
+await p.fill('#kiIn','füge FAQ hinzu');await p.click('#kiGo');await p.waitForTimeout(150);
+const iF=async()=>p.evaluate(()=>TC.doc.blocks.map(b=>b.type).indexOf('faq'));const i0=await iF();
+await p.fill('#kiIn','verschiebe die FAQ nach oben');await p.click('#kiGo');await p.waitForTimeout(150);const i1=await iF();
+ok('FAQ nach oben verschoben (Position '+i0+' → '+i1+', direkt hinter dem Titelbereich)',i1<i0&&await p.evaluate(()=>TC.doc.blocks[TC.doc.blocks.findIndex(b=>b.type==='hero')+1].type)==='faq');
+await p.fill('#kiIn','verschiebe die FAQ nach unten');await p.click('#kiGo');await p.waitForTimeout(150);
+ok('FAQ nach unten verschoben (direkt vor der Fußzeile)',await p.evaluate(()=>{const t=TC.doc.blocks.map(b=>b.type);return t[t.length-2]==='faq'&&t[t.length-1]==='footer'&&t[0]==='nav'}));
 ok('keine JS-Fehler '+errs.join('|'),!errs.length);console.log(r.join('\n'));await b.close()})();
