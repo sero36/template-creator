@@ -26,7 +26,7 @@
    {
     "titel": "Fahrt vorbestellen",
     "typ": "fahrt",
-    "felder": "Name*|text;Telefon*|tel;E-Mail|email;Abholadresse*|text;Zieladresse*|text;Datum*|date;Uhrzeit*|time;Personen*|number;Besondere Wünsche|area",
+    "felder": "Name*|text;Telefon*|tel;E-Mail|email;Abholadresse*|text;Zieladresse*|text;Datum*|date;Uhrzeit*|time;Personen*|wahl:1 Person,2 Personen,3 Personen,4 Personen,5 Personen,6 Personen,7 Personen,8 Personen,Mehr als 8;Besondere Wünsche|area",
     "button": "Fahrt anfragen"
    }
   ]
