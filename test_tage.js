@@ -108,4 +108,20 @@ const g=(d,t)=>d.blocks.find(x=>x.type===t);
   ok('N7 (33): '+id+' mit Adresse gebucht, Adresse gespeichert',/Danke/.test(await w.locator('form[data-fc=termin] .fmsg').innerText())&&await w.evaluate(()=>/Hafenstraße 5/.test(JSON.stringify(localStorage))));await ctx.close()}
  const k=await p.evaluate(()=>['Fahrradladen mit Reparatur','Handyreparatur Laden'].map(t=>katMatch(t).map(x=>x.k.id).join(',')));ok('N8 (33): „Fahrradladen mit Reparatur“ und „Handyreparatur“ werden kein Juwelier ('+k.join(' | ')+')',k.every(x=>!/juwelier/.test(x)));
  const j=await p.evaluate(()=>katMatch('Ich bin Juwelier mit Uhrenreparatur').map(x=>x.k.id)[0]);ok('N8 (33): echter Juwelier wird weiter erkannt ('+j+')',j==='juwelier')}
+// Bewertung 34 N1/N2: Geburtsdatum am Wochenende ok; Verneinung wird nicht als Auftrag gelesen
+{const html=await p.evaluate(()=>{TC.load(katDoc(TC_KAT.find(s=>s.id==='fahrschule'),'klassisch'));return TC.exportHtml()});
+ const ctx=await b.newContext({viewport:{width:1000,height:900}});await ctx.route('http://tc.test/**',x=>x.fulfill({contentType:'text/html; charset=utf-8',body:html}));const w=await ctx.newPage();await w.goto('http://tc.test/');
+ const f='form[data-fc=anfrage]';await w.fill(f+' [name=f0]','Max Test').catch(()=>{});
+ const fm=await w.evaluate(()=>{const fo=document.querySelector('form[data-fc=anfrage]');return [...fo.querySelectorAll('input,textarea,select')].map(e=>e.name+':'+e.type)});
+ const gi=fm.findIndex(x=>/date/.test(x));const gname=fm[gi].split(':')[0];
+ await w.evaluate(g=>{const fo=document.querySelector('form[data-fc=anfrage]');const set=(n,v)=>{const e=fo.querySelector('[name="'+n+'"]');if(e){e.value=v}};const els=[...fo.querySelectorAll('input,textarea,select')];els.forEach(e=>{if(e.type==='checkbox')e.checked=true;else if(e.type==='email')e.value='a@b.de';else if(e.type==='text'||e.tagName==='TEXTAREA')e.value='Klasse B';else if(e.type==='tel')e.value='0431 123456'});fo.querySelector('[name="'+g+'"]').value='2009-04-04';},gname);
+ await w.evaluate(()=>document.querySelector('form[data-fc=anfrage]').requestSubmit());await w.waitForTimeout(250);
+ const m=await w.locator(f+' .fmsg').innerText();ok('N1 (34): Geburtsdatum an einem Samstag wird nicht wegen Ruhetag abgelehnt ('+m.slice(0,70)+')',!/geschlossen/.test(m));await ctx.close()}
+{const r=await p.evaluate(()=>{const o=[];for(const t of ['Mach die Farbe nicht rot','Bitte nicht das Team entfernen','Entferne alles außer Preise']){TC.load(katDoc(TC_KAT.find(s=>s.id==='friseur'),'klassisch'));const a0=doc.akzent[0],n0=doc.blocks.length;wEdit(t);o.push((doc.akzent[0]!==a0)||doc.blocks.length!==n0)}return o});
+ ok('N2 (34): Editor: Verneinung und „alles außer“ ändern nichts ('+r.join(',')+')',r.every(x=>!x))}
+{const html=await p.evaluate(()=>{TC.load(katDoc(TC_KAT.find(s=>s.id==='friseur'),'klassisch'));return TC.exportHtml()});
+ const ctx=await b.newContext();await ctx.route('http://tc.test/**',x=>x.fulfill({contentType:'text/html; charset=utf-8',body:html}));const q=await ctx.newPage();await q.goto('http://tc.test/#admin');await q.fill('#pin','1234');await q.click('#pinGo');await q.click('[data-tab=prompt]');
+ const o=[];for(const t of ['Bitte nicht das Team entfernen','Entferne alles außer Preise','Mach die Farbe nicht rot']){await q.fill('#prT',t);await q.click('[data-act=prPrev]');o.push((await q.locator('#prOut').innerText()).replace(/\s+/g,' '))}
+ ok('N2 (34): Kunden-Admin: Verneinung wird nicht umgesetzt ('+o.map(x=>x.slice(0,30)).join(' | ')+')',!/Das passiert|Baustein „[^“]*“ entfernt|Akzentfarbe:/.test(o.join(' '))&&/bleibt/.test(o[0])&&/Sicherheit/.test(o[1])&&/nicht\./.test(o[2]));await ctx.close()}
+{const r=await p.evaluate(()=>['Ich bin Zahnarzt in Kiel','Elektriker aus Bremen, Notdienst rund um die Uhr'].map(t=>{wBuild(t,new Set(wSuggest(t).ids),'modern');return doc.blocks.length}));ok('Wunsch-Assistent: Zahnarzt/Elektriker bekommen die volle Katalogvorlage ('+r.join(',')+' Bausteine)',r.every(n=>n>=9))}
 ok('keine JS-Fehler '+errs.join('|'),errs.length===0);console.log(r.join('\n'));await b.close()})();
