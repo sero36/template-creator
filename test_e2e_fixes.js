@@ -152,4 +152,22 @@ await form('Dora');const l=await ids();ok('K1: nach Löschen keine doppelte Numm
  ok('N15: Rückgängig ändert den Entwurf ('+n1+' → '+n2+' → '+(n3===null?'leer':'noch da')+')',n1===2&&n2===1&&n3===null);await e.close()}
 // Kurzname mit Umlaut
 {const e=await b.newContext();const w=await e.newPage();await w.goto('file://'+__dirname+'/index.html');const sg=await w.evaluate(()=>{TC.load(katDoc(TC_KAT.find(s=>s.id==='zahnarzt'),'klassisch','Büro Weiß'));return TC.exportHtml().match(/"slug":"([^"]*)"/)[1]});ok('Adresskürzel mit Umlauten: '+sg,sg==='buero-weiss');await e.close()}
+// D15 Sicherung läuft bei jedem Tippen
+{const e=await b.newContext({viewport:{width:1300,height:800}});const w=await e.newPage();w.on('pageerror',x=>errs.push(x.message));await w.goto('file://'+__dirname+'/index.html');await w.waitForTimeout(300);
+ await w.evaluate(()=>{TC.load(katDoc(TC_KAT.find(s=>s.id==='zahnarzt'),'klassisch'))});await w.waitForTimeout(400);await w.click('.blk:nth-child(2)');await w.waitForTimeout(200);const inp=w.locator('#insp [data-k]').first();await inp.click();await inp.fill('Erster Text');await w.waitForTimeout(1200);await inp.pressSequentially(' und mehr',{delay:20});await w.waitForTimeout(1200);
+ const got=await w.evaluate(()=>JSON.stringify(JSON.parse(localStorage.getItem('tc-editor-autosave')).doc).includes('Erster Text und mehr'));
+ ok('D15: spätere Eingaben landen im Entwurf',got);await e.close()}
+// D8 zwei Fenster überschreiben sich nicht
+{const e=await b.newContext({viewport:{width:1100,height:800}});const html=await p.evaluate(()=>{TC.load(katDoc(TC_KAT.find(s=>s.id==='elektriker'),'klassisch'));return TC.exportHtml()});await e.route('http://tc.test/**',x=>x.fulfill({contentType:'text/html; charset=utf-8',body:html}));
+ const a=await e.newPage(),c=await e.newPage();for(const q of [a,c]){q.on('pageerror',x=>errs.push(x.message));await q.goto('http://tc.test/');await q.waitForTimeout(250)}
+ const send=async(q,nm)=>{const f=q.locator('form[data-fc=anfrage]').first();for(const i of await f.locator('input:not([type=checkbox]):not([type=file]),textarea').all()){const t=await i.getAttribute('type'),n=await i.getAttribute('name');try{await i.fill(/mail/i.test(n||'')||t==='email'?'a@b.de':t==='date'?'2030-01-02':t==='time'?'10:00':t==='tel'?'0123456':nm)}catch(e){}}for(const s of await f.locator('select').all())try{await s.selectOption({index:1})}catch(e){}const k=f.locator('input[name=dsgvo]');if(await k.count())await k.check();await f.locator('button[type=submit]').click();await q.waitForTimeout(300)};
+ await send(a,'Anna');await send(c,'Bert');await send(a,'Clara');
+ const n=await a.evaluate(()=>{const k=Object.keys(localStorage).find(k=>/^tc-/.test(k)&&!/-(doc|hist|ver)$/.test(k));return JSON.parse(localStorage.getItem(k)).anfragen.length});
+ ok('D8: drei Anfragen aus zwei Fenstern bleiben erhalten ('+n+')',n===3);await e.close()}
+// D13 Shop: Hero-Knöpfe führen zu den Produkten
+{const e=await b.newContext({viewport:{width:1100,height:800}});const q=await e.newPage();q.on('pageerror',x=>errs.push(x.message));const html=await p.evaluate(()=>{TC.load(katDoc(TC_KAT.find(s=>s.id==='online-shop-mode'),'klassisch'));return TC.exportHtml()});await e.route('http://tc.test/**',x=>x.fulfill({contentType:'text/html; charset=utf-8',body:html}));await q.goto('http://tc.test/');await q.waitForTimeout(300);
+ const sel='.hero .btn1, .hero .btn2, .hero [role=button]';const n=await q.locator(sel).count();let okAll=n>0;const labs=[];
+ for(let i=0;i<n;i++){await q.evaluate(()=>scrollTo(0,0));await q.waitForTimeout(100);const lab=(await q.locator(sel).nth(i).textContent()).trim();await q.locator(sel).nth(i).click();await q.waitForTimeout(800);
+  const at=await q.evaluate(()=>{let best=null,bd=1e9;for(const x of document.querySelectorAll('.page > *')){if(x.matches('.nav,#cartpill,#callfab'))continue;const t=Math.abs(x.getBoundingClientRect().top-80);if(t<bd){bd=t;best=x}}return !!(best&&best.querySelector('[data-modus],[data-fc=katalog]'))});labs.push(lab+':'+at);if(!at)okAll=false}
+ ok('D13: Shop-Hero-Knöpfe führen zu den Produkten ('+labs.join(', ')+')',okAll);await e.close()}
 ok('keine JS-Fehler '+errs.join('|'),!errs.length);console.log(r.join('\n'));await b.close()})();
