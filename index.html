@@ -454,7 +454,7 @@ main{overflow:auto;padding:22px;display:flex;justify-content:center;align-items:
 <div id="msg"></div>
 <div id="tray" aria-label="Optionale Ergänzungen"></div>
 <div id="studio" role="dialog" aria-label="Studio-Konsole">
- <div class="bar"><span class="logo">◆ Studio</span><span class="tag">Prototyp</span><span class="tag" id="stand">Stand 27.12. 20:10</span><span class="sp"></span>
+ <div class="bar"><span class="logo">◆ Studio</span><span class="tag">Prototyp</span><span class="tag" id="stand">Stand 27.12. 20:50</span><span class="sp"></span>
   <div class="seg"><button class="btn on" data-t="neu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span>Neue Seite</span></button><button class="btn" data-t="vorl"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.6-2-.4-1 .2-2 1.4-2H17a4 4 0 0 0 4-4c0-5-4-10-9-10z"/><path d="M7.5 11h.01M10 7.5h.01M15 8h.01"/></svg><span>Vorlagen</span></button><button class="btn" data-t="kunden"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.5"/><path d="M3 20a6 6 0 0 1 12 0M16 5.2a3.5 3.5 0 0 1 0 6.6M18 14.5a6 6 0 0 1 3 5.5"/></svg><span>Kunden</span></button><button class="btn" data-t="fn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h3v2.5a1.5 1.5 0 1 0 3 0V4h3a1 1 0 0 1 1 1v4h-2.5a1.5 1.5 0 1 0 0 3H20v5a1 1 0 0 1-1 1h-4v-2.5a1.5 1.5 0 1 0-3 0V19H8a1 1 0 0 1-1-1v-4H4.5a1.5 1.5 0 1 1 0-3H7V5a1 1 0 0 1 1-1z"/></svg><span>Funktionen &amp; Updates</span></button></div>
   <span class="sp"></span><button class="btn" id="stuClose"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Zum Editor</span></button></div>
  <div class="body" id="stuBody"></div></div>
@@ -1073,6 +1073,9 @@ function runtime(){
  if(!st||!st.autos)st={autos:cfg.autos,buchungen:[]};
  st.anfragen=st.anfragen||[];st.bestellungen=st.bestellungen||[];st.termine=st.termine||[];
  const save=()=>{try{localStorage.setItem(K,JSON.stringify(st));return true}catch(e){return false}};save();
+ try{const raw=JSON.stringify([cfg.doc,cfg.autos]);let h=5381;for(let i=0;i<raw.length;i++)h=((h<<5)+h+raw.charCodeAt(i))>>>0;const ver=String(h),old=localStorage.getItem(K+'-ver');
+  if(old!==null&&old!==ver){localStorage.removeItem(K+'-doc');localStorage.removeItem(K+'-hist');st.autos=cfg.autos;delete st.katalog;localStorage.setItem(K,JSON.stringify(st))}
+  if(old!==ver)localStorage.setItem(K+'-ver',ver)}catch(e){}
  const EMAIL=/^[^@\s]+@[^@\s]+\.[^@\s]+$/;
  const nid=(p,b,l)=>p+(l.reduce((m,x)=>{const n=parseInt(String(x.id).slice(1),10);return n>m?n:m},b-1)+1);
  const mem={},SS={get:k=>{try{return sessionStorage.getItem(k)}catch(e){return mem[k]??null}},set:(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){mem[k]=v}},del:k=>{try{sessionStorage.removeItem(k)}catch(e){delete mem[k]}}};
@@ -1319,7 +1322,7 @@ function runtime(){
   if(SS.get(K+'-a')!=='1')return login();
   adm.className='page '+doc.theme+' admin';adm.style.cssText=doc.akzent?'--pa:'+doc.akzent[0]+';--pb:'+doc.akzent[1]:'';
   if(!TABS().some(t=>t[0]===tab))tab=TABS()[0][0];
-  adm.innerHTML=`<div class="ahead"><b style="font-size:20px">${esc(cfg.name)} · Admin</b><span><a href="#">Zur Website</a><button class="mini" data-act="out">Abmelden</button></span></div><div class="tabs">${TABS().map(([k,n])=>`<button class="tab ${k===tab?'on':''}" data-tab="${k}">${n}</button>`).join('')}</div>${{buchungen:tabBuch,flotte:tabFlotte,angebot:tabAngebot,anfragen:tabAnfragen,termine:tabTermine,bestellungen:tabBest,website:tabWeb,verlauf:tabVerl,social:tabSocial,prompt:tabPrompt}[tab]()}<p class="fmsg ${msg.ok?'ok':'err'}" id="amsg" role="status">${esc(msg.t)}</p>`;if(tab==='social')socDraw();
+  adm.innerHTML=`<div class="ahead"><b style="font-size:20px">${esc(cfg.name)} · Admin</b><span><a href="#" data-act="site">Zur Website</a><button class="mini" data-act="out">Abmelden</button></span></div><div class="tabs">${TABS().map(([k,n])=>`<button class="tab ${k===tab?'on':''}" data-tab="${k}">${n}</button>`).join('')}</div>${{buchungen:tabBuch,flotte:tabFlotte,angebot:tabAngebot,anfragen:tabAnfragen,termine:tabTermine,bestellungen:tabBest,website:tabWeb,verlauf:tabVerl,social:tabSocial,prompt:tabPrompt}[tab]()}<p class="fmsg ${msg.ok?'ok':'err'}" id="amsg" role="status">${esc(msg.t)}</p>`;if(tab==='social')socDraw();
   if(tab==='website')Q('[data-theme]',adm).value=draft.theme;
  }
  adm.addEventListener('input',e=>{const t=e.target,eb=t.closest('.eb');if(t.dataset.f&&eb&&draft)draft.blocks[+eb.dataset.i].props[t.dataset.f]=t.value;if(t.hasAttribute('data-theme')&&draft)draft.theme=t.value});
@@ -1360,6 +1363,7 @@ function runtime(){
   else if(a==='qdone'||a==='qdel'){const x=st.anfragen.findIndex(q=>q.id===tr.dataset.aid);if(x>=0){if(a==='qdel')st.anfragen.splice(x,1);else st.anfragen[x].status='erledigt';save()}admin()}
   else if(a==='oship'||a==='ocancel'){const o=st.bestellungen.find(q=>q.id===tr.dataset.oid);if(o){o.status=a==='oship'?'versendet':'storniert';save()}admin()}
   else if(a==='out'){SS.del(K+'-a');admin()}
+  else if(a==='site'){e.preventDefault();if(window.name==='tc-admin'&&window.parent!==window)window.parent.postMessage('tc-site','*');else location.hash=''}
  });
  function route(){const on=location.hash==='#admin'||window.name==='tc-admin';if(on){try{localStorage.setItem('tc-owner','1')}catch(e){}}adm.hidden=!on;fr.style.display=on?'none':'';if(on)admin()}
  addEventListener('hashchange',route);route();
@@ -1493,7 +1497,7 @@ function vFn(){
  const go=t=>{tabs.forEach(b=>{const on=b.dataset.mt===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
   kad.hidden=t!=='kadm';document.getElementById('studio').classList.toggle('on',t==='uadm');if(t==='kadm')loadK();if(t==='uadm'){document.getElementById('stuBtn').click()}
   document.body.dataset.mt=t};
- tabs.forEach(b=>b.onclick=()=>go(b.dataset.mt));$$('#kReload').onclick=loadK;window.TC_tab=go;
+ tabs.forEach(b=>b.onclick=()=>go(b.dataset.mt));$$('#kReload').onclick=loadK;window.TC_tab=go;addEventListener('message',ev=>{if(ev.source===fr.contentWindow&&ev.data==='tc-site')go('web')});
  const sc=document.getElementById('stuClose');if(sc)sc.addEventListener('click',()=>{tabs.forEach(b=>{const on=b.dataset.mt==='web';b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});document.body.dataset.mt='web'},true);
 })();
 window.TC={load:t=>loadJson(typeof t==='string'?t:JSON.stringify(t)),LIB,KI,denken,denkenLLM,merkePaket,registerDomain,domainBlocks,DOMAINS,checks,hasModules,analyze,runImport,get doc(){return doc},ki,add,validate,exportHtml};

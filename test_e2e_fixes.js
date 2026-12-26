@@ -13,9 +13,9 @@ const q=await ctx.newPage();q.on('pageerror',e=>errs.push(e.message));await q.ro
 const form=async(name)=>{await q.goto('http://tc.test/');await q.waitForTimeout(200);const f=q.locator('form[data-fc]').first();for(const i of await f.locator('input:not([type=checkbox]):not([type=file]),textarea').all()){const t=await i.getAttribute('type'),nm=await i.getAttribute('name');try{await i.fill(/mail/i.test(nm||'')||t==='email'?'a@b.de':t==='date'?'2030-01-02':t==='time'?'10:00':t==='number'?'2':t==='tel'?'0123456':name)}catch(e){}}for(const s of await f.locator('select').all())try{await s.selectOption({index:1})}catch(e){}const cb=f.locator('input[name=dsgvo]');if(await cb.count())await cb.check();await f.locator('button[type=submit]').click();await q.waitForTimeout(300)};
 const kids=await q.evaluate(()=>1);
 await form('Anna');await form('Bert');await form('Carla');
-const ids=async()=>q.evaluate(()=>{const k=Object.keys(localStorage).find(k=>/^tc-/.test(k)&&!/-(doc|hist)$/.test(k));return JSON.parse(localStorage.getItem(k)).anfragen.map(a=>a.id+':'+(Object.values(a.felder).find(v=>/^(Anna|Bert|Carla)$/.test(v))||'?'))});
+const ids=async()=>q.evaluate(()=>{const k=Object.keys(localStorage).find(k=>/^tc-/.test(k)&&!/-(doc|hist|ver)$/.test(k));return JSON.parse(localStorage.getItem(k)).anfragen.map(a=>a.id+':'+(Object.values(a.felder).find(v=>/^(Anna|Bert|Carla)$/.test(v))||'?'))});
 ok('K1: drei Anfragen, eindeutige Nummern '+JSON.stringify(await ids()),new Set((await ids()).map(x=>x.split(':')[0])).size===3);
-await q.evaluate(()=>{const k=Object.keys(localStorage).find(k=>/^tc-/.test(k)&&!/-(doc|hist)$/.test(k));const s=JSON.parse(localStorage.getItem(k));s.anfragen=s.anfragen.filter(a=>a.id!==s.anfragen[0].id);localStorage.setItem(k,JSON.stringify(s))});
+await q.evaluate(()=>{const k=Object.keys(localStorage).find(k=>/^tc-/.test(k)&&!/-(doc|hist|ver)$/.test(k));const s=JSON.parse(localStorage.getItem(k));s.anfragen=s.anfragen.filter(a=>a.id!==s.anfragen[0].id);localStorage.setItem(k,JSON.stringify(s))});
 await form('Dora');const l=await ids();ok('K1: nach Löschen keine doppelte Nummer '+JSON.stringify(l),new Set(l.map(x=>x.split(':')[0])).size===l.length);
 // S1 Handy-Menü, S5 Umbenennen erhält Fußzeile
 {const m=await ctx.newPage();m.on('pageerror',e=>errs.push(e.message));await m.setViewportSize({width:390,height:800});await m.route('http://tc.test/**',x=>x.fulfill({contentType:'text/html; charset=utf-8',body:html}));await m.goto('http://tc.test/');await m.waitForTimeout(300);
@@ -42,4 +42,21 @@ await form('Dora');const l=await ids();ok('K1: nach Löschen keine doppelte Numm
  ok('S7: am Handy ist der Inspektor sichtbar und hat Eingabefelder',await w.evaluate(()=>{const a=document.querySelector('aside.r');return getComputedStyle(a).display!=='none'&&a.querySelectorAll('input,textarea').length>0}));
  await w.locator('#insp textarea,#insp input:not([type=checkbox]):not([type=file])').first().fill('Handy bearbeitet');await w.waitForTimeout(200);
  ok('S7: Texteingabe am Handy ändert die Seite',await w.evaluate(()=>TC.doc.blocks.find(b=>b.type==='hero').props.titel==='Handy bearbeitet'));await e.close()}
+// S3/S4 neue Auslieferung ersetzt alten Stand, gleiche Auslieferung behält Kundenänderungen; S2 Zur Website
+{const e=await b.newContext({viewport:{width:1300,height:900}});const w=await e.newPage();w.on('pageerror',x=>errs.push(x.message));
+ let cur='';await w.route('http://tc.test/**',x=>x.fulfill({contentType:'text/html; charset=utf-8',body:cur}));
+ const mk=async(id,fn)=>{await p.evaluate(([id,fn])=>{const d=katDoc(TC_KAT.find(s=>s.id===id),'klassisch',fn);TC.load(JSON.stringify(d))},[id,'Gleicher Name']);return p.evaluate(()=>TC.exportHtml())};
+ cur=await mk('restaurant');await w.goto('http://tc.test/');await w.waitForTimeout(300);const t1=await w.evaluate(()=>document.querySelector('[data-fc=katalog]').textContent.slice(0,60));
+ // Kunde ändert Titel per Admin-Prompt
+ await w.goto('http://tc.test/#admin');if(await w.locator('#pin').count()){await w.fill('#pin','1234');await w.click('#pinGo')}await w.click('[data-tab=prompt]');await w.fill('#prT','Ändere die Überschrift auf „Kundentitel“');await w.click('[data-act=prPrev]');await w.waitForTimeout(300);if(await w.locator('#prDo').count())await w.click('#prDo');await w.waitForTimeout(300);
+ await w.goto('http://tc.test/');await w.waitForTimeout(300);const keep=await w.evaluate(()=>/Kundentitel/.test(document.querySelector('.hero h1').textContent));
+ ok('S3: gleiche Auslieferung behält die Änderung des Kunden',keep);
+ cur=await mk('zahnarzt');await w.goto('http://tc.test/');await w.waitForTimeout(300);
+ const t2=await w.evaluate(()=>({h:document.querySelector('.hero h1').textContent,kat:(document.querySelector('[data-fc=katalog]')||{textContent:''}).textContent.slice(0,60)}));
+ ok('S3/S4: neue Auslieferung (anderes Template, gleicher Firmenname) ersetzt Seite und Angebot '+JSON.stringify(t2),!/Kundentitel/.test(t2.h)&&t2.kat!==t1);
+ await w.goto('http://tc.test/#admin');await w.waitForTimeout(300);
+ ok('S3: Admin zeigt die Reiter des neuen Templates (Termine statt Speisekarte)',await w.evaluate(()=>[...document.querySelectorAll('.tabs .tab')].map(t=>t.textContent).join('|')).then(t=>/Termine/.test(t)));await e.close()}
+{const e=await b.newContext({viewport:{width:1300,height:900}});const w=await e.newPage();w.on('pageerror',x=>errs.push(x.message));await w.goto('file://'+path.join(__dirname,'index.html'));await w.evaluate(()=>TC.load(katDoc(TC_KAT.find(s=>s.id==='friseur'),'klassisch')));
+ await w.click('[data-mt=kadm]');await w.waitForTimeout(800);const fr=w.frameLocator('#kfr');if(await fr.locator('#pin').count()){await fr.locator('#pin').fill('1234');await fr.locator('#pinGo').click()}await fr.locator('[data-act=site]').click();await w.waitForTimeout(500);
+ ok('S2: Zur Website springt zum Editor-Tab (Panel zu, kein zweiter Editor)',await w.evaluate(()=>document.querySelector('#kadm').hidden&&document.querySelector('#mainTabs [data-mt=web]').getAttribute('aria-selected')==='true'));await e.close()}
 ok('keine JS-Fehler '+errs.join('|'),!errs.length);console.log(r.join('\n'));await b.close()})();
