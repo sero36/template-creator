@@ -15,5 +15,11 @@ ok('Seite trägt Firmenname und Logo ('+JSON.stringify(r)+')',r.marke==='Gutacht
 const html=await p.evaluate(()=>TC.exportHtml());ok('Export enthält Logo-Bild',/<img class="logo" src="data:image\/svg\+xml/.test(html));
 await p.click('#wBtn');await p.fill('#wTxt','Ich habe ein Café');await p.click('#wLogoNone');await p.click('#wGo');await p.waitForTimeout(400);
 ok('ohne Name/Logo bleibt die Standardmarke ('+await p.evaluate(()=>doc.blocks.find(b=>b.type==='nav').props.marke)+')',await p.evaluate(()=>!doc.blocks.find(b=>b.type==='nav').props.logo));
+// Enter im Textfeld und grüner Pfeil übernehmen Name und Logo genauso wie der untere Knopf; Logo-Schrift lesbar
+for(const via of ['enter','pfeil']){await p.click('#wBtn');await p.fill('#wTxt','Ich bin Friseur in Kiel');await p.fill('#wName','Salon Haarlinie');await p.click('#wLogoMake');
+ if(via==='enter')await p.press('#wTxt','Enter');else await p.click('#wSend');await p.waitForTimeout(400);
+ const rr=await p.evaluate(()=>{const n=doc.blocks.find(b=>b.type==='nav').props;return {m:n.marke,l:/^data:image\/svg/.test(n.logo||''),svg:n.logo?atob(n.logo.split(',')[1]):''}});
+ ok('Name und Logo über '+via+' übernommen ('+rr.m+')',rr.m==='Salon Haarlinie'&&rr.l);
+ ok('Logo-Schrift ist auf dunkler Seite hell, nicht dunkel',/fill="#ffffff">Salon Haarlinie/.test(rr.svg))}
 ok('keine JS-Fehler '+errs.join('|'),!errs.length);
 console.log(bad?'FEHLER gesamt '+bad:'GESAMT OK');await b.close()})();

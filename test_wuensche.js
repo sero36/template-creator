@@ -4,7 +4,7 @@ const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>m.type
 await p.goto('file://'+path.join(__dirname,'index.html'));const r=[],ok=(n,c)=>r.push((c?'OK     ':'FEHLER ')+n);
 const types=()=>p.evaluate(()=>TC.doc.blocks.map(b=>b.type));
 ok('leere Seite bietet „Sag mir, was du willst“',await p.locator('#wBig').count()===1);
-const hdr=await p.locator('header > .btn:visible, header .seg:not(#mainTabs) .btn:visible').count();ok('Kopfzeile aufgeräumt (≤ 8 sichtbare Knöpfe, war 14): '+hdr,hdr<=8);
+const hdr=await p.locator('header > .btn:visible, header .seg:not(#mainTabs) .btn:visible').count();ok('Kopfzeile aufgeräumt (≤ 9 sichtbare Knöpfe inkl. Gespräch, war 14): '+hdr,hdr<=9);
 await p.click('#wBig');ok('Assistent öffnet',await p.locator('#wish.on').count()===1);
 await p.fill('#wTxt','Ich bin Kfz-Gutachter in Köln. Kunden sollen mir Fotos vom Schaden schicken und ich will auf Instagram sein.');await p.waitForTimeout(500);
 ok('KI erkennt Branche und erklärt',/Gutachter/.test(await p.textContent('#wVer')));

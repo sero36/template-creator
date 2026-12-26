@@ -3,7 +3,7 @@ const {chromium}=require('playwright');const path=require('path');
 (async()=>{const b=await chromium.launch();const r=[],ok=(n,c)=>r.push((c?'OK     ':'FEHLER ')+n);const errs=[];
 for(const w of [1300,390]){
  const p=await b.newPage({viewport:{width:w,height:850}});p.on('pageerror',e=>errs.push(e.message));
- await p.route('https://web-tot.example/**',x=>x.abort());await p.route('https://web-gut.example/**',x=>x.fulfill({status:200,contentType:'text/html',body:'ok',headers:{'access-control-allow-origin':'*'}}));
+ await p.route('https://web-tot.example/**',x=>x.abort());await p.route('http://alt.example/**',x=>x.fulfill({status:200,body:'x'}));await p.route('https://web-gut.example/**',x=>x.fulfill({status:200,contentType:'text/html',body:'ok',headers:{'access-control-allow-origin':'*'}}));
  await p.addInitScript(()=>{window.__open=[];window.open=(u)=>{window.__open.push(u);return null}});
  await p.goto('file://'+path.join(__dirname,'index.html'));await p.click('#stuBtn');await p.click('[data-t=akq]');
  ok(w+'px: Reiter Akquise öffnet mit Formular',await p.locator('#aAdd').isVisible());
@@ -27,9 +27,26 @@ for(const w of [1300,390]){
  await p.reload();await p.click('#stuBtn');await p.click('[data-t=akq]');
  ok(w+'px: Liste bleibt nach Neuladen erhalten',(await p.locator('#aList [data-i]').count())===1);
  await p.evaluate(()=>localStorage.removeItem('tc-akquise'));await p.reload();await p.click('#stuBtn');await p.click('[data-t=akq]');
- for(const [u,erw] of [['https://web-gut.example/','erreichbar'],['https://web-tot.example/','nicht erreichbar']]){
+ for(const [u,erw] of [['https://web-gut.example/','Antwort erhalten'],['https://web-tot.example/','keine Antwort']]){
   await p.fill('#aName','Firma '+erw.slice(0,5));await p.fill('#aUrl',u);await p.click('#aAdd');await p.click('#aList [data-i="0"] [data-a=chk]');await p.waitForTimeout(600);
-  const tx=await p.textContent('#aList [data-i="0"] .chk');ok(w+'px: Webseiten-Prüfung '+erw+' ('+tx+')',tx.startsWith('Webseite '+erw));}
+  const tx=await p.textContent('#aList [data-i="0"] .chk');ok(w+'px: Webseiten-Prüfung '+erw+' ('+tx.slice(0,60)+')',tx.startsWith('Verbindung: '+erw)&&/selbst öffnen/.test(tx));
+  ok(w+'px: Prüfung ändert den Status nicht von allein ('+(await p.inputValue('#aList [data-i="0"] [data-k=status]'))+')',(await p.inputValue('#aList [data-i="0"] [data-k=status]'))==='Neu')}
+ await p.selectOption('#aList [data-i="0"] [data-k=status]','Kein Interesse (nicht mehr kontaktieren)');await p.click('#aList [data-i="0"] [data-a=chk]');await p.waitForTimeout(500);
+ ok(w+'px: „Webseite prüfen“ hebt „Kein Interesse“ nicht auf',(await p.inputValue('#aList [data-i="0"] [data-k=status]'))==='Kein Interesse (nicht mehr kontaktieren)');
+ await p.close()}
+{const p=await b.newPage({viewport:{width:390,height:850}});p.on('pageerror',e=>errs.push(e.message));
+ let mode='ok';await p.route('https://nominatim.openstreetmap.org/**',x=>{if(mode==='fail')return x.abort();if(mode==='500')return x.fulfill({status:500,body:'x'});x.fulfill({contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify([{name:'Salon Eins',extratags:{phone:'+49 431 111111',website:'salon-eins.de'}},{name:'Salon Zwei',extratags:{phone:'<script>',email:'x@y.de'}},{name:'Salon Eins',extratags:{}},{extratags:{}}])})});
+ await p.goto('file://'+path.join(__dirname,'index.html'));await p.click('#stuBtn');await p.click('[data-t=akq]');
+ await p.click('#sGo');ok('Suche ohne Eingabe: Hinweis',/Branche und Ort/.test(await p.textContent('#sOut')));
+ await p.fill('#sBr','Friseur');await p.fill('#sOrt','Kiel');await p.click('#sGo');await p.waitForTimeout(400);
+ ok('Standortsuche: 2 Treffer (Doppelte und Namenlose entfernt)',(await p.locator('#sOut [data-s]').count())===2);
+ ok('Treffer zeigt Webseite im Eintrag bzw. keine',/Webseite im Eintrag/.test(await p.textContent('#sOut [data-s="0"]'))&&/keine Webseite im Eintrag/.test(await p.textContent('#sOut [data-s="1"]')));
+ ok('ungültige Nummer aus den Kartendaten wird verworfen',!/script/.test(await p.textContent('#sOut')));
+ await p.click('[data-sa="1"]');await p.waitForTimeout(200);
+ ok('Eintragen: Firma steht mit Status „Keine Seite“ in der Liste',(await p.locator('#aList [data-i]').count())===1&&(await p.inputValue('#aList [data-k=status]'))==='Keine Seite');
+ ok('Maps-Link ist ein Google-Maps-Suchlink',/google\.com\/maps\/search/.test(await p.getAttribute('#aList a[href*="google.com"]','href')));
+ mode='500';await p.fill('#sBr','Bäcker');await p.fill('#sOrt','Kiel');await p.click('#sGo');await p.waitForTimeout(300);ok('Serverfehler wird ehrlich gemeldet',/Status 500/.test(await p.textContent('#sOut')));
+ mode='fail';await p.click('#sGo');await p.waitForTimeout(300);ok('Netz gesperrt: ehrlicher Hinweis, Handeingabe bleibt möglich',/nicht erreichbar/.test(await p.textContent('#sOut'))&&await p.locator('#aAdd').isVisible());
  await p.close()}
 ok('keine JS-Fehler '+errs.join('|'),!errs.length);
 r.forEach(x=>console.log(x));console.log(r.some(x=>x.startsWith('FEHLER'))?'FEHLER gesamt':'GESAMT OK');await b.close()})();
