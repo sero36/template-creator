@@ -48,6 +48,12 @@ o=await run('Der Preis für Premium Laugenbrezel ist jetzt 5 Euro');ok('N3: „P
  if(pn){o=await run(pn+' kostet 77,70 €');await q.click('#prDo');await q.waitForTimeout(150);const dd=await doc();const rows=dd.blocks.find(x=>x.type==='katalog').props.items.split(';');const hit=rows.filter(r=>/\|77,7(0)?(\||$)/.test(r));ok('Preis mit Ziffer im Namen: nur „'+pn+'“ geändert ('+hit.join(' / ')+')',hit.length===1&&hit[0].startsWith(pn))}
  const bh=await p.evaluate(()=>{TC.load(katDoc(TC_KAT.find(s=>s.id==='immobilienmakler'),'minimal'));return TC.exportHtml()});await ctx.unroute('http://tc.test/**');await ctx.route('http://tc.test/**',r=>r.fulfill({contentType:'text/html; charset=utf-8',body:bh}));await q.evaluate(()=>{localStorage.clear()});await q.goto('http://tc.test/?g#admin');await q.reload();if(await q.locator('#pin').count()){await q.fill('#pin','1234');await q.click('#pinGo')}await q.click('[data-tab=prompt]');
  const im=await p.evaluate(()=>{const k=TC.doc.blocks.find(x=>x.type==='katalog');return k?k.props.items.split(';')[0].split('|')[0]:''});
- if(im){o=await run(im+' kostet jetzt 675.000 €');ok('Tausenderpunkt: „'+im+'“ ('+o.slice(-70)+')',/geändert auf 675\.000 €/.test(o))}}
+ if(im){o=await run(im+' kostet jetzt 675.000 €');ok('Tausenderpunkt: „'+im+'“ ('+o.slice(-70)+')',/geändert auf 675\.000 €/.test(o));o=await run('Der Preis für '+im+' ist 650.000 Euro');ok('Preis mit „ist“ ('+o.slice(-60)+')',/geändert auf 650\.000/.test(o));}}
+// N13: „Samstag geschlossen“ (aus Bereich Di–Fr, Sa)
+await q.evaluate(()=>{localStorage.clear()});await ctx.unroute('http://tc.test/**');await ctx.route('http://tc.test/**',r=>r.fulfill({contentType:'text/html; charset=utf-8',body:html}));await q.goto('http://tc.test/?gs#admin');await q.reload();if(await q.locator('#pin').count()){await q.fill('#pin','1234');await q.click('#pinGo')}await q.click('[data-tab=prompt]');
+o=await run('Samstag ist ab jetzt geschlossen');await q.click('#prDo');await q.waitForTimeout(150);d=await doc();oe=d.blocks.find(x=>x.type==='oeffnung').props.zeiten;te=d.blocks.find(x=>x.type==='termin').props.tage;
+ok('Samstag geschlossen ('+oe+'), Termin ohne Sa ('+te+')',/Sa\|geschlossen/.test(oe)&&/Di–Fr\|9–18/.test(oe)&&!/Sa/.test(te));
+await q.fill('#prT','Donnerstag geschlossen');await q.click('[data-act=prPrev]');await q.click('#prDo');await q.waitForTimeout(150);d=await doc();oe=d.blocks.find(x=>x.type==='oeffnung').props.zeiten;
+ok('Donnerstag aus Bereich herausgelöst ('+oe+')',/Di–Mi\|9–18/.test(oe)&&/Do\|geschlossen/.test(oe)&&/Fr\|9–18/.test(oe));
 ok('keine JS-Fehler '+errs.join('|'),errs.length===0);
 console.log(r.join('\n'));await b.close()})();
