@@ -64,16 +64,23 @@ for(const w of [1200,390]){
  await p.fill('#cIn','Ich bin Kfz-Gutachter, meine Nummer ist 0151 2345678');await p.click('#cSend');await p.waitForTimeout(400);
  ok('Nummer in der ersten Nachricht wird sofort übernommen und nicht noch einmal erfragt',(await p.evaluate(()=>doc.blocks.find(b=>b.type==='footer').props.text)).includes('0151 2345678')&&!/Telefon- oder WhatsApp/.test(await p.evaluate(()=>[...document.querySelectorAll('#cLog .bot')].pop().textContent)));
  await p.close()}
-// echte KI (hier simuliert): unverstandene Wünsche gehen an das Sprachmodell, nur geprüfte Befehle werden ausgeführt
+// echte KI (hier simuliert): unverstandene Wünsche gehen ans Sprachmodell, Vorschläge werden erst nach „Ja“ umgesetzt
 {const mk=async(mode)=>{const p=await b.newPage({viewport:{width:1200,height:850}});p.on('pageerror',e=>errs.push(e.message));
-  await p.addInitScript(m=>{window.__prompts=[];window.claude=m==='none'?undefined:{use:async()=>({json:async(pr)=>{window.__prompts.push(pr);if(m==='fail')throw new Error('x');if(m==='bose')return {antwort:'Erledigt.',befehle:['Farbe grün','<script>alert(1)</script>','x'.repeat(500),'Preis von Zaubertrank auf 5 Euro','Telefon 0431 555666','Farbe rot']};if(m==='leer')return {};return {antwort:'Gern, ich stelle die Seite auf grün um.',befehle:['Farbe grün']}}})}},mode);
+  await p.addInitScript(m=>{window.__prompts=[];window.claude=m==='none'?undefined:{use:async()=>({json:async(pr)=>{window.__prompts.push(pr);if(m==='fail')throw new Error('x');if(m==='bose')return {antwort:'Erledigt, alles eingebaut.',befehle:['Farbe grün','<script>alert(1)</script>','x'.repeat(500),'Telefon 0900 123456','entferne die FAQ']};if(m==='leer')return {};if(m==='behauptung')return {antwort:'Erledigt, die Galerie ist eingebaut.',befehle:[]};if(m==='spaet'){await new Promise(r=>setTimeout(r,700));return {antwort:'Spät.',befehle:['Farbe rot']}}return {antwort:'Gern, ich stelle die Seite auf grün um.',befehle:['Farbe grün']}}})}},mode);
   await p.goto('file://'+__dirname+'/index.html');await p.click('#cBtn');await p.fill('#cIn','Ich bin Friseur');await p.click('#cSend');await p.waitForTimeout(300);return p};
  const say=async(p,t)=>{await p.fill('#cIn',t);await p.click('#cSend');await p.waitForTimeout(600)};const last=p=>p.evaluate(()=>[...document.querySelectorAll('#cLog .bot')].pop().textContent);
  let p=await mk('ok');await say(p,'Kannst du die Seite irgendwie frischer wirken lassen, so wie Wiese im Frühling?');
- ok('KI-Anbindung: unverstandener Wunsch geht ans Modell, Befehl wird ausgeführt ('+(await last(p)).slice(0,70)+')',(await p.evaluate(()=>doc.akzent[0]))==='#1f9d63'&&/Umgesetzt/.test(await last(p)));
- ok('KI-Anbindung: Prompt enthält den Wunsch und verbietet Erfundenes',await p.evaluate(()=>/Wiese im Frühling/.test(window.__prompts[0])&&/Erfinde keine Fakten/.test(window.__prompts[0])));await p.close();
- p=await mk('bose');await say(p,'Kannst du irgendwas Verrücktes mit Zaubertrank machen?');const bt=await p.evaluate(()=>({t:doc.blocks.map(b=>b.type).length,ak:doc.akzent[0],ft:doc.blocks.find(b=>b.type==='footer').props.text}));
- ok('KI-Anbindung: nur 3 Befehle, Unsinn und Überlanges werden verworfen, nichts Fremdes steht auf der Seite',!/script/.test(JSON.stringify(await p.evaluate(()=>doc)))&&bt.ak==='#1f9d63');await p.close();
+ ok('KI-Anbindung: Vorschlag wird gezeigt, aber noch nichts geändert ('+(await last(p)).slice(0,60)+')',/Soll ich das umsetzen/.test(await last(p))&&(await p.evaluate(()=>doc.akzent&&doc.akzent[0]))!=='#1f9d63');
+ await p.locator('#cLog .chips').last().locator('.btn').first().click();await p.waitForTimeout(300);
+ ok('KI-Anbindung: nach „Ja“ wird der Befehl ausgeführt',(await p.evaluate(()=>doc.akzent[0]))==='#1f9d63'&&/Umgesetzt/.test(await last(p)));
+ ok('KI-Anbindung: Prompt enthält Wunsch, Firmenkontext und verbietet Erfundenes',await p.evaluate(()=>/Wiese im Frühling/.test(window.__prompts[0])&&/Erfinde keine Fakten/.test(window.__prompts[0])&&/Firma:/.test(window.__prompts[0])&&/Verlauf/.test(window.__prompts[0])));await p.close();
+ p=await mk('bose');await say(p,'Kannst du irgendwas Verrücktes mit Zaubertrank machen?');
+ ok('KI-Anbindung: Skript-/Überlang-Befehle werden gar nicht erst angeboten',!/script|xxxx/.test(await last(p))&&/1\) Farbe grün/.test(await last(p)));
+ await p.locator('#cLog .chips').last().locator('.btn').last().click();await p.waitForTimeout(200);
+ ok('KI-Anbindung: nach „Nein“ bleibt die Seite unverändert (keine FAQ gelöscht, keine Nummer)',(await p.evaluate(()=>doc.blocks.some(b=>b.type==='faq')))&&!/0900/.test(await p.evaluate(()=>JSON.stringify(doc)))&&!/script/.test(await p.evaluate(()=>JSON.stringify(doc))));await p.close();
+ p=await mk('behauptung');await say(p,'Kannst du bitte eine Galerie einbauen, ja?');ok('KI-Anbindung: Behauptung ohne Befehl wird als „nichts geändert“ gekennzeichnet',/nichts geändert/.test(await last(p)));await p.close();
+ p=await mk('spaet');await say(p,'Kannst du es irgendwie frischer machen?');await say(p,'Farbe blau');await p.waitForTimeout(900);
+ ok('KI-Anbindung: späte alte Antwort überschreibt keine neuere Eingabe',(await p.evaluate(()=>doc.akzent[0]))==='#2f6bff'&&!/Spät\./.test(await p.evaluate(()=>document.querySelector('#cLog').textContent)));await p.close();
  p=await mk('fail');await say(p,'Kannst du es irgendwie frischer machen?');ok('KI-Anbindung: Ausfall wird ehrlich gemeldet',/nicht erreichbar/.test(await last(p)));await p.close();
  p=await mk('leer');await say(p,'Kannst du es irgendwie frischer machen?');ok('KI-Anbindung: leere Antwort fällt auf die ehrliche Regel-Meldung zurück',/noch nicht verstanden/.test(await last(p)));await p.close();
  p=await mk('none');await say(p,'Kannst du es irgendwie frischer machen?');ok('ohne KI-Anbindung: ehrliche Meldung wie bisher',/noch nicht verstanden/.test(await last(p)));await p.close()}
