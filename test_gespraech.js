@@ -131,5 +131,12 @@ for(const w of [1200,390]){
  ok('N6 (33): getipptes „ja“ setzt den Vorschlag um ('+(await p.evaluate(()=>doc.akzent[0]))+')',(await p.evaluate(()=>doc.akzent[0]))==='#1f9d63');
  await say('Kannst du den Text irgendwie schöner machen?');await say('nein');
  ok('N6 (33): getipptes „nein“ ändert nichts',/ändere nichts/.test(await p.evaluate(()=>[...document.querySelectorAll('#cLog .bot')].pop().textContent)));await p.close()}
+// Bewertung 34 N5: Befehle als Antwort auf die Namensfrage werden nicht zum Firmennamen
+{for(const [satz,pruef,label] of [['machs mal pink',d=>d.akzent&&d.akzent[0]==='#e8508f','Farbe Rosa gesetzt'],['dienstag bis samstag 9 bis 18',d=>/Di–Sa\|9–18/.test((d.blocks.find(x=>x.type==='oeffnung')||{props:{}}).props.zeiten),'Öffnungszeiten gesetzt'],['erstmal egal',d=>true,'kein Name']]){
+ const p=await b.newPage({viewport:{width:1200,height:850}});p.on('pageerror',e=>errs.push(e.message));await p.goto('file://'+__dirname+'/index.html');await p.click('#cBtn');
+ for(const tx of ['Ich bin Friseur',satz]){await p.fill('#cIn',tx);await p.click('#cSend');await p.waitForTimeout(350)}
+ const st=await p.evaluate(()=>({marke:doc.blocks.find(b=>b.type==='nav').props.marke,akzent:doc.akzent,blocks:doc.blocks}));
+ const okk=await p.evaluate((src)=>eval('('+src+')')(doc),pruef.toString());
+ ok('N5 (34): „'+satz+'“ wird nicht Firmenname ('+st.marke+'), '+label,st.marke!==satz&&okk);await p.close()}}
 ok('keine JS-Fehler '+errs.join('|'),!errs.length);
 r.forEach(x=>console.log(x));console.log(r.some(x=>x.startsWith('FEHLER'))?'FEHLER gesamt':'GESAMT OK');await b.close()})();
