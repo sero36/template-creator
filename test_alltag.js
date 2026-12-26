@@ -41,5 +41,13 @@ o=await run('Die Öffnungszeiten am Samstag sind jetzt von 10 bis 12 Uhr');await
 ok('N1: „am Samstag … 10 bis 12 Uhr“ ergibt genau eine Zeile Sa ('+oe+')',oe.split(';').filter(r=>/^Sa\|/.test(r)).length===1&&/Sa\|10–12 Uhr/.test(oe)&&/Mo–Fr/.test(oe));
 // N3: Teiltreffer ändern keinen falschen Artikel
 o=await run('Der Preis für Premium Laugenbrezel ist jetzt 5 Euro');ok('N3: „Premium Laugenbrezel“ trifft nicht „Laugenbrezel“ ('+o.slice(-60)+')',/nicht gefunden/.test(o));
+// Bewertung 26: Preise mit Ziffern im Namen und Tausenderpunkt
+{await q.evaluate(()=>{localStorage.clear()});const fh=await p.evaluate(()=>{TC.load(katDoc(TC_KAT.find(s=>s.id==='fitnessstudio'),'bold'));return TC.exportHtml()});await ctx.unroute('http://tc.test/**');await ctx.route('http://tc.test/**',r=>r.fulfill({contentType:'text/html; charset=utf-8',body:fh}));await q.goto('http://tc.test/?f#admin');await q.reload();if(await q.locator('#pin').count()){await q.fill('#pin','1234');await q.click('#pinGo')}await q.click('[data-tab=prompt]');
+ const names=await p.evaluate(()=>{const b=TC.doc.blocks.find(x=>x.type==='katalog');return b?b.props.items.split(';').map(r=>r.split('|')[0]):[]});
+ const pn=names.find(n=>/\d/.test(n));
+ if(pn){o=await run(pn+' kostet 77,70 €');await q.click('#prDo');await q.waitForTimeout(150);const dd=await doc();const rows=dd.blocks.find(x=>x.type==='katalog').props.items.split(';');const hit=rows.filter(r=>/\|77,7(0)?(\||$)/.test(r));ok('Preis mit Ziffer im Namen: nur „'+pn+'“ geändert ('+hit.join(' / ')+')',hit.length===1&&hit[0].startsWith(pn))}
+ const bh=await p.evaluate(()=>{TC.load(katDoc(TC_KAT.find(s=>s.id==='immobilienmakler'),'minimal'));return TC.exportHtml()});await ctx.unroute('http://tc.test/**');await ctx.route('http://tc.test/**',r=>r.fulfill({contentType:'text/html; charset=utf-8',body:bh}));await q.evaluate(()=>{localStorage.clear()});await q.goto('http://tc.test/?g#admin');await q.reload();if(await q.locator('#pin').count()){await q.fill('#pin','1234');await q.click('#pinGo')}await q.click('[data-tab=prompt]');
+ const im=await p.evaluate(()=>{const k=TC.doc.blocks.find(x=>x.type==='katalog');return k?k.props.items.split(';')[0].split('|')[0]:''});
+ if(im){o=await run(im+' kostet jetzt 675.000 €');ok('Tausenderpunkt: „'+im+'“ ('+o.slice(-70)+')',/geändert auf 675\.000 €/.test(o))}}
 ok('keine JS-Fehler '+errs.join('|'),errs.length===0);
 console.log(r.join('\n'));await b.close()})();
