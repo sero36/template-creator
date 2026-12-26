@@ -131,4 +131,17 @@ await form('Dora');const l=await ids();ok('K1: nach Löschen keine doppelte Numm
  const h=await w.evaluate(()=>{const r=document.getElementById('restore');return r?Math.round(r.getBoundingClientRect().height):-1});const wd=await w.evaluate(()=>{const r=document.getElementById('restore');return r?Math.round(r.getBoundingClientRect().right-r.getBoundingClientRect().left):-1});
  await w.evaluate(()=>{TC.load(katDoc(TC_KAT.find(s=>s.id==='zahnarzt'),'klassisch'))});await w.waitForTimeout(300);const gone=await w.evaluate(()=>!document.getElementById('restore'));
  ok('N16/N17: Leiste am Handy kompakt ('+h+' px hoch, '+wd+' px breit), verschwindet nach neuer Seite',h>0&&h<130&&wd<=390&&gone);await e.close()}
+// N20 Speicherwarnung
+{const e=await b.newContext({viewport:{width:1100,height:800}});const w=await e.newPage();w.on('pageerror',x=>errs.push(x.message));const html=await p.evaluate(()=>{TC.load(katDoc(TC_KAT.find(s=>s.id==='elektriker'),'klassisch'));return TC.exportHtml()});await w.route('http://tc.test/**',x=>x.fulfill({contentType:'text/html; charset=utf-8',body:html}));await w.goto('http://tc.test/#admin');await w.waitForTimeout(300);
+ const login=async()=>{const pin=w.locator('input[type=password]');if(await pin.count()){await pin.first().fill('1234');await pin.first().press('Enter');await w.waitForTimeout(300)}};await login();
+ const none=await w.evaluate(()=>!/Speicher dieser Seite/.test(document.getElementById('adm').innerText));
+ await w.evaluate(()=>{localStorage.setItem('tc-fuell','x'.repeat(2000000))});await w.reload();await w.waitForTimeout(300);await login();
+ const warn=await w.evaluate(()=>/Speicher dieser Seite zu \d+ % belegt/.test(document.getElementById('adm').innerText));
+ ok('N20: Speicherwarnung erst bei hoher Belegung ('+none+'/'+warn+')',none&&warn);await e.close()}
+// N18 eigener Social-Text bleibt bei Format- und Ideenwechsel
+{const e=await b.newContext({viewport:{width:1100,height:900}});const w=await e.newPage();w.on('pageerror',x=>errs.push(x.message));const html=await p.evaluate(()=>{TC.load(katDoc(TC_KAT.find(s=>s.id==='elektriker'),'klassisch'));return TC.exportHtml()});await w.route('http://tc.test/**',x=>x.fulfill({contentType:'text/html; charset=utf-8',body:html}));await w.goto('http://tc.test/#admin');await w.waitForTimeout(300);
+ const pin=w.locator('input[type=password]');if(await pin.count()){await pin.first().fill('1234');await pin.first().press('Enter');await w.waitForTimeout(300)}
+ await w.click('[data-tab=social]');await w.waitForTimeout(200);await w.fill('#socT','Mein eigener Text 123');await w.selectOption('#socF','1:1');await w.waitForTimeout(200);const a=await w.inputValue('#socT');
+ await w.selectOption('#socI','1');await w.waitForTimeout(150);const mid=await w.inputValue('#socT');await w.selectOption('#socI','0');await w.waitForTimeout(150);const b2=await w.inputValue('#socT');
+ ok('N18: eigener Text bleibt ('+a+' | '+mid.slice(0,18)+' | '+b2+')',a==='Mein eigener Text 123'&&mid!==a&&b2===a);await e.close()}
 ok('keine JS-Fehler '+errs.join('|'),!errs.length);console.log(r.join('\n'));await b.close()})();
