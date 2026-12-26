@@ -1,6 +1,6 @@
 {
  "id":"juwelier","name":"Juwelier","gruppe":"Handel", "motiv": "juwelier",
- "erkennung":"juwelier|schmuck|trauringe|goldschmied|verlobungsring|uhren|goldschmiede|reparatur",
+ "erkennung":"juwelier|schmuck|trauringe|goldschmied|verlobungsring|uhren|goldschmiede|schmuckreparatur|uhrenreparatur|uhrmacher",
  "marke":"Goldschmiede Aurelia","titel":"Schmuck mit Geschichte","unter":"Trauringe, Unikate und Reparaturen aus eigener Werkstatt. Lass dich in Ruhe beraten.",
  "links":"Kollektion;Beratung;Werkstatt;Kontakt","navButton":"Beratung buchen","heroButtons":["Beratungstermin buchen","Kollektion ansehen"],
  "akzent":["#8a5a00","#0f766e"],

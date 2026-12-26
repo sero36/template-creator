@@ -1,7 +1,8 @@
 {
  "id": "dachdecker",
  "name": "Dachdeckerbetrieb",
- "gruppe": "Handwerk", "motiv": "dachdecker",
+ "gruppe": "Handwerk",
+ "motiv": "dachdecker",
  "erkennung": "dachdecker|dachsanierung|dachcheck|dachrinne|flachdach|dachziegel|sturmschaden|dachfenster",
  "marke": "Dachhaus Petersen",
  "titel": "Ihr Dach in sicheren Händen",
@@ -29,7 +30,8 @@
     "hinweis": "Bitte sorgen Sie für Zugang zum Grundstück. Bei Sturm oder Regen verschieben wir kostenlos.",
     "leistungen": "Dachcheck Einfamilienhaus|60|0;Dachrinnen-Check|45|0;Beratung Sanierung|60|0",
     "tage": "Mo,Di,Mi,Do,Fr",
-    "zeiten": "08:00,09:30,11:00,13:00,14:30"
+    "zeiten": "08:00,09:30,11:00,13:00,14:30",
+    "ort": "1"
    }
   ],
   [

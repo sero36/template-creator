@@ -1,7 +1,8 @@
 {
  "id": "sanitaer-heizung",
  "name": "Sanitär und Heizung",
- "gruppe": "Handwerk", "motiv": "sanitaer-heizung",
+ "gruppe": "Handwerk",
+ "motiv": "sanitaer-heizung",
  "erkennung": "sanitär|heizung|installateur|rohrbruch|heizungsausfall|badsanierung|wärmepumpe|notdienst",
  "marke": "Wasserwerk Hellmann",
  "titel": "Heizung und Wasser wieder in Ordnung",
@@ -38,7 +39,8 @@
     "hinweis": "Bitte halten Sie Zugang zu Heizraum oder Bad bereit. Absage bis 24 Stunden vorher.",
     "leistungen": "Heizungswartung|60|0;Beratung Badsanierung|45|0;Beratung Wärmepumpe|60|0;Armaturen und Siphon prüfen|45|0",
     "tage": "Mo,Di,Mi,Do,Fr",
-    "zeiten": "08:00,09:30,11:00,13:00,14:30,16:00"
+    "zeiten": "08:00,09:30,11:00,13:00,14:30,16:00",
+    "ort": "1"
    }
   ]
  ],

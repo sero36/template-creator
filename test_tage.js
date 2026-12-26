@@ -97,4 +97,15 @@ const g=(d,t)=>d.blocks.find(x=>x.type===t);
  const ctx=await b.newContext({viewport:{width:1000,height:900},timezoneId:'Europe/Berlin'});await ctx.route('http://tc.test/**',x=>x.fulfill({contentType:'text/html; charset=utf-8',body:html}));const w=await ctx.newPage();
  await w.clock.install({time:new Date('2027-07-01T00:30:00+02:00')});await w.goto('http://tc.test/');
  const mn=await w.evaluate(()=>document.querySelector('form[data-fc=termin] [name=datum]').min);ok('N4 (33): 00:30 Uhr Ortszeit am 1.7. -> frühestes Termindatum ist der 01.07. ('+mn+')',mn==='2027-07-01');await ctx.close()}
+// Bewertung 33 N7/N8: Einsatzadresse bei Vor-Ort-Terminen, „Fahrradladen“ wird kein Juwelier
+{const ids=['dachdecker','sanitaer-heizung'];for(const id of ids){const html=await p.evaluate(i=>{TC.load(katDoc(TC_KAT.find(s=>s.id===i),'klassisch'));return TC.exportHtml()},id);
+  const ctx=await b.newContext({viewport:{width:1000,height:900}});await ctx.route('http://tc.test/**',x=>x.fulfill({contentType:'text/html; charset=utf-8',body:html}));const w=await ctx.newPage();await w.goto('http://tc.test/');
+  ok('N7 (33): '+id+' Terminformular hat Feld Adresse des Einsatzorts',(await w.locator('form[data-fc=termin] [name=adr]').count())===1);
+  await w.fill('form[data-fc=termin] [name=name]','Max Test');await w.fill('form[data-fc=termin] [name=email]','max@test.de');await w.check('form[data-fc=termin] [name=dsgvo]');await w.locator('form[data-fc=termin] .slot:not(.off)').first().click();
+  await w.click('form[data-fc=termin] button[type=submit]');const m1=await w.locator('form[data-fc=termin] .fmsg').innerText();
+  ok('N7 (33): '+id+' ohne Adresse nicht buchbar ('+m1.slice(0,50)+')',/Adresse/.test(m1));
+  await w.fill('form[data-fc=termin] [name=adr]','Hafenstraße 5, 24103 Kiel');await w.click('form[data-fc=termin] button[type=submit]');await w.waitForTimeout(200);
+  ok('N7 (33): '+id+' mit Adresse gebucht, Adresse gespeichert',/Danke/.test(await w.locator('form[data-fc=termin] .fmsg').innerText())&&await w.evaluate(()=>/Hafenstraße 5/.test(JSON.stringify(localStorage))));await ctx.close()}
+ const k=await p.evaluate(()=>['Fahrradladen mit Reparatur','Handyreparatur Laden'].map(t=>katMatch(t).map(x=>x.k.id).join(',')));ok('N8 (33): „Fahrradladen mit Reparatur“ und „Handyreparatur“ werden kein Juwelier ('+k.join(' | ')+')',k.every(x=>!/juwelier/.test(x)));
+ const j=await p.evaluate(()=>katMatch('Ich bin Juwelier mit Uhrenreparatur').map(x=>x.k.id)[0]);ok('N8 (33): echter Juwelier wird weiter erkannt ('+j+')',j==='juwelier')}
 ok('keine JS-Fehler '+errs.join('|'),errs.length===0);console.log(r.join('\n'));await b.close()})();

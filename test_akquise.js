@@ -49,7 +49,15 @@ for(const w of [1300,390]){
   const r1=await sp({n:'Café Blau',o:'Kiel'});ok(w+'px: gleicher Name am gleichen Ort bleibt gesperrt',r1);
   await p.click('#aSp summary');ok(w+'px: Sperrliste ist einsehbar ('+(await p.locator('[data-unb]').count())+' Einträge)',(await p.locator('[data-unb]').count())===3);
   await p.locator('[data-unb]').nth(1).click();ok(w+'px: Sperre lässt sich aufheben',(await p.locator('[data-unb]').count())===2&&!(await sp({n:'Café Blau',o:'Kiel'})));
-  await p.evaluate(()=>{localStorage.removeItem('tc-akquise');localStorage.removeItem('tc-akq-sperre')});await p.reload();await p.click('#stuBtn');await p.click('[data-t=akq]')}
+  // Bewertung 33 N8: nach „Sperre aufheben“ darf „Löschen“ die Sperre nicht neu anlegen
+ {await p.evaluate(()=>{localStorage.removeItem('tc-akq-sperre');localStorage.removeItem('tc-akquise')});await p.reload();await p.click('#stuBtn');await p.click('[data-t=akq]');
+  await p.fill('#aName','Haus Wieder Test');await p.fill('#aOrt','Kiel');await p.fill('#aTel','0431 554433');await p.click('#aAdd');
+  await p.selectOption('#aList [data-i="0"] [data-k=status]','Kein Interesse (nicht mehr kontaktieren)');
+  await p.click('#aSp summary');await p.locator('[data-unb]').first().click();
+  const st=await p.inputValue('#aList [data-i="0"] [data-k=status]');
+  await p.locator('#aList [data-i="0"] [data-a=del]').click();await p.waitForTimeout(100);
+  ok(w+'px: Sperre aufgehoben, Eintrag gelöscht -> keine neue Sperre ('+st+', '+(await p.evaluate(()=>localStorage.getItem('tc-akq-sperre')))+')',st==='Neu'&&(await p.evaluate(()=>JSON.parse(localStorage.getItem('tc-akq-sperre')||'[]').length))===0)}
+ await p.evaluate(()=>{localStorage.removeItem('tc-akquise');localStorage.removeItem('tc-akq-sperre')});await p.reload();await p.click('#stuBtn');await p.click('[data-t=akq]')}
  await p.fill('#aName','');await p.fill('#aTel','');await p.fill('#aMail','');await p.fill('#aUrl','');await p.fill('#aOrt','')
  // (Sperrliste wurde oben geleert, weiter mit frischem Zustand)
  await p.fill('#aName','Andere Firma');await p.click('#aAdd');
