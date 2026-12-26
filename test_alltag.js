@@ -1,0 +1,22 @@
+// Alltagswünsche im Prompt: Telefon, Öffnungszeiten, Preis (Bewertung 24 Nr.7). Prüft nur das lokale Regelwerk, nicht die KI.
+const {chromium}=require('playwright');const path=require('path');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1200,height:900}});
+const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.goto('file://'+path.join(__dirname,'index.html'));const r=[],ok=(n,c)=>r.push((c?'OK     ':'FEHLER ')+n);
+const html=await p.evaluate(()=>{TC.load(katDoc(TC_KAT.find(s=>s.id==='friseur'),'klassisch'));return TC.exportHtml()});
+const ctx=await b.newContext({viewport:{width:1200,height:900}});await ctx.route('http://tc.test/**',r=>r.fulfill({contentType:'text/html; charset=utf-8',body:html}));
+const q=await ctx.newPage();q.on('pageerror',e=>errs.push(e.message));await q.goto('http://tc.test/#admin');
+await q.fill('#pin','1234');await q.click('#pinGo');await q.click('[data-tab=prompt]');
+const run=async t=>{await q.fill('#prT',t);await q.click('[data-act=prPrev]');return (await q.locator('#prOut').innerText()).replace(/\s+/g,' ')};
+const doc=async()=>q.evaluate(()=>{const k=Object.keys(localStorage).find(k=>/-doc$/.test(k));return k?JSON.parse(localStorage.getItem(k)):null});
+let o=await run('Die Telefonnummer ist jetzt 0431 987654');ok('Telefon erkannt: '+o.slice(-70),/Telefonnummer geändert auf 0431 987654/.test(o));await q.click('#prDo');await q.waitForTimeout(150);await q.click('[data-tab=prompt]');
+o=await run('Öffnungszeiten auf Mo-Fr 8-17 Uhr, Sa 9-12 Uhr');ok('Öffnungszeiten erkannt: '+o.slice(-90),/Öffnungszeiten geändert: Mo-Fr 8-17 Uhr, Sa 9-12 Uhr/.test(o));await q.click('#prDo');await q.waitForTimeout(150);await q.click('[data-tab=prompt]');
+o=await run('Der Preis für Balayage ist jetzt 180 Euro');ok('Preis erkannt: '+o.slice(-80),/Preis „Balayage“ geändert auf 180 €/.test(o));await q.click('#prDo');await q.waitForTimeout(150);
+await q.goto('http://tc.test/');await q.waitForTimeout(300);
+const txt=await q.evaluate(()=>document.querySelector('.page').innerText);
+ok('Seite zeigt Telefon, Zeiten, Preis',/0431 987654/.test(txt)&&/8–17 Uhr|8-17 Uhr/.test(txt)&&/ab 180 €/.test(txt)&&!/ab 165 €/.test(txt)&&/ab 42 €/.test(txt));
+await q.goto('http://tc.test/#admin');await q.click('[data-tab=prompt]');
+o=await run('Öffnungszeiten auf nichts');ok('Unlesbare Öffnungszeiten werden abgelehnt',/bitte Tage und Uhrzeiten|nicht lesen/.test(o));
+o=await run('Der Preis für Zaubertrank ist jetzt 5 Euro');ok('Unbekannter Preis wird gemeldet',/nicht gefunden/.test(o));
+ok('keine JS-Fehler '+errs.join('|'),errs.length===0);
+console.log(r.join('\n'));await b.close()})();
