@@ -138,5 +138,11 @@ for(const w of [1200,390]){
  const st=await p.evaluate(()=>({marke:doc.blocks.find(b=>b.type==='nav').props.marke,akzent:doc.akzent,blocks:doc.blocks}));
  const okk=await p.evaluate((src)=>eval('('+src+')')(doc),pruef.toString());
  ok('N5 (34): „'+satz+'“ wird nicht Firmenname ('+st.marke+'), '+label,st.marke!==satz&&okk);await p.close()}}
+// Bewertung 35 N4: „Ja & Wort“ ist ein Name, Farb- und Preissätze sind keine Namen
+{for(const [satz,erw] of [['Ja & Wort',true],['lieber alles in dunkelblau',false],['Fußleisten kosten 12 Euro',false]]){
+ const p=await b.newPage({viewport:{width:1200,height:850}});p.on('pageerror',e=>errs.push(e.message));await p.goto('file://'+__dirname+'/index.html');await p.click('#cBtn');
+ for(const tx of ['Ich bin Friseur',satz]){await p.fill('#cIn',tx);await p.click('#cSend');await p.waitForTimeout(350)}
+ const mk=await p.evaluate(()=>doc.blocks.find(b=>b.type==='nav').props.marke);
+ ok('N4 (35): „'+satz+'“ '+(erw?'wird als Firmenname übernommen':'wird kein Firmenname')+' ('+mk+')',erw?mk===satz:mk!==satz);await p.close()}}
 ok('keine JS-Fehler '+errs.join('|'),!errs.length);
 r.forEach(x=>console.log(x));console.log(r.some(x=>x.startsWith('FEHLER'))?'FEHLER gesamt':'GESAMT OK');await b.close()})();
