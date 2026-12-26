@@ -59,4 +59,19 @@ await form('Dora');const l=await ids();ok('K1: nach Löschen keine doppelte Numm
 {const e=await b.newContext({viewport:{width:1300,height:900}});const w=await e.newPage();w.on('pageerror',x=>errs.push(x.message));await w.goto('file://'+path.join(__dirname,'index.html'));await w.evaluate(()=>TC.load(katDoc(TC_KAT.find(s=>s.id==='friseur'),'klassisch')));
  await w.click('[data-mt=kadm]');await w.waitForTimeout(800);const fr=w.frameLocator('#kfr');if(await fr.locator('#pin').count()){await fr.locator('#pin').fill('1234');await fr.locator('#pinGo').click()}await fr.locator('[data-act=site]').click();await w.waitForTimeout(500);
  ok('S2: Zur Website springt zum Editor-Tab (Panel zu, kein zweiter Editor)',await w.evaluate(()=>document.querySelector('#kadm').hidden&&document.querySelector('#mainTabs [data-mt=web]').getAttribute('aria-selected')==='true'));await e.close()}
+// N2 Tagessperre ganztägig (auch Zeiten mit !), N5 Termindauer
+{const e=await b.newContext({viewport:{width:1300,height:900}});const w=await e.newPage();w.on('pageerror',x=>errs.push(x.message));
+ const html=await p.evaluate(()=>{TC.load(katDoc(TC_KAT.find(s=>s.id==='friseur'),'klassisch'));return TC.exportHtml()});await w.route('http://tc.test/**',x=>x.fulfill({contentType:'text/html; charset=utf-8',body:html}));
+ const day='2027-03-10';await w.goto('http://tc.test/#admin');if(await w.locator('#pin').count()){await w.fill('#pin','1234');await w.click('#pinGo')}await w.click('[data-tab=termine]');await w.fill('#tsperr [name=datum]',day);await w.click('#tsperr button');await w.waitForTimeout(300);
+ await w.goto('http://tc.test/');await w.waitForTimeout(300);await w.fill('form[data-fc=termin] [name=datum]',day).catch(()=>{});await w.evaluate(d=>{const i=document.querySelector('[name=datum]');i.value=d;i.dispatchEvent(new Event('change',{bubbles:true}))},day);await w.waitForTimeout(200);
+ const sl=await w.evaluate(()=>({n:document.querySelectorAll('.slot').length,off:document.querySelectorAll('.slot.off,.slot[disabled]').length,txt:(document.querySelector('.slots')||{}).textContent}));
+ ok('N2: gesperrter Tag hat keine buchbaren Zeiten '+JSON.stringify(sl),sl.n===sl.off);
+ // N5: lange Leistung blockiert Folgezeiten
+ const d2='2027-03-11';await w.evaluate(d=>{const i=document.querySelector('[name=datum]');i.value=d;i.dispatchEvent(new Event('change',{bubbles:true}))},d2);await w.waitForTimeout(200);
+ const sel=w.locator('form[data-fc=termin] [name=leistung]');const opts=await sel.locator('option').allTextContents();const bi=opts.findIndex(o=>/balayage|farbe|colora/i.test(o));
+ if(bi>=0){await sel.selectOption({index:bi});await w.waitForTimeout(150);const first=w.locator('.slot:not(.off)').first();const t0=await first.getAttribute('data-t');await first.click();
+  await w.fill('[name=name]','A').catch(()=>{});for(const [n,v] of [['name','Anna Test'],['email','a@b.de'],['tel','0123456']]){const l=w.locator('form[data-fc=termin] [name='+n+']');if(await l.count())await l.fill(v)}const cb=w.locator('form[data-fc=termin] input[name=dsgvo]');if(await cb.count())await cb.check();await w.click('form[data-fc=termin] button[type=submit]');await w.waitForTimeout(300);
+  const left=await w.evaluate(t=>{const m=z=>+z.slice(0,2)*60+ +z.slice(3);return [...document.querySelectorAll('.slot')].filter(s=>{const d=m(s.dataset.t)-m(t);return d>=0&&d<120&&!s.disabled}).length},t0);
+  ok('N5: nach langer Leistung sind Zeiten innerhalb der Dauer nicht buchbar (frei: '+left+')',left===0)}else ok('N5: keine lange Leistung gefunden (Test nicht aussagekräftig)',false);
+ await e.close()}
 ok('keine JS-Fehler '+errs.join('|'),!errs.length);console.log(r.join('\n'));await b.close()})();
