@@ -29,5 +29,11 @@ ok('N1: nach „10–16 Uhr“ keine Termine ab 16 Uhr ('+te.zeiten+')',te.zeite
 await q.evaluate(()=>{localStorage.clear()});await q.goto('http://tc.test/?r2#admin');await q.reload();if(await q.locator('#pin').count()){await q.fill('#pin','1234');await q.click('#pinGo')}await q.click('[data-tab=prompt]');
 o=await run('Schnitt lang mit Föhnen kostet 60 Euro');await q.click('#prDo');await q.waitForTimeout(150);d=await doc();te=d.blocks.find(x=>x.type==='termin').props.leistungen;
 ok('N2: „Schnitt lang“ geändert, „Schnitt kurz“ unverändert ('+te.split(';').slice(0,2).join(' / ')+')',/Schnitt lang mit Föhnen\|60\|60/.test(te)&&/Schnitt kurz mit Föhnen\|45\|42/.test(te));
+// N5: Preis im Sortiment (Katalog) per Prompt
+{await q.evaluate(()=>{localStorage.clear()});const bh=await p.evaluate(()=>{TC.load(katDoc(TC_KAT.find(s=>s.id==='baeckerei'),'klassisch'));return TC.exportHtml()});await ctx.unroute('http://tc.test/**');await ctx.route('http://tc.test/**',r=>r.fulfill({contentType:'text/html; charset=utf-8',body:bh}));await q.goto('http://tc.test/?b#admin');await q.reload();if(await q.locator('#pin').count()){await q.fill('#pin','1234');await q.click('#pinGo')}await q.click('[data-tab=prompt]');
+ const it=await q.evaluate(()=>{const k=Object.keys(localStorage).find(k=>/-doc$/.test(k));return null});
+ const nm=await p.evaluate(()=>TC.doc.blocks.find(x=>x.type==='katalog').props.items.split(';')[3].split('|')[0]);
+ o=await run('Setze den Preis vom '+nm+' auf 9,90 €');await q.click('#prDo');await q.waitForTimeout(150);const d2=await doc();const its=d2.blocks.find(x=>x.type==='katalog').props.items.split(';');
+ ok('N5: Sortimentspreis geändert ('+nm+': '+its[3]+'), Nachbar unverändert',/\|9,90(\||$)/.test(its[3])&&!/\|9,90(\||$)/.test(its[2])&&/geändert auf 9,9/.test(o))}
 ok('keine JS-Fehler '+errs.join('|'),errs.length===0);
 console.log(r.join('\n'));await b.close()})();
