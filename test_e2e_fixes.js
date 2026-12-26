@@ -193,9 +193,9 @@ await form('Dora');const l=await ids();ok('K1: nach Löschen keine doppelte Numm
  ok('D9: Buchung folgt dem umbenannten Kurs ('+nm+' → '+after+')',idx>=0&&after==='Umbenannter Kurs');await e.close()}
 // D21/D22 Mietwagen: Obergrenze und Einzahl
 {const e=await b.newContext({viewport:{width:1300,height:900}});const w=await e.newPage();w.on('pageerror',x=>errs.push(x.message));const html=await p.evaluate(()=>{TC.load(katDoc(TC_KAT.find(s=>s.id==='mietwagen'),'klassisch'));return TC.exportHtml()});await e.route('http://tc.test/**',x=>x.fulfill({contentType:'text/html; charset=utf-8',body:html}));await w.goto('http://tc.test/');await w.waitForTimeout(300);
- const f=w.locator('form[data-fc=buchung]');const day=n=>new Date(Date.now()+n*864e5).toISOString().slice(0,10);
+ const f=w.locator('form[data-fc=buchung]');const day=n=>{let x=new Date(Date.now()+n*864e5);while(x.getDay()!==2)x=new Date(x.getTime()+864e5);return x.toISOString().slice(0,10)};const dayp=(n,k)=>{const x=new Date(day(n)+'T12:00:00');return new Date(x.getTime()+k*864e5).toISOString().slice(0,10)};
  const fill=async(von,bis)=>{await f.locator('[name=name]').fill('Anna Test');await f.locator('[name=email]').fill('a@b.de');await f.locator('[name=auto]').selectOption({index:1});await f.locator('[name=von]').fill(von);await f.locator('[name=bis]').fill(bis);const c=f.locator('input[name=dsgvo]');await c.check();await f.locator('button[type=submit]').click();await w.waitForTimeout(300);return (await f.locator('.fmsg').innerText())};
- const lang=await fill(day(10),day(10+26305));const kurz=await fill(day(20),day(21));
+ const lang=await fill(day(10),dayp(10,26305));const kurz=await fill(day(20),dayp(20,1));
  ok('D21/D22: 26305 Tage abgelehnt ('+lang.slice(0,40)+'), „1 Tag“ in Bestätigung ('+kurz.slice(0,60)+')',/90 Tage/.test(lang)&&/ 1 Tag,/.test(kurz)&&!/1 Tage/.test(kurz));await e.close()}
 // D11 Doppelklick, D16 gleicher Name
 {const e=await b.newContext({viewport:{width:1100,height:900}});const w=await e.newPage();w.on('pageerror',x=>errs.push(x.message));const html=await p.evaluate(()=>{TC.load(katDoc(TC_KAT.find(s=>s.id==='elektriker'),'klassisch'));return TC.exportHtml()});await e.route('http://tc.test/**',x=>x.fulfill({contentType:'text/html; charset=utf-8',body:html}));await w.goto('http://tc.test/');await w.waitForTimeout(300);
@@ -216,11 +216,11 @@ await form('Dora');const l=await ids();ok('K1: nach Löschen keine doppelte Numm
  ok('D7: Wiederherstellen bringt Standardfarbe zurück (rot '+pa1+' → '+pa2+', erwartet '+exp+')',pa1==='#b91c1c'&&pa2===exp);await e.close()}
 // D10 Rückgabezeit blockiert den Wagen bis dahin
 {const e=await b.newContext({viewport:{width:1300,height:900}});const w=await e.newPage();w.on('pageerror',x=>errs.push(x.message));const html=await p.evaluate(()=>{TC.load(katDoc(TC_KAT.find(s=>s.id==='mietwagen'),'klassisch'));return TC.exportHtml()});await e.route('http://tc.test/**',x=>x.fulfill({contentType:'text/html; charset=utf-8',body:html}));await w.goto('http://tc.test/');await w.waitForTimeout(300);
- const f=w.locator('form[data-fc=buchung]');const day=n=>new Date(Date.now()+n*864e5).toISOString().slice(0,10);
- const opts=await f.locator('[name=zeit] option').allInnerTexts();const early=opts[0].trim(),late=opts[opts.length-1].trim();
+ const f=w.locator('form[data-fc=buchung]');const day=n=>{let x=new Date(Date.now()+n*864e5);while(x.getDay()!==2)x=new Date(x.getTime()+864e5);return x.toISOString().slice(0,10)};const dayp=(n,k)=>{const x=new Date(day(n)+'T12:00:00');return new Date(x.getTime()+k*864e5).toISOString().slice(0,10)};
+ const opts=await f.locator('[name=zeit] option').allInnerTexts();const early=opts[0].trim(),late=opts.find(o=>/16:00/.test(o)).trim();
  const fill=async(von,bis,z1,z2,nm)=>{await f.locator('[name=name]').fill(nm);await f.locator('[name=email]').fill('a@b.de');await f.locator('[name=auto]').selectOption({index:1});await f.locator('[name=von]').fill(von);await f.locator('[name=bis]').fill(bis);await f.locator('[name=zeit]').selectOption({label:z1});await f.locator('[name=zeit2]').selectOption({label:z2});const c=f.locator('input[name=dsgvo]');if(await c.check(),true){}await f.locator('button[type=submit]').click();await w.waitForTimeout(3200);return (await f.locator('.fmsg').innerText())};
- const r1=await fill(day(30),day(32),early,late,'Erster');const r2=await fill(day(32),day(33),early,late,'Zweiter');
- await f.locator('[name=name]').fill('');const r3=await fill(day(32),day(33),late,late,'Dritter');
+ const r1=await fill(day(30),dayp(30,2),early,late,'Erster');const r2=await fill(dayp(30,2),dayp(30,3),early,late,'Zweiter');
+ await f.locator('[name=name]').fill('');const r3=await fill(dayp(30,2),dayp(30,3),late,late,'Dritter');
  ok('D10: Abholung vor der Rückgabe wird abgelehnt, nach der Rückgabe erlaubt ('+early+'/'+late+': '+r2.slice(0,28)+' | '+r3.slice(0,22)+')',/Danke/.test(r1)&&/nicht verfügbar/.test(r2)&&(/Danke/.test(r3)||late===early));await e.close()}
 // D6 Angebot: Löschen braucht Bestätigung, leerer Name wird abgelehnt
 {const e=await b.newContext({viewport:{width:1300,height:900}});const w=await e.newPage();w.on('pageerror',x=>errs.push(x.message));const html=await p.evaluate(()=>{TC.load(katDoc(TC_KAT.find(s=>s.id==='baeckerei'),'klassisch'));return TC.exportHtml()});await e.route('http://tc.test/**',x=>x.fulfill({contentType:'text/html; charset=utf-8',body:html}));await w.goto('http://tc.test/#admin');await w.waitForTimeout(300);

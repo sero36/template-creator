@@ -4,6 +4,7 @@ await p.goto('file://'+__dirname+'/index.html');
 const html=await p.evaluate(()=>{const sp=window.TC_KAT.find(k=>k.id==='online-shop-mode');TC.load(JSON.stringify(window.katDoc(sp,'klassisch')));return exportHtml()});
 await b.contexts()[0].route('http://tc.test/',r=>r.fulfill({contentType:'text/html',body:html}));const q=await b.contexts()[0].newPage({viewport:{width:390,height:844}});q.on('pageerror',e=>errs.push(e.message));await q.goto('http://tc.test/');
 const r=[],ok=(n,c)=>r.push((c?'OK     ':'FEHLER ')+n);
+ok('N5: Shop nennt MwSt., Versandkosten und Widerruf',await q.evaluate(()=>{const n=document.querySelector('.shopnote');return !!n&&/Mehrwertsteuer/.test(n.textContent)&&/Versandkosten/.test(n.textContent)&&/Widerruf/.test(n.textContent)}));
 ok('Größenwahl sichtbar',await q.locator('.item select').count()>0);
 await q.locator('.item select').first().selectOption('XL');await q.locator('.buy').first().click();
 ok('Warenkorb zeigt Größe',/Gr\. XL/.test(await q.locator('[data-fc=cart]').innerText()));
