@@ -18,5 +18,16 @@ ok('Seite zeigt Telefon, Zeiten, Preis',/0431 987654/.test(txt)&&/8–17 Uhr|8-1
 await q.goto('http://tc.test/#admin');await q.click('[data-tab=prompt]');
 o=await run('Öffnungszeiten auf nichts');ok('Unlesbare Öffnungszeiten werden abgelehnt',/bitte Tage und Uhrzeiten|nicht lesen/.test(o));
 o=await run('Der Preis für Zaubertrank ist jetzt 5 Euro');ok('Unbekannter Preis wird gemeldet',/nicht gefunden/.test(o));
+// Bewertung 25 N1/N2: Öffnungszeiten ergänzen statt ersetzen, Terminbuchung bleibt passend; Preis trifft die richtige Zeile
+await q.evaluate(()=>{localStorage.clear()});await q.goto('http://tc.test/?r0#admin');await q.reload();if(await q.locator('#pin').count()){await q.fill('#pin','1234');await q.click('#pinGo')}await q.click('[data-tab=prompt]');
+o=await run('Öffnungszeiten Sa 10-12 Uhr');await q.click('#prDo');await q.waitForTimeout(150);let d=await doc();let oe=d.blocks.find(x=>x.type==='oeffnung').props.zeiten,te=d.blocks.find(x=>x.type==='termin').props;
+ok('N1: nur Samstag geändert, andere Tage bleiben ('+oe+')',/Di–Fr\|9–18 Uhr/.test(oe)&&/Sa\|10-12 Uhr|Sa\|10–12 Uhr/.test(oe));
+ok('N1: Terminzeiten liegen in den Öffnungszeiten ('+te.zeiten+')',te.zeiten.split(',').every(x=>{const h=+x.split(':')[0];return h>=10&&h<12})&&/Sa/.test(te.tage));
+await q.evaluate(()=>{localStorage.clear()});await q.goto('http://tc.test/?r1#admin');await q.reload();if(await q.locator('#pin').count()){await q.fill('#pin','1234');await q.click('#pinGo')}await q.click('[data-tab=prompt]');
+o=await run('Öffnungszeiten auf Di-Fr 10-16 Uhr');await q.click('#prDo');await q.waitForTimeout(150);d=await doc();te=d.blocks.find(x=>x.type==='termin').props;
+ok('N1: nach „10–16 Uhr“ keine Termine ab 16 Uhr ('+te.zeiten+')',te.zeiten.split(',').every(x=>{const h=+x.split(':')[0];return h>=10&&h<16}));
+await q.evaluate(()=>{localStorage.clear()});await q.goto('http://tc.test/?r2#admin');await q.reload();if(await q.locator('#pin').count()){await q.fill('#pin','1234');await q.click('#pinGo')}await q.click('[data-tab=prompt]');
+o=await run('Schnitt lang mit Föhnen kostet 60 Euro');await q.click('#prDo');await q.waitForTimeout(150);d=await doc();te=d.blocks.find(x=>x.type==='termin').props.leistungen;
+ok('N2: „Schnitt lang“ geändert, „Schnitt kurz“ unverändert ('+te.split(';').slice(0,2).join(' / ')+')',/Schnitt lang mit Föhnen\|60\|60/.test(te)&&/Schnitt kurz mit Föhnen\|45\|42/.test(te));
 ok('keine JS-Fehler '+errs.join('|'),errs.length===0);
 console.log(r.join('\n'));await b.close()})();
