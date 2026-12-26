@@ -55,6 +55,8 @@ await form('Dora');const l=await ids();ok('K1: nach Löschen keine doppelte Numm
  const t2=await w.evaluate(()=>({h:document.querySelector('.hero h1').textContent,kat:(document.querySelector('[data-fc=katalog]')||{textContent:''}).textContent.slice(0,60)}));
  ok('S3/S4: neue Auslieferung (anderes Template, gleicher Firmenname) ersetzt Seite und Angebot '+JSON.stringify(t2),!/Kundentitel/.test(t2.h)&&t2.kat!==t1);
  await w.goto('http://tc.test/#admin');await w.waitForTimeout(300);
+ ok('N6: Admin warnt nach neuer Auslieferung',await w.evaluate(()=>/Neue Version der Seite eingespielt/.test(document.body.innerText)));
+ await w.click('[data-act=neuok]');await w.waitForTimeout(200);ok('N6: Hinweis lässt sich schließen',await w.evaluate(()=>!/Neue Version der Seite eingespielt/.test(document.body.innerText)));
  ok('S3: Admin zeigt die Reiter des neuen Templates (Termine statt Speisekarte)',await w.evaluate(()=>[...document.querySelectorAll('.tabs .tab')].map(t=>t.textContent).join('|')).then(t=>/Termine/.test(t)));await e.close()}
 {const e=await b.newContext({viewport:{width:1300,height:900}});const w=await e.newPage();w.on('pageerror',x=>errs.push(x.message));await w.goto('file://'+path.join(__dirname,'index.html'));await w.evaluate(()=>TC.load(katDoc(TC_KAT.find(s=>s.id==='friseur'),'klassisch')));
  await w.click('[data-mt=kadm]');await w.waitForTimeout(800);const fr=w.frameLocator('#kfr');if(await fr.locator('#pin').count()){await fr.locator('#pin').fill('1234');await fr.locator('#pinGo').click()}await fr.locator('[data-act=site]').click();await w.waitForTimeout(500);
@@ -88,4 +90,17 @@ await form('Dora');const l=await ids();ok('K1: nach Löschen keine doppelte Numm
  for(const [n,v] of [['name','Anna Test'],['email','a@b.de'],['adr','Weg 1, 12345 Ort']]){const l=w.locator('[data-fc=cart] [name='+n+']');if(await l.count())await l.fill(v)}
  const cb=w.locator('[data-fc=cart] input[type=checkbox]');if(await cb.count())await cb.check();await w.locator('[data-fc=cart] button[type=submit]').click();await w.waitForTimeout(1200);
  ok('N10: Bestätigung nach Bestellung im sichtbaren Bereich',await w.evaluate(()=>{const m=document.querySelector('[data-fc=cart] .fmsg.ok');if(!m)return false;const r=m.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight}));await e.close()}
+// N9 Foto-Hinweis, N8 Social-Ideen beim Wiederherstellen
+{const e=await b.newContext({viewport:{width:1300,height:900}});const w=await e.newPage();w.on('pageerror',x=>errs.push(x.message));
+ const html=await p.evaluate(()=>{TC.load(katDoc(TC_KAT.find(s=>s.id==='kfz-gutachter'),'klassisch'));return TC.exportHtml()});await w.route('http://tc.test/**',x=>x.fulfill({contentType:'text/html; charset=utf-8',body:html}));await w.goto('http://tc.test/');await w.waitForTimeout(300);
+ const f=w.locator('form[data-fc=anfrage]').first();for(const i of await f.locator('input:not([type=checkbox]):not([type=file]),textarea').all()){const t=await i.getAttribute('type'),nm=await i.getAttribute('name');try{await i.fill(/mail/i.test(nm||'')||t==='email'?'a@b.de':t==='date'?'2030-01-02':t==='time'?'10:00':t==='number'?'2':t==='tel'?'0123456':'Test')}catch(e){}}for(const s of await f.locator('select').all())try{await s.selectOption({index:1})}catch(e){}
+ const cb=f.locator('input[name=dsgvo]');if(await cb.count())await cb.check();
+ const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==','base64');
+ await f.locator('input[type=file]').first().setInputFiles([{name:'ok.png',mimeType:'image/png',buffer:png},{name:'kaputt.pdf',mimeType:'application/pdf',buffer:Buffer.from('%PDF-1.4')},{name:'x.heic',mimeType:'image/heic',buffer:Buffer.from('heic')}]);
+ await f.locator('button[type=submit]').click();await w.waitForTimeout(800);const m=await f.locator('.fmsg').innerText();
+ ok('N9: Hinweis bei nicht übernommenen Fotos: '+m.slice(0,160),/1 von 3 Fotos/.test(m));
+ await e.close()}
+{const e=await b.newContext({viewport:{width:1300,height:900}});const w=await e.newPage();await w.goto('file://'+path.join(__dirname,'index.html'));await w.evaluate(()=>{TC.load(katDoc(TC_KAT.find(s=>s.id==='friseur'),'klassisch'));TC.doc.marketing={ideen:['Idee A','Idee B'],tags:['Friseur']};TC.doc.name='MarketingTest'});
+ await w.fill('#kiIn','Ändere die Überschrift auf „M“');await w.keyboard.press('Enter');await w.waitForTimeout(1200);await w.reload();await w.waitForTimeout(400);await w.click('#restoreGo');await w.waitForTimeout(300);
+ ok('N8: Social-Ideen nach Wiederherstellen vorhanden',await w.evaluate(()=>!!(TC.doc.marketing&&TC.doc.marketing.ideen&&TC.doc.marketing.ideen.length===2)));await e.close()}
 ok('keine JS-Fehler '+errs.join('|'),!errs.length);console.log(r.join('\n'));await b.close()})();

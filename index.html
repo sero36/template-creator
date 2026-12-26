@@ -455,7 +455,7 @@ main{overflow:auto;padding:22px;display:flex;justify-content:center;align-items:
 <div id="msg"></div>
 <div id="tray" aria-label="Optionale Ergänzungen"></div>
 <div id="studio" role="dialog" aria-label="Studio-Konsole">
- <div class="bar"><span class="logo">◆ Studio</span><span class="tag">Prototyp</span><span class="tag" id="stand">Stand 27.12. 22:40</span><span class="sp"></span>
+ <div class="bar"><span class="logo">◆ Studio</span><span class="tag">Prototyp</span><span class="tag" id="stand">Stand 27.12. 23:20</span><span class="sp"></span>
   <div class="seg"><button class="btn on" data-t="neu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span>Neue Seite</span></button><button class="btn" data-t="vorl"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.6-2-.4-1 .2-2 1.4-2H17a4 4 0 0 0 4-4c0-5-4-10-9-10z"/><path d="M7.5 11h.01M10 7.5h.01M15 8h.01"/></svg><span>Vorlagen</span></button><button class="btn" data-t="kunden"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.5"/><path d="M3 20a6 6 0 0 1 12 0M16 5.2a3.5 3.5 0 0 1 0 6.6M18 14.5a6 6 0 0 1 3 5.5"/></svg><span>Kunden</span></button><button class="btn" data-t="fn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h3v2.5a1.5 1.5 0 1 0 3 0V4h3a1 1 0 0 1 1 1v4h-2.5a1.5 1.5 0 1 0 0 3H20v5a1 1 0 0 1-1 1h-4v-2.5a1.5 1.5 0 1 0-3 0V19H8a1 1 0 0 1-1-1v-4H4.5a1.5 1.5 0 1 1 0-3H7V5a1 1 0 0 1 1-1z"/></svg><span>Funktionen &amp; Updates</span></button></div>
   <span class="sp"></span><button class="btn" id="stuClose"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Zum Editor</span></button></div>
  <div class="body" id="stuBody"></div></div>
@@ -1075,7 +1075,7 @@ function runtime(){
  st.anfragen=st.anfragen||[];st.bestellungen=st.bestellungen||[];st.termine=st.termine||[];
  const save=()=>{try{localStorage.setItem(K,JSON.stringify(st));return true}catch(e){return false}};save();
  try{const raw=JSON.stringify([cfg.doc,cfg.autos]);let h=5381;for(let i=0;i<raw.length;i++)h=((h<<5)+h+raw.charCodeAt(i))>>>0;const ver=String(h),old=localStorage.getItem(K+'-ver');
-  if(old!==null&&old!==ver){localStorage.removeItem(K+'-doc');localStorage.removeItem(K+'-hist');{const oa=st.autos||[],na=JSON.parse(JSON.stringify(cfg.autos||[])),ids=new Set(na.map(x=>x.id)),mp={};let k=0;oa.forEach(o=>{const m=na.find(x=>x.name===o.name);if(m)mp[o.id]=m.id;else{let nid=o.id;if(ids.has(nid))nid='x'+Date.now().toString(36)+(k++);ids.add(nid);mp[o.id]=nid;na.push({...o,id:nid})}});(st.buchungen||[]).forEach(b=>{if(mp[b.auto])b.auto=mp[b.auto]});st.autos=na}delete st.katalog;localStorage.setItem(K,JSON.stringify(st))}
+  if(old!==null&&old!==ver){localStorage.removeItem(K+'-doc');localStorage.removeItem(K+'-hist');{const oa=st.autos||[],na=JSON.parse(JSON.stringify(cfg.autos||[])),ids=new Set(na.map(x=>x.id)),mp={};let k=0;oa.forEach(o=>{const m=na.find(x=>x.name===o.name);if(m)mp[o.id]=m.id;else{let nid=o.id;if(ids.has(nid))nid='x'+Date.now().toString(36)+(k++);ids.add(nid);mp[o.id]=nid;na.push({...o,id:nid})}});(st.buchungen||[]).forEach(b=>{if(mp[b.auto])b.auto=mp[b.auto]});st.autos=na}delete st.katalog;st.neu=Date.now();localStorage.setItem(K,JSON.stringify(st))}
   if(old!==ver)localStorage.setItem(K+'-ver',ver)}catch(e){}
  const EMAIL=/^[^@\s]+@[^@\s]+\.[^@\s]+$/;
  const nid=(p,b,l)=>p+(l.reduce((m,x)=>{const n=parseInt(String(x.id).slice(1),10);return n>m?n:m},b-1)+1);
@@ -1143,14 +1143,14 @@ function runtime(){
  }
  function wireForms(){
   QA('form[data-fc=anfrage]',page).forEach(f=>{const msg=Q('.fmsg',f),err=t=>{msg.className='fmsg full err';msg.textContent=t};
-   f.addEventListener('submit',async ev=>{ev.preventDefault();const out=[],fotos=[];
+   f.addEventListener('submit',async ev=>{ev.preventDefault();const out=[],fotos=[];let gewaehlt=0;
     for(const el of QA('[data-l]',f)){const t=el.dataset.t,l=el.dataset.l;
-     if(t==='datei'){for(const file of [...el.files].slice(0,4)){const u=await new Promise(res=>readImg(file,1000,x=>res(x)));if(u)fotos.push(u)}continue}
+     if(t==='datei'){gewaehlt+=el.files.length;for(const file of [...el.files].slice(0,4)){const u=await new Promise(res=>readImg(file,1000,x=>res(x)));if(u)fotos.push(u)}continue}
      const v=el.value.trim();if(el.dataset.req&&!v)return err(`Bitte „${l}“ ausfüllen.`);if(t==='email'&&v&&!EMAIL.test(v))return err('Bitte eine gültige E-Mail-Adresse angeben.');out.push([l,v])}
     if(!Q('[name=dsgvo]',f).checked)return err('Bitte den Datenschutzhinweisen zustimmen.');
     const a={id:nid('A',3001,st.anfragen),typ:f.dataset.typ,felder:out,fotos,status:'offen',erstellt:Date.now()};
     st.anfragen.push(a);if(!save()){st.anfragen.pop();return err('Speicher voll – bitte weniger oder kleinere Fotos senden.')}
-    f.reset();msg.className='fmsg full ok';msg.textContent=`Danke! Ihre Anfrage ${a.id} ist eingegangen. Wir melden uns bei Ihnen.`})});
+    f.reset();const fehl=gewaehlt-fotos.length;msg.className='fmsg full ok';msg.textContent=`Danke! Ihre Anfrage ${a.id} ist eingegangen. Wir melden uns bei Ihnen.`+(fehl>0?` Achtung: ${fotos.length} von ${gewaehlt} Fotos wurden übernommen. ${fehl>1?'Die übrigen konnten':'Das andere konnte'} nicht angehängt werden (nur JPG, PNG oder WebP, höchstens 4 Bilder je Anfrage). Bitte schicken Sie ${fehl>1?'sie':'es'} per E-Mail nach.`:'')})});
 
   QA('form[data-fc=termin]',page).forEach(f=>{
    const msg=Q('.fmsg',f),sl=Q('.slots',f),Ls=P(f.dataset.leist),TA=f.dataset.zeiten.split(',').map(x=>x.trim()).filter(Boolean),D=f.dataset.tage.split(',').map(x=>x.trim()),WD=['So','Mo','Di','Mi','Do','Fr','Sa'],dEl=Q('[name=datum]',f),lEl=Q('[name=leistung]',f),sched=()=>{const l=Ls[+(lEl&&lEl.value)],t=l&&l[3];if(!t)return null;const m={};String(t).split(',').forEach(x=>{const k=x.trim().match(/^(Mo|Di|Mi|Do|Fr|Sa|So)\s+(\d\d:\d\d)$/);if(k)(m[k[1]]=m[k[1]]||[]).push(k[2])});return Object.keys(m).length?m:null},Tf=d=>{const w=d?WD[new Date(d+'T12:00:00').getDay()]:'';const sc=sched();if(sc)return sc[w]||[];return TA.filter(t=>!t.endsWith('!')||(w!=='Sa'&&w!=='So')).map(t=>t.replace('!',''))};dEl.min=heute;let pick='';
@@ -1341,7 +1341,7 @@ function runtime(){
   if(SS.get(K+'-a')!=='1')return login();
   adm.className='page '+doc.theme+' admin';adm.style.cssText=doc.akzent?'--pa:'+doc.akzent[0]+';--pb:'+doc.akzent[1]:'';
   if(!TABS().some(t=>t[0]===tab))tab=TABS()[0][0];
-  adm.innerHTML=`<div class="ahead"><b style="font-size:20px">${esc(cfg.name)} · Admin</b><span><a href="#" data-act="site">Zur Website</a><button class="mini" data-act="out">Abmelden</button></span></div><div class="tabs">${TABS().map(([k,n])=>`<button class="tab ${k===tab?'on':''}" data-tab="${k}">${n}</button>`).join('')}</div>${{buchungen:tabBuch,flotte:tabFlotte,angebot:tabAngebot,anfragen:tabAnfragen,termine:tabTermine,bestellungen:tabBest,website:tabWeb,verlauf:tabVerl,social:tabSocial,prompt:tabPrompt}[tab]()}<p class="fmsg ${msg.ok?'ok':'err'}" id="amsg" role="status">${esc(msg.t)}</p>`;if(tab==='social')socDraw();
+  adm.innerHTML=`<div class="ahead"><b style="font-size:20px">${esc(cfg.name)} · Admin</b><span><a href="#" data-act="site">Zur Website</a><button class="mini" data-act="out">Abmelden</button></span></div>${st.neu?'<p class="fmsg err" role="status" style="margin:10px 0">Neue Version der Seite eingespielt ('+fmt(st.neu)+'): Seiteninhalt, Angebot und Preise wurden ersetzt, eigene Änderungen daran sind weg. Anfragen, Termine, Buchungen und Bestellungen sind erhalten. <button class="mini" data-act="neuok">Verstanden</button></p>':''}<div class="tabs">${TABS().map(([k,n])=>`<button class="tab ${k===tab?'on':''}" data-tab="${k}">${n}</button>`).join('')}</div>${{buchungen:tabBuch,flotte:tabFlotte,angebot:tabAngebot,anfragen:tabAnfragen,termine:tabTermine,bestellungen:tabBest,website:tabWeb,verlauf:tabVerl,social:tabSocial,prompt:tabPrompt}[tab]()}<p class="fmsg ${msg.ok?'ok':'err'}" id="amsg" role="status">${esc(msg.t)}</p>`;if(tab==='social')socDraw();
   if(tab==='website')Q('[data-theme]',adm).value=draft.theme;
  }
  adm.addEventListener('input',e=>{const t=e.target,eb=t.closest('.eb');if(t.dataset.f&&eb&&draft)draft.blocks[+eb.dataset.i].props[t.dataset.f]=t.value;if(t.hasAttribute('data-theme')&&draft)draft.theme=t.value});
@@ -1382,6 +1382,7 @@ function runtime(){
   else if(a==='qdone'||a==='qdel'){const x=st.anfragen.findIndex(q=>q.id===tr.dataset.aid);if(x>=0){if(a==='qdel')st.anfragen.splice(x,1);else st.anfragen[x].status='erledigt';save()}admin()}
   else if(a==='oship'||a==='ocancel'){const o=st.bestellungen.find(q=>q.id===tr.dataset.oid);if(o){o.status=a==='oship'?'versendet':'storniert';save()}admin()}
   else if(a==='out'){SS.del(K+'-a');admin()}
+  else if(a==='neuok'){delete st.neu;save();admin()}
   else if(a==='site'){e.preventDefault();if(window.name==='tc-admin'&&window.parent!==window)window.parent.postMessage('tc-site','*');else location.hash=''}
  });
  function route(){const on=location.hash==='#admin'||window.name==='tc-admin';if(on){try{localStorage.setItem('tc-owner','1')}catch(e){}}adm.hidden=!on;fr.style.display=on?'none':'';if(on)admin()}
@@ -1524,7 +1525,7 @@ draw();
 (()=>{let a=null;try{a=JSON.parse(localStorage.getItem(AUTOKEY))}catch(e){}if(!a||!a.doc||!Array.isArray(a.doc.blocks)||!a.doc.blocks.length||doc.blocks.length)return;
  const bar=document.createElement('div');bar.id='restore';bar.setAttribute('role','status');bar.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:50;background:var(--card,#1a1d26);color:var(--text,#fff);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 14px;display:flex;gap:10px;align-items:center;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.35)';
  bar.innerHTML='<span>Letzter Entwurf „'+String(a.doc.name||'Seite').replace(/[<>&"]/g,'')+'“ ('+new Date(a.t).toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'})+') gefunden.</span><button class="btn" id="restoreGo">Wiederherstellen</button><button class="btn" id="restoreNo" aria-label="Schließen">✕</button>';
- document.body.appendChild(bar);document.getElementById('restoreGo').onclick=()=>{try{loadJson(JSON.stringify({name:a.doc.name,theme:a.doc.theme,variante:a.doc.variante,akzent:a.doc.akzent,blocks:a.doc.blocks.map(b=>({type:b.type,props:b.props}))}))}catch(e){say('Wiederherstellen nicht möglich')}bar.remove()};document.getElementById('restoreNo').onclick=()=>{try{localStorage.removeItem(AUTOKEY)}catch(e){}bar.remove()}})();
+ document.body.appendChild(bar);document.getElementById('restoreGo').onclick=()=>{try{loadJson(JSON.stringify({name:a.doc.name,theme:a.doc.theme,variante:a.doc.variante,akzent:a.doc.akzent,marketing:a.doc.marketing,blocks:a.doc.blocks.map(b=>({type:b.type,props:b.props}))}))}catch(e){say('Wiederherstellen nicht möglich')}bar.remove()};document.getElementById('restoreNo').onclick=()=>{try{localStorage.removeItem(AUTOKEY)}catch(e){}bar.remove()}})();
 </script>
 </body>
 </html>
