@@ -79,8 +79,9 @@
   "quelle": "Pexels",
   "lizenz": "Pexels-Lizenz",
   "urheber": "Jim McLain",
-  "geprueft": true,
-  "beschreibung": "Dachdecker auf einem Ziegeldach mit gestapelten Dachziegeln, Personen klein und nicht erkennbar"
+  "geprueft": false,
+  "beschreibung": "Dachdecker auf einem Ziegeldach mit gestapelten Dachziegeln, Personen klein und nicht erkennbar",
+  "hinweis": "Von Claude gesichtet: nicht deutscher Kontext bzw. fremdsprachiger Text, daher nicht verwendet"
  },
  "elektriker": {
   "url": "https://images.pexels.com/photos/14319099/pexels-photo-14319099.jpeg?auto=compress&cs=tinysrgb&w=1400",
@@ -107,9 +108,9 @@
   "quelle": "Pexels",
   "lizenz": "Pexels-Lizenz",
   "urheber": "Tim Samuel",
-  "geprueft": true,
+  "geprueft": false,
   "beschreibung": "Gelbes Taxi in einer Stadtstraße bei Nacht (New York)",
-  "hinweis": "US-Taxi (New York), nicht deutsches Taxi; Kennzeichen klein sichtbar"
+  "hinweis": "Von Claude gesichtet: nicht deutscher Kontext bzw. fremdsprachiger Text, daher nicht verwendet"
  },
  "fahrschule": {
   "url": "https://images.pexels.com/photos/37112146/pexels-photo-37112146.jpeg?auto=compress&cs=tinysrgb&w=1400",
@@ -117,9 +118,9 @@
   "quelle": "Pexels",
   "lizenz": "Pexels-Lizenz",
   "urheber": "SHOX ART",
-  "geprueft": true,
+  "geprueft": false,
   "beschreibung": "Fahrschulautos mit blauen L-Schildern auf dem Dach (Polen)",
-  "hinweis": "L-Schild ist das polnische, nicht das deutsche Fahrschulschild; Fahrzeugmarke klein im Hintergrund"
+  "hinweis": "Von Claude gesichtet: nicht deutscher Kontext bzw. fremdsprachiger Text, daher nicht verwendet"
  },
  "fitnessstudio": {
   "url": "https://images.pexels.com/photos/40371837/pexels-photo-40371837.jpeg?auto=compress&cs=tinysrgb&w=1400",
@@ -406,9 +407,9 @@
   "quelle": "Pexels",
   "lizenz": "Pexels-Lizenz",
   "urheber": "Nataliya Vaitkevich",
-  "geprueft": true,
+  "geprueft": false,
   "beschreibung": "Steuerformulare, Taschenrechner und Stift auf Marmortisch von oben, keine Personen",
-  "hinweis": "US-Formulare (1040) und englischer Schriftzug TAXES"
+  "hinweis": "Von Claude gesichtet: nicht deutscher Kontext bzw. fremdsprachiger Text, daher nicht verwendet"
  },
  "tierarzt": {
   "url": "https://images.pexels.com/photos/6816861/pexels-photo-6816861.jpeg?auto=compress&cs=tinysrgb&w=1400",
@@ -436,9 +437,9 @@
   "quelle": "Pexels",
   "lizenz": "Pexels-Lizenz",
   "urheber": "Monstera Production",
-  "geprueft": true,
+  "geprueft": false,
   "beschreibung": "Papier-Illustration eines Regenschirms mit Schild Insurance auf blauem Grund",
-  "hinweis": "Illustration statt Foto, englischer Schriftzug"
+  "hinweis": "Von Claude gesichtet: nicht deutscher Kontext bzw. fremdsprachiger Text, daher nicht verwendet"
  },
  "webagentur": {
   "url": "https://images.pexels.com/photos/34212988/pexels-photo-34212988.jpeg?auto=compress&cs=tinysrgb&w=1400",

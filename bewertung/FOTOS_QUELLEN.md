@@ -66,3 +66,6 @@ Die Bilder werden per Hotlink von images.pexels.com eingebunden und nicht im Rep
 - Nicht deutsch: fahrdienst-taxi (New-Yorker Taxis), fahrschule (polnisches L-Schild), mietwagen und steuerberater (US-Kontext), umzug-transport (Portugal), versicherungsmakler (englischer Schriftzug).
 - Technik: Pexels-Fotos, die urspruenglich PNG sind, liefern ueber das .jpeg-URL-Muster text/plain und sind nicht verwendbar (zwei Kandidaten verworfen). Die URL nutzt `auto=compress&cs=tinysrgb&w=1400`.
 - Pixabay und Unsplash wurden nicht benoetigt.
+
+## Sichtung durch Claude (26.12.)
+Alle 50 Bilder angesehen. Nicht verwendet (nicht deutscher Kontext / fremdsprachiger Text, dort bleibt die Zeichnung): dachdecker (Palme), fahrdienst-taxi (New Yorker Taxi), fahrschule (fremdes L-Schild), steuerberater (US-Formular „TAXES“), versicherungsmakler (englische Illustration). Übrige 45 ohne auffällige Marken sichtbar; Gesichter nur teilweise (Tierarzt, Nachhilfe, Psychotherapie).
