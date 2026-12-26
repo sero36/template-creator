@@ -49,7 +49,14 @@ for(const w of [1300,390]){
   const r1=await sp({n:'Café Blau',o:'Kiel'});ok(w+'px: gleicher Name am gleichen Ort bleibt gesperrt',r1);
   await p.click('#aSp summary');ok(w+'px: Sperrliste ist einsehbar ('+(await p.locator('[data-unb]').count())+' Einträge)',(await p.locator('[data-unb]').count())===3);
   await p.locator('[data-unb]').nth(1).click();ok(w+'px: Sperre lässt sich aufheben',(await p.locator('[data-unb]').count())===2&&!(await sp({n:'Café Blau',o:'Kiel'})));
-  // Bewertung 33 N8: nach „Sperre aufheben“ darf „Löschen“ die Sperre nicht neu anlegen
+  // Bewertung 34 N8: gleicher Name in anderer Stadt und ähnlich klingende Namen sind keine Fehlalarme
+ {await p.evaluate(()=>{localStorage.setItem('tc-akq-sperre',JSON.stringify([{n:'baeckereischmidt',t:'',m:'',h:'',o:'hamburg',nm:'Bäckerei Schmidt'},{n:'autohausnord',t:'',m:'',h:'',o:'kiel',nm:'Autohaus Nord'},{n:'cafesonne',t:'',m:'',h:'',o:'berlin',nm:'Café Sonne'}]));localStorage.removeItem('tc-akquise')});await p.reload();await p.click('#stuBtn');await p.click('[data-t=akq]');
+  const sp3=async f=>{await p.fill('#aName',f.n);await p.fill('#aTel','');await p.fill('#aMail','');await p.fill('#aUrl','');await p.fill('#aOrt',f.o);await p.click('#aAdd');return /gesperrt/.test(await p.textContent('#aMsg'))};
+  const fa=[await sp3({n:'Bäckerei Schmidt',o:'Kiel'}),await sp3({n:'Autohaus Nordsee',o:'Kiel'}),await sp3({n:'Café Sonnenschein',o:'Berlin'})];
+  const echt=[await sp3({n:'Bäckerei Schmidt',o:'Hamburg'}),await sp3({n:'Autohaus Nord GmbH',o:'Kiel'})];
+  ok(w+'px: Fremde Firmen nicht gesperrt (anderer Ort, Namensähnlichkeit): '+fa.join(',')+'; echte Treffer bleiben gesperrt: '+echt.join(','),!fa.some(Boolean)&&echt.every(Boolean));
+  await p.evaluate(()=>{localStorage.removeItem('tc-akquise');localStorage.removeItem('tc-akq-sperre')});await p.reload();await p.click('#stuBtn');await p.click('[data-t=akq]')}
+ // Bewertung 33 N8: nach „Sperre aufheben“ darf „Löschen“ die Sperre nicht neu anlegen
  {await p.evaluate(()=>{localStorage.removeItem('tc-akq-sperre');localStorage.removeItem('tc-akquise')});await p.reload();await p.click('#stuBtn');await p.click('[data-t=akq]');
   await p.fill('#aName','Haus Wieder Test');await p.fill('#aOrt','Kiel');await p.fill('#aTel','0431 554433');await p.click('#aAdd');
   await p.selectOption('#aList [data-i="0"] [data-k=status]','Kein Interesse (nicht mehr kontaktieren)');
