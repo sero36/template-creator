@@ -229,4 +229,14 @@ await form('Dora');const l=await ids();ok('K1: nach Löschen keine doppelte Numm
  const nm=w.locator('input[data-kf=name]').first();const old=await nm.inputValue();await nm.fill('');await nm.dispatchEvent('change');await w.waitForTimeout(200);const kept=await w.locator('input[data-kf=name]').first().inputValue();
  await w.locator('[data-act=delk]').first().click();await w.locator('[data-act=delk]').first().click();await w.waitForTimeout(200);const n2=await w.locator('tr[data-kid]').count();
  ok('D6: erster Klick löscht nicht ('+n0+'→'+n1+'), leerer Name abgelehnt, zweiter Klick löscht ('+n2+')',n1===n0&&kept===old&&n2===n0-1);await e.close()}
+// Bewertung 24 Nr.1: Navigation bleibt bei Tablet-Breiten im Bild
+{let bad=[];for(const id of ['rechtsanwalt','hotel-pension','buchhandlung','baeckerei','online-shop-mode','mietwagen']){const html=await p.evaluate(id=>{TC.load(katDoc(TC_KAT.find(s=>s.id===id),'klassisch'));return TC.exportHtml()},id);
+ for(const wd of [600,768,900,1024,1080]){const e=await b.newContext({viewport:{width:wd,height:800}});const w=await e.newPage();await w.route('http://tc.test/**',x=>x.fulfill({contentType:'text/html; charset=utf-8',body:html}));await w.goto('http://tc.test/');await w.waitForTimeout(150);
+  const r=await w.evaluate(()=>{const n=document.querySelector('.page .nav');return Math.max(...[...n.children].filter(k=>k.getBoundingClientRect().width>0).map(k=>Math.round(k.getBoundingClientRect().right)))-innerWidth});if(r>0)bad.push(id+'@'+wd+' +'+r);await e.close()}}
+ ok('Nav: alle Knöpfe im Bild bei 600–1080 px ('+(bad.join(', ')||'ok')+')',bad.length===0)}
+// Bewertung 24 Nr.5: Anruf-Knopf verdeckt Fußzeile nicht
+{let bad=[];for(const id of ['hotel-pension','tierarzt','musikschule','umzug-transport']){const html=await p.evaluate(id=>{TC.load(katDoc(TC_KAT.find(s=>s.id===id),'klassisch'));return TC.exportHtml()},id);
+ const e=await b.newContext({viewport:{width:390,height:800}});const w=await e.newPage();await w.route('http://tc.test/**',x=>x.fulfill({contentType:'text/html; charset=utf-8',body:html}));await w.goto('http://tc.test/');await w.waitForTimeout(200);await w.evaluate(()=>window.scrollTo(0,1e6));await w.waitForTimeout(200);
+ const r=await w.evaluate(()=>{const f=document.querySelector('#callfab');if(!f)return 'nofab';const fr=f.getBoundingClientRect();const hit=[...document.querySelectorAll('.foot a, .foot span')].filter(x=>{const r=x.getBoundingClientRect();return r.width>0&&r.bottom>0&&r.top<innerHeight&&!(r.right<fr.left||r.left>fr.right||r.bottom<fr.top||r.top>fr.bottom)});return hit.map(x=>x.textContent.trim().slice(0,20)).join('+')});if(r&&r!=='nofab')bad.push(id+': '+r);await e.close()}
+ ok('Anruf-Knopf verdeckt keine Fußzeilenlinks ('+(bad.join('; ')||'ok')+')',bad.length===0)}
 ok('keine JS-Fehler '+errs.join('|'),!errs.length);console.log(r.join('\n'));await b.close()})();
