@@ -1,0 +1,471 @@
+{
+ "autowerkstatt": {
+  "url": "https://images.pexels.com/photos/12555015/pexels-photo-12555015.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "seite": "https://www.pexels.com/photo/mechanics-working-on-an-engine-12555015/",
+  "quelle": "Pexels",
+  "lizenz": "Pexels-Lizenz",
+  "urheber": "Abasiakan",
+  "geprueft": true,
+  "beschreibung": "Nahaufnahme: Hände zweier Mechaniker an einem Motor in der Werkstatt (keine Gesichter)"
+ },
+ "baeckerei": {
+  "url": "https://images.pexels.com/photos/2097522/pexels-photo-2097522.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "seite": "https://www.pexels.com/photo/croissants-and-muffins-displayed-at-a-bakery-2097522/",
+  "quelle": "Pexels",
+  "lizenz": "Pexels-Lizenz",
+  "urheber": "mdsnmdsnmdsn",
+  "geprueft": true,
+  "beschreibung": "Croissants und Muffins in der Bäckereitheke (Schildchen englisch beschriftet)",
+  "hinweis": "Englische Preisschildchen im Bild"
+ },
+ "bar-cocktail": {
+  "url": "https://images.pexels.com/photos/27897604/pexels-photo-27897604.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "seite": "https://www.pexels.com/photo/a-selection-of-cocktails-on-a-bar-27897604/",
+  "quelle": "Pexels",
+  "lizenz": "Pexels-Lizenz",
+  "urheber": "Wolrider YURTSEVEN",
+  "geprueft": true,
+  "beschreibung": "Drei Cocktails auf einer dunklen Holztheke, kein Gesicht"
+ },
+ "barbershop": {
+  "url": "https://images.pexels.com/photos/12339159/pexels-photo-12339159.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "seite": "https://www.pexels.com/photo/a-brown-and-black-barber-chair-12339159/",
+  "quelle": "Pexels",
+  "lizenz": "Pexels-Lizenz",
+  "urheber": "Farhan Alkhaled",
+  "geprueft": true,
+  "beschreibung": "Barbershop-Innenraum mit Vintage-Friseurstuhl und Spiegel, aufgenommen in Bocholt",
+  "hinweis": "Im Hintergrund Produktflaschen, keine lesbaren Logos"
+ },
+ "blumenladen": {
+  "url": "https://images.pexels.com/photos/36739287/pexels-photo-36739287.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "seite": "https://www.pexels.com/photo/vibrant-flower-bouquets-in-floral-shop-setting-36739287/",
+  "quelle": "Pexels",
+  "lizenz": "Pexels-Lizenz",
+  "urheber": "Firman Marek_Brew",
+  "geprueft": true,
+  "beschreibung": "Bunte Blumensträuße im Blumenladen"
+ },
+ "buchhandlung": {
+  "url": "https://images.pexels.com/photos/32517434/pexels-photo-32517434.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "seite": "https://www.pexels.com/photo/cozy-bookstore-interior-with-diverse-shelves-32517434/",
+  "quelle": "Pexels",
+  "lizenz": "Pexels-Lizenz",
+  "urheber": "Serra Nur Çevikdal",
+  "geprueft": true,
+  "beschreibung": "Buchhandlung mit vollen Regalen und Bücherstapeln, deutsche Schilder (Krimis, Romane)"
+ },
+ "cafe": {
+  "url": "https://images.pexels.com/photos/38591675/pexels-photo-38591675.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "seite": "https://www.pexels.com/photo/latte-art-coffee-in-cozy-cafe-setting-38591675/",
+  "quelle": "Pexels",
+  "lizenz": "Pexels-Lizenz",
+  "urheber": "emmanuel Lozano",
+  "geprueft": true,
+  "beschreibung": "Cappuccino mit Latte Art auf Holztisch im Café"
+ },
+ "catering": {
+  "url": "https://images.pexels.com/photos/29086309/pexels-photo-29086309.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "seite": "https://www.pexels.com/photo/delicious-assorted-buffet-with-cheeses-and-snacks-29086309/",
+  "quelle": "Pexels",
+  "lizenz": "Pexels-Lizenz",
+  "urheber": "Keegan Checks",
+  "geprueft": true,
+  "beschreibung": "Buffet mit Käse, Trauben, Grissini und warmen Gerichten"
+ },
+ "dachdecker": {
+  "url": "https://images.pexels.com/photos/11467876/pexels-photo-11467876.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "seite": "https://www.pexels.com/photo/workers-installing-roof-11467876/",
+  "quelle": "Pexels",
+  "lizenz": "Pexels-Lizenz",
+  "urheber": "Jim McLain",
+  "geprueft": true,
+  "beschreibung": "Dachdecker auf einem Ziegeldach mit gestapelten Dachziegeln, Personen klein und nicht erkennbar"
+ },
+ "elektriker": {
+  "url": "https://images.pexels.com/photos/14319099/pexels-photo-14319099.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "seite": "https://www.pexels.com/photo/man-fixing-electric-box-14319099/",
+  "quelle": "Pexels",
+  "lizenz": "Pexels-Lizenz",
+  "urheber": "Onics Energy",
+  "geprueft": true,
+  "beschreibung": "Hände in Handschuhen messen mit Multimeter an einem Schaltschrank",
+  "hinweis": "Multimeter-Hersteller-Logo evtl. klein erkennbar"
+ },
+ "eventagentur": {
+  "url": "https://images.pexels.com/photos/2177813/pexels-photo-2177813.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "seite": "https://www.pexels.com/photo/stage-with-lightings-2177813/",
+  "quelle": "Pexels",
+  "lizenz": "Pexels-Lizenz",
+  "urheber": "Dawn Lio",
+  "geprueft": true,
+  "beschreibung": "Große Bühne mit Traversen und Lichtstrahlen in einer Halle, nur zwei winzige Personen"
+ },
+ "fahrdienst-taxi": {
+  "url": "https://images.pexels.com/photos/5834937/pexels-photo-5834937.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "seite": "https://www.pexels.com/photo/yellow-cabs-driving-along-road-at-night-5834937/",
+  "quelle": "Pexels",
+  "lizenz": "Pexels-Lizenz",
+  "urheber": "Tim Samuel",
+  "geprueft": true,
+  "beschreibung": "Gelbes Taxi in einer Stadtstraße bei Nacht (New York)",
+  "hinweis": "US-Taxi (New York), nicht deutsches Taxi; Kennzeichen klein sichtbar"
+ },
+ "fahrschule": {
+  "url": "https://images.pexels.com/photos/37112146/pexels-photo-37112146.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "seite": "https://www.pexels.com/photo/driving-school-vehicle-with-learning-sign-37112146/",
+  "quelle": "Pexels",
+  "lizenz": "Pexels-Lizenz",
+  "urheber": "SHOX ART",
+  "geprueft": true,
+  "beschreibung": "Fahrschulautos mit blauen L-Schildern auf dem Dach (Polen)",
+  "hinweis": "L-Schild ist das polnische, nicht das deutsche Fahrschulschild; Fahrzeugmarke klein im Hintergrund"
+ },
+ "fitnessstudio": {
+  "url": "https://images.pexels.com/photos/40371837/pexels-photo-40371837.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "seite": "https://www.pexels.com/photo/modern-gym-with-dumbbells-and-benches-40371837/",
+  "quelle": "Pexels",
+  "lizenz": "Pexels-Lizenz",
+  "urheber": "大 董",
+  "geprueft": true,
+  "beschreibung": "Leeres Fitnessstudio mit Hantelreihe und Bänken, kein Mensch"
+ },
+ "fotograf": {
+  "url": "https://images.pexels.com/photos/18880006/pexels-photo-18880006.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "seite": "https://www.pexels.com/photo/cameras-and-lenses-on-table-18880006/",
+  "quelle": "Pexels",
+  "lizenz": "Pexels-Lizenz",
+  "urheber": "Amar Preciado",
+  "geprueft": true,
+  "beschreibung": "Kameras und Objektive im Studio vor Reflektor"
+ },
+ "friseur": {
+  "url": "https://images.pexels.com/photos/7195805/pexels-photo-7195805.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "seite": "https://www.pexels.com/photo/backwash-chairs-in-modern-beauty-salon-7195805/",
+  "quelle": "Pexels",
+  "lizenz": "Pexels-Lizenz",
+  "urheber": "Max Vakhtbovych",
+  "geprueft": true,
+  "beschreibung": "Moderner Friseursalon mit Waschplätzen und Produktregalen, keine Personen"
+ },
+ "garten-landschaftsbau": {
+  "url": "https://images.pexels.com/photos/5999545/pexels-photo-5999545.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "seite": "https://www.pexels.com/photo/landscape-design-of-green-garden-with-paved-walkway-and-buildings-5999545/",
+  "quelle": "Pexels",
+  "lizenz": "Pexels-Lizenz",
+  "urheber": "Tom Fisk",
+  "geprueft": true,
+  "beschreibung": "Luftbild einer gestalteten Gartenanlage mit gepflasterten Wegen (Indonesien)",
+  "hinweis": "Drohnenaufsicht, nicht typisch deutscher Garten"
+ },
+ "gebaeudereinigung": {
+  "url": "https://images.pexels.com/photos/3177257/pexels-photo-3177257.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "seite": "https://www.pexels.com/photo/cleaning-supplies-in-a-bucket-3177257/",
+  "quelle": "Pexels",
+  "lizenz": "Pexels-Lizenz",
+  "urheber": "Ellie Burgin",
+  "geprueft": true,
+  "beschreibung": "Eimer mit Reinigungsmitteln und Bürsten",
+  "hinweis": "Produktetiketten sichtbar (generisch, keine bekannte Marke erkennbar)"
+ },
+ "heilpraktiker": {
+  "url": "https://images.pexels.com/photos/12809571/pexels-photo-12809571.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "seite": "https://www.pexels.com/photo/close-up-photo-of-traditional-chinese-medicine-12809571/",
+  "quelle": "Pexels",
+  "lizenz": "Pexels-Lizenz",
+  "urheber": "Chinese Medicine Podcast Podcast",
+  "geprueft": true,
+  "beschreibung": "Getrocknete Heilkräuter in Gläsern und Schale (TCM)"
+ },
+ "hochzeitsplaner": {
+  "url": "https://images.pexels.com/photos/28976225/pexels-photo-28976225.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "seite": "https://www.pexels.com/photo/elegant-outdoor-wedding-reception-venue-setup-28976225/",
+  "quelle": "Pexels",
+  "lizenz": "Pexels-Lizenz",
+  "urheber": "Angel Ayala",
+  "geprueft": true,
+  "beschreibung": "Festlich gedeckte lange Hochzeitstafel im Innenhof mit Blumendekor, keine Personen"
+ },
+ "hotel-pension": {
+  "url": "https://images.pexels.com/photos/15692793/pexels-photo-15692793.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "seite": "https://www.pexels.com/photo/double-bed-in-a-hotel-room-15692793/",
+  "quelle": "Pexels",
+  "lizenz": "Pexels-Lizenz",
+  "urheber": "hello aesthe",
+  "geprueft": true,
+  "beschreibung": "Hotelzimmer mit Doppelbett, Handtuechern und Nachttischlampen, keine Personen"
+ },
+ "immobilienmakler": {
+  "url": "https://images.pexels.com/photos/7598364/pexels-photo-7598364.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "seite": "https://www.pexels.com/photo/modern-house-exterior-with-trees-on-a-lawn-7598364/",
+  "quelle": "Pexels",
+  "lizenz": "Pexels-Lizenz",
+  "urheber": "Max Vakhtbovych",
+  "geprueft": true,
+  "beschreibung": "Modernes Einfamilienhaus mit Holzfassade, Rasen und Baeumen, keine Personen"
+ },
+ "ingenieurbuero-vermessung": {
+  "url": "https://images.pexels.com/photos/36930873/pexels-photo-36930873.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "seite": "https://www.pexels.com/photo/high-precision-construction-surveying-equipment-outdoors-36930873/",
+  "quelle": "Pexels",
+  "lizenz": "Pexels-Lizenz",
+  "urheber": "Khoiru Ummah Kendari 24",
+  "geprueft": true,
+  "beschreibung": "Tachymeter (Vermessungsgeraet) auf Stativ im Freien, keine Personen",
+  "hinweis": "Geraetehersteller-Schriftzug klein am Instrument moeglich"
+ },
+ "it-service": {
+  "url": "https://images.pexels.com/photos/2881229/pexels-photo-2881229.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "seite": "https://www.pexels.com/photo/cables-connected-on-server-2881229/",
+  "quelle": "Pexels",
+  "lizenz": "Pexels-Lizenz",
+  "urheber": "Brett Sayles",
+  "geprueft": true,
+  "beschreibung": "Glasfaser-Patchkabel an Server-Rack, Nahaufnahme, keine Personen"
+ },
+ "juwelier": {
+  "url": "https://images.pexels.com/photos/7679654/pexels-photo-7679654.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "seite": "https://www.pexels.com/photo/gold-necklaces-hanging-on-jewelry-stand-7679654/",
+  "quelle": "Pexels",
+  "lizenz": "Pexels-Lizenz",
+  "urheber": "Mart Production",
+  "geprueft": true,
+  "beschreibung": "Goldketten an einem Schmuckstaender, keine Personen",
+  "hinweis": "Tiefenunschaerfe, im Hintergrund unscharfe rote Flaeche"
+ },
+ "kfz-gutachter": {
+  "url": "https://images.pexels.com/photos/8985662/pexels-photo-8985662.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "seite": "https://www.pexels.com/photo/8985662/",
+  "quelle": "Pexels",
+  "lizenz": "Pexels-Lizenz",
+  "urheber": "Artem Podrez",
+  "geprueft": true,
+  "beschreibung": "Werkstatt mit SUV auf Hebebuehne, Fachmann klein im Bild, Gesicht nicht erkennbar",
+  "hinweis": "Fahrzeugmarke nicht gross erkennbar; Foto-Seite per ID-URL"
+ },
+ "kosmetikstudio": {
+  "url": "https://images.pexels.com/photos/3736398/pexels-photo-3736398.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "seite": "https://www.pexels.com/photo/beauty-products-in-salon-3736398/",
+  "quelle": "Pexels",
+  "lizenz": "Pexels-Lizenz",
+  "urheber": "Polina Tankilevitch",
+  "geprueft": true,
+  "beschreibung": "Pflegeprodukte (Flaschen, Tiegel) auf weissen Handtuechern im Kosmetikstudio, keine Personen",
+  "hinweis": "Eine Flasche mit kleinem Produktetikett sichtbar"
+ },
+ "maler-lackierer": {
+  "url": "https://images.pexels.com/photos/5641407/pexels-photo-5641407.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "seite": "https://www.pexels.com/photo/buckets-of-paint-on-the-floor-5641407/",
+  "quelle": "Pexels",
+  "lizenz": "Pexels-Lizenz",
+  "urheber": "Nataliya Vaitkevich",
+  "geprueft": true,
+  "beschreibung": "Farbeimer, Pinsel und Farbwanne von oben, keine Personen"
+ },
+ "massage-spa": {
+  "url": "https://images.pexels.com/photos/35884499/pexels-photo-35884499.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "seite": "https://www.pexels.com/photo/cozy-spa-massage-table-with-candle-and-decor-35884499/",
+  "quelle": "Pexels",
+  "lizenz": "Pexels-Lizenz",
+  "urheber": "Marine Fougère",
+  "geprueft": true,
+  "beschreibung": "Massageliege mit Handtuchrolle, Kerze und Trockenblumen, keine Personen"
+ },
+ "mietwagen": {
+  "url": "https://images.pexels.com/photos/29566909/pexels-photo-29566909.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "seite": "https://www.pexels.com/photo/row-of-cars-parked-in-an-urban-parking-lot-29566909/",
+  "quelle": "Pexels",
+  "lizenz": "Pexels-Lizenz",
+  "urheber": "Luke Miller",
+  "geprueft": true,
+  "beschreibung": "Reihe geparkter Autos auf Parkplatz (Stadt, USA), keine Personen",
+  "hinweis": "Herstellerembleme im Bild klein; US-Parkplatz, nicht deutsch"
+ },
+ "musikschule": {
+  "url": "https://images.pexels.com/photos/8520441/pexels-photo-8520441.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "seite": "https://www.pexels.com/photo/hands-and-musical-notes-on-a-piano-8520441/",
+  "quelle": "Pexels",
+  "lizenz": "Pexels-Lizenz",
+  "urheber": "Yan Krukov",
+  "geprueft": true,
+  "beschreibung": "Haende am Keyboard mit Noten und Lernschablone (Musikunterricht), keine Gesichter"
+ },
+ "nachhilfe": {
+  "url": "https://images.pexels.com/photos/5311404/pexels-photo-5311404.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "seite": "https://www.pexels.com/photo/overhead-shot-of-teacher-teaching-a-student-5311404/",
+  "quelle": "Pexels",
+  "lizenz": "Pexels-Lizenz",
+  "urheber": "kaboompics",
+  "geprueft": true,
+  "beschreibung": "Zwei Personen von oben beim Lernen mit Heften und Stiften, Gesichter kaum erkennbar"
+ },
+ "online-shop-mode": {
+  "url": "https://images.pexels.com/photos/7679444/pexels-photo-7679444.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "seite": "https://www.pexels.com/photo/clothes-hanging-in-a-rack-7679444/",
+  "quelle": "Pexels",
+  "lizenz": "Pexels-Lizenz",
+  "urheber": "Mart Production",
+  "geprueft": true,
+  "beschreibung": "Kleiderstaender mit Kleidung in einer Boutique, keine Personen"
+ },
+ "optiker": {
+  "url": "https://images.pexels.com/photos/5766609/pexels-photo-5766609.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "seite": "https://www.pexels.com/photo/collection-of-eyeglasses-on-shelves-in-store-5766609/",
+  "quelle": "Pexels",
+  "lizenz": "Pexels-Lizenz",
+  "urheber": "Ksenia Chernaya",
+  "geprueft": true,
+  "beschreibung": "Brillenfassungen auf Glasregalen im Optikergeschaeft, keine Personen"
+ },
+ "physiotherapie": {
+  "url": "https://images.pexels.com/photos/11075077/pexels-photo-11075077.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "seite": "https://www.pexels.com/photo/a-gray-and-brown-gym-equipment-11075077/",
+  "quelle": "Pexels",
+  "lizenz": "Pexels-Lizenz",
+  "urheber": "Caio",
+  "geprueft": true,
+  "beschreibung": "Heller Pilates-/Therapieraum mit Geraeten und Gymnastikbaellen, keine Personen",
+  "hinweis": "Eher Pilates-Studio als Physiopraxis"
+ },
+ "psychotherapie": {
+  "url": "https://images.pexels.com/photos/7176317/pexels-photo-7176317.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "seite": "https://www.pexels.com/photo/anonymous-female-therapist-and-client-sitting-in-armchairs-during-session-in-modern-office-7176317/",
+  "quelle": "Pexels",
+  "lizenz": "Pexels-Lizenz",
+  "urheber": "SHVETS production",
+  "geprueft": true,
+  "beschreibung": "Therapeutin und Klient auf Sofa von der Seite, Gesichter nicht im Bild, Notizbuch"
+ },
+ "rechtsanwalt": {
+  "url": "https://images.pexels.com/photos/6077861/pexels-photo-6077861.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "seite": "https://www.pexels.com/photo/a-balance-scale-on-a-table-6077861/",
+  "quelle": "Pexels",
+  "lizenz": "Pexels-Lizenz",
+  "urheber": "KATRIN BOLOVTSOVA",
+  "geprueft": true,
+  "beschreibung": "Justitia-Waage auf dunklem Schreibtisch, Anwalt im Anzug ohne Gesicht"
+ },
+ "nagelstudio": {
+  "url": "https://images.pexels.com/photos/34930142/pexels-photo-34930142.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "seite": "https://www.pexels.com/photo/colorful-makeup-and-nail-art-tools-on-desk-34930142/",
+  "quelle": "Pexels",
+  "lizenz": "Pexels-Lizenz",
+  "urheber": "Jose Antonio Otegui Auzmendi",
+  "geprueft": true,
+  "beschreibung": "Nagelstudio-Tisch mit Nail-Art-Pinseln, Stiften und Farbmustern, keine Personen"
+ },
+ "restaurant": {
+  "url": "https://images.pexels.com/photos/17056975/pexels-photo-17056975.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "seite": "https://www.pexels.com/photo/empty-tables-in-the-restaurant-17056975/",
+  "quelle": "Pexels",
+  "lizenz": "Pexels-Lizenz",
+  "urheber": "Matheus Bertelli",
+  "geprueft": true,
+  "beschreibung": "Grosszuegiger heller Restaurantraum mit Holztischen und -stuehlen, keine Personen"
+ },
+ "saas-startup": {
+  "url": "https://images.pexels.com/photos/34804001/pexels-photo-34804001.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "seite": "https://www.pexels.com/photo/modern-workspace-with-laptop-and-code-display-34804001/",
+  "quelle": "Pexels",
+  "lizenz": "Pexels-Lizenz",
+  "urheber": "Daniil Komov",
+  "geprueft": true,
+  "beschreibung": "Laptop mit Code-Editor auf Holztisch, keine Personen",
+  "hinweis": "Laptop-Hersteller nicht erkennbar"
+ },
+ "sanitaer-heizung": {
+  "url": "https://images.pexels.com/photos/29226620/pexels-photo-29226620.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "seite": "https://www.pexels.com/photo/professional-plumber-installing-a-radiator-pipe-29226620/",
+  "quelle": "Pexels",
+  "lizenz": "Pexels-Lizenz",
+  "urheber": "sejio402",
+  "geprueft": true,
+  "beschreibung": "Installateur-Haende mit Handschuhen montieren Heizkoerper-Anschluss, Gesicht nicht im Bild"
+ },
+ "schreinerei": {
+  "url": "https://images.pexels.com/photos/5974028/pexels-photo-5974028.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "seite": "https://www.pexels.com/photo/assorted-artisan-tools-with-wooden-shavings-on-workbench-5974028/",
+  "quelle": "Pexels",
+  "lizenz": "Pexels-Lizenz",
+  "urheber": "Ono Kosuki",
+  "geprueft": true,
+  "beschreibung": "Hobelspaene, Massband und Werkzeug auf Werkbank von oben, keine Personen"
+ },
+ "sportverein": {
+  "url": "https://images.pexels.com/photos/13204961/pexels-photo-13204961.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "seite": "https://www.pexels.com/photo/agility-ladder-and-marker-cones-on-a-football-field-13204961/",
+  "quelle": "Pexels",
+  "lizenz": "Pexels-Lizenz",
+  "urheber": "Chris K",
+  "geprueft": true,
+  "beschreibung": "Koordinationsleiter und Huetchen auf Fussballplatz (Kunstrasen, aufgenommen in Hessen), keine Personen"
+ },
+ "steuerberater": {
+  "url": "https://images.pexels.com/photos/6863332/pexels-photo-6863332.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "seite": "https://www.pexels.com/photo/tax-documents-on-the-table-6863332/",
+  "quelle": "Pexels",
+  "lizenz": "Pexels-Lizenz",
+  "urheber": "Nataliya Vaitkevich",
+  "geprueft": true,
+  "beschreibung": "Steuerformulare, Taschenrechner und Stift auf Marmortisch von oben, keine Personen",
+  "hinweis": "US-Formulare (1040) und englischer Schriftzug TAXES"
+ },
+ "tierarzt": {
+  "url": "https://images.pexels.com/photos/6816861/pexels-photo-6816861.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "seite": "https://www.pexels.com/photo/a-person-examining-cat-s-eye-6816861/",
+  "quelle": "Pexels",
+  "lizenz": "Pexels-Lizenz",
+  "urheber": "Gustavo Fring",
+  "geprueft": true,
+  "beschreibung": "Tierarzt untersucht weisse Katze, Person mit Mundschutz und Lupe nur angeschnitten",
+  "hinweis": "Person teilweise sichtbar (Mundschutz)"
+ },
+ "umzug-transport": {
+  "url": "https://images.pexels.com/photos/7843996/pexels-photo-7843996.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "seite": "https://www.pexels.com/photo/brown-cardboard-boxes-in-the-van-7843996/",
+  "quelle": "Pexels",
+  "lizenz": "Pexels-Lizenz",
+  "urheber": "Kampus Production",
+  "geprueft": true,
+  "beschreibung": "Offener Transporter mit Umzugskartons auf der Strasse (Portugal), keine Personen",
+  "hinweis": "Nummernschild/Beschriftung unscharf, nicht deutsch"
+ },
+ "versicherungsmakler": {
+  "url": "https://images.pexels.com/photos/5849552/pexels-photo-5849552.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "seite": "https://www.pexels.com/photo/cutout-paper-appliques-of-insurance-inscription-under-umbrella-5849552/",
+  "quelle": "Pexels",
+  "lizenz": "Pexels-Lizenz",
+  "urheber": "Monstera Production",
+  "geprueft": true,
+  "beschreibung": "Papier-Illustration eines Regenschirms mit Schild Insurance auf blauem Grund",
+  "hinweis": "Illustration statt Foto, englischer Schriftzug"
+ },
+ "webagentur": {
+  "url": "https://images.pexels.com/photos/34212988/pexels-photo-34212988.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "seite": "https://www.pexels.com/photo/modern-workspace-with-digital-sketching-and-coding-34212988/",
+  "quelle": "Pexels",
+  "lizenz": "Pexels-Lizenz",
+  "urheber": "Jakub Zerdzicki",
+  "geprueft": true,
+  "beschreibung": "Hand zeichnet Wireframe auf Tablet, im Hintergrund Monitor mit Code, kein Gesicht",
+  "hinweis": "Tablet-Hersteller nicht erkennbar"
+ },
+ "yoga-studio": {
+  "url": "https://images.pexels.com/photos/8437013/pexels-photo-8437013.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "seite": "https://www.pexels.com/photo/still-life-photography-of-rolled-yoga-mats-8437013/",
+  "quelle": "Pexels",
+  "lizenz": "Pexels-Lizenz",
+  "urheber": "Yan Krukov",
+  "geprueft": true,
+  "beschreibung": "Aufgerollte Yogamatten und Decken auf Holzregal im Studio, keine Personen"
+ },
+ "zahnarzt": {
+  "url": "https://images.pexels.com/photos/5355858/pexels-photo-5355858.jpeg?auto=compress&cs=tinysrgb&w=1400",
+  "seite": "https://www.pexels.com/photo/dental-facility-5355858/",
+  "quelle": "Pexels",
+  "lizenz": "Pexels-Lizenz",
+  "urheber": "Tima Miroshnichenko",
+  "geprueft": true,
+  "beschreibung": "Moderner Behandlungsraum mit blauem Zahnarztstuhl und Geraeten, keine Personen"
+ }
+}

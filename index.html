@@ -461,7 +461,7 @@ main{overflow:auto;padding:22px;display:flex;justify-content:center;align-items:
 <div id="msg"></div>
 <div id="tray" aria-label="Optionale Ergänzungen"></div>
 <div id="studio" role="dialog" aria-label="Studio-Konsole">
- <div class="bar"><span class="logo">◆ Studio</span><span class="tag">Prototyp</span><span class="tag" id="stand">Stand 28.12. 16:40</span><span class="sp"></span>
+ <div class="bar"><span class="logo">◆ Studio</span><span class="tag">Prototyp</span><span class="tag" id="stand">Stand 28.12. 17:20</span><span class="sp"></span>
   <div class="seg"><button class="btn on" data-t="neu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span>Neue Seite</span></button><button class="btn" data-t="vorl"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.6-2-.4-1 .2-2 1.4-2H17a4 4 0 0 0 4-4c0-5-4-10-9-10z"/><path d="M7.5 11h.01M10 7.5h.01M15 8h.01"/></svg><span>Vorlagen</span></button><button class="btn" data-t="kunden"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.5"/><path d="M3 20a6 6 0 0 1 12 0M16 5.2a3.5 3.5 0 0 1 0 6.6M18 14.5a6 6 0 0 1 3 5.5"/></svg><span>Kunden</span></button><button class="btn" data-t="fn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h3v2.5a1.5 1.5 0 1 0 3 0V4h3a1 1 0 0 1 1 1v4h-2.5a1.5 1.5 0 1 0 0 3H20v5a1 1 0 0 1-1 1h-4v-2.5a1.5 1.5 0 1 0-3 0V19H8a1 1 0 0 1-1-1v-4H4.5a1.5 1.5 0 1 1 0-3H7V5a1 1 0 0 1 1-1z"/></svg><span>Funktionen &amp; Updates</span></button></div>
   <span class="sp"></span><button class="btn" id="stuClose"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Zum Editor</span></button></div>
  <div class="body" id="stuBody"></div></div>
@@ -726,17 +726,18 @@ async function wMicInit(){
  const fb=()=>{$('#wTxt').focus();$('#wMicMsg').textContent='Keine eigene Spracherkennung: nimm das Tastatur-Mikrofon.'};
  $('#wMic').hidden=false;$('#wMic').onclick=fb;$('#wMicMsg').textContent='Sprechen: Mikrofontaste der Tastatur nutzen.';   // immer sichtbar: ohne Spracherkennung führt er zur Tastatur-Spracheingabe
  if(window.claude&&typeof claude.use==='function'){   // im Artefakt nur die Capability, sonst nichts
-  try{const d=await claude.use('dictation');if(!d)return;
-   d.onPartial(({text})=>wShow(text));d.onFinal(({text})=>{wBase=(wBase+' '+text).trim();wShow('')});d.onState(({state})=>{if(state!=='listening')wSetRec(false)});
+  let d=null;try{d=await claude.use('dictation')}catch(e){}
+  if(d){try{
+   d.onPartial(({text})=>wShow(text));d.onFinal(({text})=>{wBase=(wBase+' '+text).trim();wShow('')});d.onState(({state})=>{if(state==='idle')wSetRec(false)});
    $('#wMicMsg').textContent='Tippe auf das Mikrofon und sprich.';$('#wMic').hidden=false;$('#wMic').onclick=async()=>{$('#wMicMsg').textContent='Starte Mikrofon …';if(wRecOn){wStop&&await d.stop();wSetRec(false);return}
     wBase=$('#wTxt').value.trim();try{const pr=d.start();wSetRec(true);await pr}catch(e){wSetRec(false);const em=String(e&&(e.message||e.name)||e);$('#wMicMsg').textContent=/not_granted/.test(em)?'Mikrofon nicht erlaubt. Bitte tippen.':'Spracheingabe nicht möglich ('+em.slice(0,80)+'). Bitte tippen oder die Tastatur-Mikrofontaste nutzen.'}};wStop=true}catch(e){$('#wMicMsg').textContent='Diktat nicht verfügbar ('+String(e&&e.message||e).slice(0,80)+'). Bitte die Mikrofontaste der Tastatur nutzen.'}
-  return}
- const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;
+  return}}
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$('#wMic').onclick=()=>{$('#wTxt').focus();$('#wMicMsg').textContent='Sprechen geht in diesem Fenster nicht (z. B. in der Handy-App). Tippe auf die Mikrofontaste deiner Tastatur.'};$('#wMicMsg').textContent='Sprechen: Mikrofontaste der Tastatur nutzen.';return}
  let rec=null;$('#wMic').hidden=false;$('#wMicMsg').textContent='Tippe auf das Mikrofon und sprich.';
  $('#wMic').onclick=()=>{if(wRecOn&&rec){rec.stop();return}
   rec=new SR();rec.lang='de-DE';rec.interimResults=true;rec.continuous=true;wBase=$('#wTxt').value.trim();let fin='';
   rec.onresult=e=>{let it='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)fin+=(fin?' ':'')+r[0].transcript.trim();else it+=r[0].transcript}wShow((fin+' '+it).trim())};
-  rec.onerror=e=>{wSetRec(false);$('#wMicMsg').textContent=e.error==='not-allowed'||e.error==='service-not-allowed'?'Mikrofon nicht erlaubt. Bitte tippen.':e.error==='no-speech'?'Ich habe nichts gehört. Nochmal versuchen oder tippen.':'Spracheingabe gerade nicht möglich. Bitte tippen.'};
+  rec.onerror=e=>{wSetRec(false);if(e.error==='not-allowed'||e.error==='service-not-allowed')$('#wTxt').focus();$('#wMicMsg').textContent=e.error==='not-allowed'||e.error==='service-not-allowed'?'Spracheingabe ist hier nicht erlaubt (Mikrofon gesperrt oder in diesem Fenster nicht möglich). Nutze die Mikrofontaste deiner Tastatur oder tippe.':e.error==='no-speech'?'Ich habe nichts gehört. Nochmal versuchen oder tippen.':'Spracheingabe gerade nicht möglich. Bitte tippen.'};
   rec.onend=()=>wSetRec(false);try{rec.start();wSetRec(true)}catch{wSetRec(false)}}
 }
 wMicInit();
