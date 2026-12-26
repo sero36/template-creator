@@ -252,4 +252,10 @@ await form('Dora');const l=await ids();ok('K1: nach Löschen keine doppelte Numm
  const go=async(an,ab)=>{await f.locator('[data-l=Name]').fill('Anna');await f.locator('[data-l=E-Mail]').fill('a@b.de');await f.locator('[data-t=date]').nth(0).fill(an);await f.locator('[data-t=date]').nth(1).fill(ab);for(const s of await f.locator('select').all())await s.selectOption({index:1});const c=f.locator('input[name=dsgvo]');await c.check();await f.locator('button[type=submit]').click();await w.waitForTimeout(3200);return f.locator('.fmsg').innerText()};
  const r1=await go('2020-01-05','2019-01-01'),r2=await go(day(10),day(8)),r3=await go(day(10),day(12));
  ok('Anfrage: Vergangenheit ('+r1.slice(0,30)+'), Abreise vor Anreise ('+r2.slice(0,30)+') abgelehnt, gültig angenommen ('+r3.slice(0,12)+')',/Vergangenheit/.test(r1)&&/liegt vor/.test(r2)&&/Danke/.test(r3));await e.close()}
+// Bewertung 24 Nr.10 / D26: Schlusssatz passt zum Knopf
+{const r=await p.evaluate(()=>['baeckerei','catering'].map(id=>{const d=katDoc(TC_KAT.find(s=>s.id===id),'klassisch');const c=d.blocks.find(b=>b.type==='cta');return c.props.titel+' | '+c.props.button}));ok('Schlusssatz Bäckerei/Catering ohne „Tisch“ ('+r.join(' ; ')+')',r.every(x=>!/Tisch/.test(x)))}
+// Bewertung 24 Nr.9: Überschriften werden nicht mitten im Wort getrennt
+{const html=await p.evaluate(()=>{TC.load(katDoc(TC_KAT.find(s=>s.id==='saas-startup'),'bold'));return TC.exportHtml()});const e=await b.newContext({viewport:{width:1280,height:900}});const w=await e.newPage();await w.route('http://tc.test/**',x=>x.fulfill({contentType:'text/html; charset=utf-8',body:html}));await w.goto('http://tc.test/');await w.waitForTimeout(250);
+ const r=await w.evaluate(()=>{const h=document.querySelector('.page h1');const rg=document.createRange();rg.selectNodeContents(h);const lines=new Set([...rg.getClientRects()].map(x=>Math.round(x.top))).size;return {hy:getComputedStyle(h).hyphens,lines,txt:h.innerText}});
+ ok('Heldentitel ohne Silbentrennung ('+r.hy+', '+r.lines+' Zeilen)',r.hy!=='auto'&&r.lines<=4);await e.close()}
 ok('keine JS-Fehler '+errs.join('|'),!errs.length);console.log(r.join('\n'));await b.close()})();
