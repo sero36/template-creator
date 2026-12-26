@@ -69,3 +69,6 @@ Die Bilder werden per Hotlink von images.pexels.com eingebunden und nicht im Rep
 
 ## Sichtung durch Claude (26.12.)
 Alle 50 Bilder angesehen. Nicht verwendet (nicht deutscher Kontext / fremdsprachiger Text, dort bleibt die Zeichnung): dachdecker (Palme), fahrdienst-taxi (New Yorker Taxi), fahrschule (fremdes L-Schild), steuerberater (US-Formular „TAXES“), versicherungsmakler (englische Illustration). Übrige 45 ohne auffällige Marken sichtbar; Gesichter nur teilweise (Tierarzt, Nachhilfe, Psychotherapie).
+
+## Austausch 26.12. (nach Bewertung 25)
+Ersetzt wegen unpassender Motive: garten-landschaftsbau (33966133), baeckerei (30888608), gebaeudereinigung (6197108), heilpraktiker (7526026). Jeweils angesehen, HTTP 200 image/jpeg. Beim Heilpraktiker ist die Gelb-Aufnahme ein Hochformat, wird beschnitten.
