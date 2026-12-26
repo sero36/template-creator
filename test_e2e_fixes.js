@@ -34,4 +34,12 @@ await form('Dora');const l=await ids();ok('K1: nach Löschen keine doppelte Numm
  const n0=await w.evaluate(()=>TC.doc.blocks.length);await w.click('#restoreGo');await w.waitForTimeout(300);
  const r2=await w.evaluate(()=>({n:TC.doc.blocks.length,h:TC.doc.blocks.find(b=>b.type==='hero').props.titel}));ok('S6: Seite zurück samt Änderung '+JSON.stringify(r2),r2.n>3&&/Neu gestaltet/.test(r2.h));
  await w.reload();await w.waitForTimeout(300);await w.click('#restoreNo');await w.reload();await w.waitForTimeout(300);ok('S6: Schließen verwirft den Entwurf',(await w.locator('#restore').count())===0);await e.close()}
+// S7/S8 Editor am Handy und bei 1300 px
+{const e=await b.newContext({viewport:{width:1300,height:800}});const w=await e.newPage();await w.goto('file://'+path.join(__dirname,'index.html'));await w.evaluate(()=>TC.load(katDoc(TC_KAT.find(s=>s.id==='friseur'),'bold')));await w.waitForTimeout(300);
+ ok('S8: Editor bei 1300 px ohne seitliches Scrollen',await w.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ ok('S8: Export und Mehr sichtbar im Fenster',await w.evaluate(()=>['#expHtml','details.more'].every(x=>{const r=document.querySelector(x).getBoundingClientRect();return r.left>=0&&r.right<=innerWidth})));
+ await w.setViewportSize({width:390,height:844});await w.waitForTimeout(200);await w.click('.page .hero h1',{force:true});await w.waitForTimeout(300);
+ ok('S7: am Handy ist der Inspektor sichtbar und hat Eingabefelder',await w.evaluate(()=>{const a=document.querySelector('aside.r');return getComputedStyle(a).display!=='none'&&a.querySelectorAll('input,textarea').length>0}));
+ await w.locator('#insp textarea,#insp input:not([type=checkbox]):not([type=file])').first().fill('Handy bearbeitet');await w.waitForTimeout(200);
+ ok('S7: Texteingabe am Handy ändert die Seite',await w.evaluate(()=>TC.doc.blocks.find(b=>b.type==='hero').props.titel==='Handy bearbeitet'));await e.close()}
 ok('keine JS-Fehler '+errs.join('|'),!errs.length);console.log(r.join('\n'));await b.close()})();
