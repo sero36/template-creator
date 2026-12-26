@@ -772,7 +772,8 @@ function katDoc(sp,v,firma){
  B.push(...pre);B.push(...kern);
  order.slice(v==='bold'?1:0).forEach(k=>{if(Z[k]&&!B.some(b=>b[0]===Z[k][0]))B.push(Z[k])});
  const CT={Handwerk:'Wir kommen vorbei: unverbindlich anfragen',Gesundheit:'Ihr Termin ist nur ein paar Klicks entfernt',Beauty:'Zeit für Ihren neuen Look?',Gastronomie:'Ein Tisch wartet auf Sie',Handel:'Entdecken Sie das Sortiment',Mobilität:'Los geht’s: jetzt unverbindlich anfragen','Bildung & Sport':'Starten Sie noch diese Woche',Dienstleistung:'Sprechen wir über Ihr Anliegen',Technik:'Erzählen Sie uns von Ihrem Projekt','Freizeit & Reisen':'Ihr nächstes Erlebnis wartet'};
- B.push(['cta',{titel:CT[sp.gruppe]||'Bereit für den nächsten Schritt?',button:sp.heroButtons[0]}]);
+ const CD={Handwerk:'Wir kommen vorbei: frag unverbindlich an',Gesundheit:'Dein Termin ist nur ein paar Klicks entfernt',Beauty:'Zeit für deinen neuen Look?',Gastronomie:'Ein Tisch wartet auf dich',Handel:'Entdecke das Sortiment',Mobilität:'Los geht’s: frag unverbindlich an','Bildung & Sport':'Starte noch diese Woche',Dienstleistung:'Sprechen wir über dein Anliegen',Technik:'Erzähl uns von deinem Projekt','Freizeit & Reisen':'Dein nächstes Erlebnis wartet'},isDu=(()=>{const j=JSON.stringify(sp);return (j.match(/\b(dich|dir|dein\w*|du|kannst|bist|brauchst)\b/gi)||[]).length>(j.match(/\b(Sie|Ihr\w*|Ihnen)\b/g)||[]).length})();
+ B.push(['cta',{titel:(isDu?CD:CT)[sp.gruppe]||'Bereit für den nächsten Schritt?',button:sp.heroButtons[0]}]);
  const dom=String(sp.marke).toLowerCase().replace(/[äöüß]/g,m=>({ä:'ae',ö:'oe',ü:'ue',ß:'ss'})[m]).replace(/[^a-z0-9]+/g,'').slice(0,32)||'firma';
  B.push(['footer',{text:'© 2026 '+sp.marke+' · Tel. 0123 456 789 · kontakt@'+dom+'.de · Impressum · Datenschutz'}]);
  return{name:sp.marke,theme:KVAR[v].theme,variante:v,akzent:sp.akzent,marketing:{ideen:sp.postIdeen,tags:sp.hashtags},blocks:B.map(([type,props])=>({type,props}))};
