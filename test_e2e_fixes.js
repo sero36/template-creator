@@ -222,4 +222,11 @@ await form('Dora');const l=await ids();ok('K1: nach Löschen keine doppelte Numm
  const r1=await fill(day(30),day(32),early,late,'Erster');const r2=await fill(day(32),day(33),early,late,'Zweiter');
  await f.locator('[name=name]').fill('');const r3=await fill(day(32),day(33),late,late,'Dritter');
  ok('D10: Abholung vor der Rückgabe wird abgelehnt, nach der Rückgabe erlaubt ('+early+'/'+late+': '+r2.slice(0,28)+' | '+r3.slice(0,22)+')',/Danke/.test(r1)&&/nicht verfügbar/.test(r2)&&(/Danke/.test(r3)||late===early));await e.close()}
+// D6 Angebot: Löschen braucht Bestätigung, leerer Name wird abgelehnt
+{const e=await b.newContext({viewport:{width:1300,height:900}});const w=await e.newPage();w.on('pageerror',x=>errs.push(x.message));const html=await p.evaluate(()=>{TC.load(katDoc(TC_KAT.find(s=>s.id==='baeckerei'),'klassisch'));return TC.exportHtml()});await e.route('http://tc.test/**',x=>x.fulfill({contentType:'text/html; charset=utf-8',body:html}));await w.goto('http://tc.test/#admin');await w.waitForTimeout(300);
+ const pin=w.locator('input[type=password]');if(await pin.count()){await pin.first().fill('1234');await pin.first().press('Enter');await w.waitForTimeout(250)}
+ await w.click('[data-tab=angebot]');const n0=await w.locator('tr[data-kid]').count();await w.locator('[data-act=delk]').first().click();const n1=await w.locator('tr[data-kid]').count();
+ const nm=w.locator('input[data-kf=name]').first();const old=await nm.inputValue();await nm.fill('');await nm.dispatchEvent('change');await w.waitForTimeout(200);const kept=await w.locator('input[data-kf=name]').first().inputValue();
+ await w.locator('[data-act=delk]').first().click();await w.locator('[data-act=delk]').first().click();await w.waitForTimeout(200);const n2=await w.locator('tr[data-kid]').count();
+ ok('D6: erster Klick löscht nicht ('+n0+'→'+n1+'), leerer Name abgelehnt, zweiter Klick löscht ('+n2+')',n1===n0&&kept===old&&n2===n0-1);await e.close()}
 ok('keine JS-Fehler '+errs.join('|'),!errs.length);console.log(r.join('\n'));await b.close()})();
