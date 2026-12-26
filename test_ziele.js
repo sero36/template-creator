@@ -13,6 +13,8 @@ for(const id of ids){const html=await p0.evaluate(id=>{TC.load(katDoc(TC_KAT.fin
   if(/termin|reserv|anfrag|anmeld|mitglied|vorbestell|probe/i.test(info.lab))good=good&&(info.form||info.foot);
   if(/kontakt/i.test(info.lab))good=good&&(info.form||info.foot||/öffnung|anfahrt|erreichbar|sprechzeit|kontakt/i.test(info.tgt||''));
   if(/preis/i.test(info.lab))good=good&&(info.pre||/preis|tarif|klasse/i.test(info.tgt||''));
+  if(/^(auftrag|besichtigung|platz sichern)/i.test(info.lab))good=good&&(info.form||info.foot);
+  if(/^(referenzen|stimmen|kundenstimmen|bewertungen)$/i.test(info.lab))good=good&&!info.hero&&!info.form;
   if(!good)bad.push(id+': „'+info.lab+'“ → '+info.tgt);else items++}
  await q.close()}
 ok(`alle ${tot} Menüpunkte/Knöpfe haben ein passendes Ziel (${items} ok)`+(bad.length?' | '+bad.slice(0,25).join(' ; '):''),bad.length===0);
