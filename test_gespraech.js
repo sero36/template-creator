@@ -21,14 +21,44 @@ for(const w of [1200,390]){
  await say('0431 123456');
  ok(w+'px: Nummer im Entwurf, KI fragt nach Öffnungszeiten',(await p.evaluate(()=>doc.blocks.find(b=>b.type==='footer').props.text)).includes('0431 123456')&&/geöffnet/.test(await last()));
  await say('Di-Fr 9-18 Uhr, Sa 9-14 Uhr');
- ok(w+'px: Öffnungszeiten übernommen, KI fragt nach Ort',/Ort/.test(await last())&&(await p.evaluate(()=>JSON.stringify(doc.blocks.find(b=>b.type==='oeffnung').props))).includes('9–18'));
- await say('später');
- ok(w+'px: nach „später“ ist der Entwurf fertig und es geht um Änderungen',/Entwurf steht/.test(await last()));
+ ok(w+'px: Öffnungszeiten übernommen, Ort „Kiel“ stand schon in der ersten Nachricht und wird nicht erfragt, Entwurf fertig',/Entwurf steht/.test(await last())&&(await p.evaluate(()=>JSON.stringify(doc.blocks.find(b=>b.type==='oeffnung').props))).includes('9–18')&&(await p.evaluate(()=>doc.blocks.find(b=>b.type==='footer').props.text)).includes('Kiel'));
  await say('Farbe grün');
  ok(w+'px: Änderungswunsch wird sofort umgesetzt',(await p.evaluate(()=>doc.akzent[0]))==='#1f9d63');
  await say('mach das Raumschiff blau');
  ok(w+'px: Unverständliches wird ehrlich gemeldet',/noch nicht verstanden/.test(await last()));
  const ov=await p.evaluate(()=>{const c=document.querySelector('#chat').getBoundingClientRect();return c.right<=innerWidth+1&&c.bottom<=innerHeight+1&&c.left>=-1});ok(w+'px: Gesprächsfenster passt in den Bildschirm',ov);
+ await p.close()}
+// Bewertung 30: Gespräch prüft Antworten, versteht mehrere Angaben, passt Termine an
+{const p=await b.newPage({viewport:{width:1200,height:850}});p.on('pageerror',e=>errs.push(e.message));await p.goto('file://'+__dirname+'/index.html');await p.click('#cBtn');
+ const say=async t=>{await p.fill('#cIn',t);await p.click('#cSend');await p.waitForTimeout(350)};const last=()=>p.evaluate(()=>[...document.querySelectorAll('#cLog .bot')].pop().textContent);const nav=()=>p.evaluate(()=>doc.blocks.find(b=>b.type==='nav')&&doc.blocks.find(b=>b.type==='nav').props.marke);
+ await say('Moin');ok('N1 (30): „Moin“ baut keinen Entwurf, KI fragt nach dem Geschäft',(await p.evaluate(()=>doc.blocks.length))===0&&/Was für ein Geschäft/.test(await last()));
+ await say('Ich habe einen Friseursalon, der Salon heißt Haarwerk, wir sind Di bis Sa von 12 bis 20 Uhr da, Nummer 0431 998877');
+ const f=await p.evaluate(()=>({n:doc.blocks.find(b=>b.type==='nav').props.marke,oz:doc.blocks.find(b=>b.type==='oeffnung').props.zeiten,tb:doc.blocks.find(b=>b.type==='termin').props,ft:doc.blocks.find(b=>b.type==='footer').props.text}));
+ ok('N1 (30): mehrere Angaben in einem Satz werden übernommen ('+f.n+' | '+f.oz+')',f.n==='Haarwerk'&&/Di–Sa\|12–20/.test(f.oz)&&f.ft.includes('0431 998877'));
+ ok('N2 (30): Terminbuchung folgt den Öffnungszeiten (Tage '+f.tb.tage+', ab '+f.tb.zeiten.split(',')[0]+')',f.tb.tage==='Di,Mi,Do,Fr,Sa'&&+f.tb.zeiten.split(',')[0].slice(0,2)>=12);
+ await p.close()}
+{const p=await b.newPage({viewport:{width:1200,height:850}});p.on('pageerror',e=>errs.push(e.message));await p.goto('file://'+__dirname+'/index.html');await p.click('#cBtn');
+ const say=async t=>{await p.fill('#cIn',t);await p.click('#cSend');await p.waitForTimeout(350)};const last=()=>p.evaluate(()=>[...document.querySelectorAll('#cLog .bot')].pop().textContent);const nav=()=>p.evaluate(()=>doc.blocks.find(b=>b.type==='nav').props.marke);
+ await say('Ich bin Friseur');await say('Hab ich doch schon gesagt: Salon Haarwerk');
+ ok('N1 (30): „Hab ich doch schon gesagt: Salon Haarwerk“ ergibt den Namen nach dem Doppelpunkt ('+await nav()+')',(await nav())==='Salon Haarwerk');
+ await p.close()}
+{const p=await b.newPage({viewport:{width:1200,height:850}});p.on('pageerror',e=>errs.push(e.message));await p.goto('file://'+__dirname+'/index.html');await p.click('#cBtn');
+ const say=async t=>{await p.fill('#cIn',t);await p.click('#cSend');await p.waitForTimeout(350)};const last=()=>p.evaluate(()=>[...document.querySelectorAll('#cLog .bot')].pop().textContent);const nav=()=>p.evaluate(()=>doc.blocks.find(b=>b.type==='nav').props.marke);
+ await say('Ich bin Friseur');const vorher=await nav();await say('Moin');
+ ok('N1 (30): „Moin“ als Antwort auf die Namensfrage wird nicht Firmenname ('+await nav()+')',(await nav())===vorher&&/Firmennamen/.test(await last()));
+ await say('später');ok('N10 (30): „später“ bei der Namensfrage ist keine Sackgasse (nächste Frage: '+(await last()).slice(0,40)+')',!/Firmennamen/.test(await last())&&/Logo|Telefon|geöffnet|Entwurf/.test(await last()));
+ await p.close()}
+{const p=await b.newPage({viewport:{width:1200,height:850}});p.on('pageerror',e=>errs.push(e.message));await p.goto('file://'+__dirname+'/index.html');await p.click('#cBtn');
+ const say=async t=>{await p.fill('#cIn',t);await p.click('#cSend');await p.waitForTimeout(350)};
+ await say('Ich bin Friseur');await say('Salon Haarwerk');await say('ja');await say('später');await say('später');await say('später');
+ await say('heller bitte');const svg=await p.evaluate(()=>atob(doc.blocks.find(b=>b.type==='nav').props.logo.split(',')[1]));
+ ok('N8 (30): nach „heller bitte“ ist die Logo-Schrift dunkel (nicht weiß auf weiß)',/fill="#12151d">Salon Haarwerk/.test(svg));
+ await p.close()}
+{const p=await b.newPage({viewport:{width:1200,height:850}});p.on('pageerror',e=>errs.push(e.message));await p.goto('file://'+__dirname+'/index.html');await p.click('#cBtn');
+ const say=async t=>{await p.fill('#cIn',t);await p.click('#cSend');await p.waitForTimeout(350)};const last=()=>p.evaluate(()=>[...document.querySelectorAll('#cLog .bot')].pop().textContent);
+ await say('Ich bin Friseur');await say('Salon Haarwerk');await say('später');await say('später');await say('später');await say('später');
+ await say('Preis von Schnitt kurz auf 30 Euro');ok('N11 (30): „Preis von Schnitt kurz auf 30 Euro“ wird verstanden ('+(await last()).slice(0,60)+')',/Preis geändert.*30/.test(await last())&&(await p.evaluate(()=>doc.blocks.find(b=>b.type==='preise').props.tarife)).includes('ab 30 €'));
+ await say('Preis von Zaubertrank auf 5 Euro');ok('N11 (30): unbekannter Preisname wird ehrlich gemeldet',/nicht gefunden/.test(await last()));
  await p.close()}
 {const p=await b.newPage({viewport:{width:1200,height:850}});p.on('pageerror',e=>errs.push(e.message));await p.goto('file://'+__dirname+'/index.html');await p.click('#cBtn');
  await p.fill('#cIn','Ich bin Kfz-Gutachter, meine Nummer ist 0151 2345678');await p.click('#cSend');await p.waitForTimeout(400);

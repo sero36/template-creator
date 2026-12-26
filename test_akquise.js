@@ -14,16 +14,25 @@ for(const w of [1300,390]){
  await p.fill('#aMail','meier@example.de');await p.fill('#aMaps','https://evil.example/x');await p.click('#aAdd');
  ok(w+'px: fremder Link als Maps-Link wird abgelehnt',/Google-Maps/.test(await p.textContent('#aMsg')));
  await p.fill('#aMaps','https://maps.app.goo.gl/abc123');await p.fill('#aOrt','Kiel');await p.fill('#aAbs','Sam Test, Webstudio');await p.click('#aAdd');
- ok(w+'px: Firma ohne Webseite steht als „Keine Seite“ in der Liste',(await p.locator('#aList [data-i]').count())===1&&(await p.inputValue('#aList [data-k=status]'))==='Keine Seite');
+ ok(w+'px: Firma ohne Webseite steht mit Status „Neu“ in der Liste (nichts wird automatisch behauptet)',(await p.locator('#aList [data-i]').count())===1&&(await p.inputValue('#aList [data-k=status]'))==='Neu');
  await p.fill('#aName','Gutachter Meier');await p.fill('#aOrt','Kiel');await p.click('#aAdd');
  ok(w+'px: doppelte Firma wird abgelehnt',/schon in der Liste/.test(await p.textContent('#aMsg')));
  await p.fill('#aAbs','Sam Test, Webstudio');
  const ov=await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1);ok(w+'px: kein seitliches Überlaufen',ov);
+ p.on('dialog',d=>d.dismiss());await p.fill('#aAbs','');await p.click('[data-a=wa]');ok(w+'px: ohne Absender wird nichts vorbereitet',(await p.evaluate(()=>window.__open)).length===0);await p.fill('#aAbs','Sam Test, Webstudio');
  await p.click('[data-a=wa]');const o=await p.evaluate(()=>window.__open);
  ok(w+'px: WhatsApp öffnet nur per Klick mit Nummer 49… und Absender/Abmeldehinweis',o.length===1&&/^https:\/\/wa\.me\/494311234 56|^https:\/\/wa\.me\/49431123456\?text=/.test(o[0].replace(' ',''))&&/Sam%20Test/.test(o[0])&&/Nein/.test(decodeURIComponent(o[0])));
+ ok(w+'px: Nachricht behauptet nichts Ungeprüftes ('+decodeURIComponent(o[0]).slice(40,160)+')',!/keine Webseite|angesehen|nicht öffnen/.test(decodeURIComponent(o[0]))&&/aufmerksam geworden/.test(decodeURIComponent(o[0])));
+ ok(w+'px: Nummer „+49 (0)431 123456“ wird zu 49431123456',await p.evaluate(()=>TCAkq.akqNum('+49 (0)431 123456'))==='49431123456');
  ok(w+'px: Status danach „Kontaktiert“',(await p.inputValue('#aList [data-k=status]'))==='Kontaktiert');
  await p.selectOption('#aList [data-k=status]','Kein Interesse (nicht mehr kontaktieren)');
  ok(w+'px: bei „Kein Interesse“ gibt es keine Kontakt-Knöpfe mehr',(await p.locator('[data-a=wa]').count())===0&&(await p.locator('[data-a=mail]').count())===0);
+ // Sperre ist nicht zu umgehen: andere Schreibweise, Rechtsform, nach Löschen, Standortsuche
+ await p.fill('#aName','gutachter meier gmbh');await p.fill('#aTel','+49 431 123456');await p.fill('#aOrt','kiel');await p.click('#aAdd');
+ ok(w+'px: gesperrte Firma lässt sich nicht erneut eintragen (Schreibweise/GmbH/Nummer)',/gesperrt/.test(await p.textContent('#aMsg')));
+ await p.click('[data-a=del]');await p.fill('#aName','Gutachter Meier');await p.fill('#aTel','0431 123456');await p.click('#aAdd');
+ ok(w+'px: auch nach „Löschen“ bleibt die Firma gesperrt',/gesperrt/.test(await p.textContent('#aMsg'))&&(await p.locator('#aList [data-i]').count())===0);
+ await p.fill('#aName','Andere Firma');await p.fill('#aTel','');await p.fill('#aMail','');await p.click('#aAdd');
  await p.reload();await p.click('#stuBtn');await p.click('[data-t=akq]');
  ok(w+'px: Liste bleibt nach Neuladen erhalten',(await p.locator('#aList [data-i]').count())===1);
  await p.evaluate(()=>localStorage.removeItem('tc-akquise'));await p.reload();await p.click('#stuBtn');await p.click('[data-t=akq]');
@@ -43,7 +52,7 @@ for(const w of [1300,390]){
  ok('Treffer zeigt Webseite im Eintrag bzw. keine',/Webseite im Eintrag/.test(await p.textContent('#sOut [data-s="0"]'))&&/keine Webseite im Eintrag/.test(await p.textContent('#sOut [data-s="1"]')));
  ok('ungültige Nummer aus den Kartendaten wird verworfen',!/script/.test(await p.textContent('#sOut')));
  await p.click('[data-sa="1"]');await p.waitForTimeout(200);
- ok('Eintragen: Firma steht mit Status „Keine Seite“ in der Liste',(await p.locator('#aList [data-i]').count())===1&&(await p.inputValue('#aList [data-k=status]'))==='Keine Seite');
+ ok('Eintragen: Firma steht mit Status „Neu“ in der Liste',(await p.locator('#aList [data-i]').count())===1&&(await p.inputValue('#aList [data-k=status]'))==='Neu');
  ok('Maps-Link ist ein Google-Maps-Suchlink',/google\.com\/maps\/search/.test(await p.getAttribute('#aList a[href*="google.com"]','href')));
  mode='500';await p.fill('#sBr','Bäcker');await p.fill('#sOrt','Kiel');await p.click('#sGo');await p.waitForTimeout(300);ok('Serverfehler wird ehrlich gemeldet',/Status 500/.test(await p.textContent('#sOut')));
  mode='fail';await p.click('#sGo');await p.waitForTimeout(300);ok('Netz gesperrt: ehrlicher Hinweis, Handeingabe bleibt möglich',/nicht erreichbar/.test(await p.textContent('#sOut'))&&await p.locator('#aAdd').isVisible());
