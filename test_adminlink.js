@@ -1,0 +1,12 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const p=await b.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.goto('file://'+__dirname+'/index.html');const r=[],ok=(n,c)=>r.push((c?'OK     ':'FEHLER ')+n);
+const h=await p.evaluate(()=>{TC.load(katDoc(TC_KAT.find(s=>s.id==='zahnarzt'),'klassisch'));return TC.exportHtml()});
+const c=await b.newContext({viewport:{width:1100,height:800}});await c.route('http://tc.test/**',x=>x.fulfill({contentType:'text/html; charset=utf-8',body:h}));const q=await c.newPage();q.on('pageerror',e=>errs.push(e.message));
+await q.goto('http://tc.test/');await q.waitForTimeout(300);
+const vis=()=>q.evaluate(()=>{const a=document.querySelector('.adml');return !!a&&getComputedStyle(a).display!=='none'});
+ok('Besucher sieht keinen Verwaltungs-Link',!(await vis()));
+await q.goto('http://tc.test/#admin');await q.reload();await q.waitForTimeout(500);
+ok('Admin per #admin erreichbar (PIN-Maske oder Panel)',await q.evaluate(()=>/PIN|Verwaltung|Admin/i.test(document.body.innerText)));
+await q.goto('http://tc.test/');await q.reload();await q.waitForTimeout(400);
+ok('Nach Besuch von #admin bleibt Link für Inhaber sichtbar',await vis());
+ok('keine JS-Fehler '+errs.join('|'),!errs.length);console.log(r.join('\n'));await b.close();process.exit(r.some(x=>x.startsWith('FEHLER'))?1:0)})();
