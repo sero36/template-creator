@@ -45,7 +45,7 @@ for(const id of specs){if(ONLY&&!ONLY.split(',').includes(id))continue;
     // Anfragen
     for(const f of [...document.querySelectorAll('form[data-fc=anfrage]')]){out.forms++;
      for(const el of f.querySelectorAll('[data-l]')){const t=el.dataset.t;if(t==='datei')continue;if(el.tagName==='SELECT'){el.selectedIndex=1;continue}el.value=t==='email'?'test@example.org':t==='tel'?'0221 123456':t==='date'?new Date(Date.now()+864e5*5).toISOString().slice(0,10):t==='time'?'10:00':t.startsWith('number')?(el.min||'3'):'Testeingabe';el.dispatchEvent(new Event('input',{bubbles:true}))}
-     f.querySelector('[name=dsgvo]').checked=true;f.requestSubmit();await sleep(120);if(f.querySelector('.fmsg.ok'))out.ok++;else out.msgs.push(f.querySelector('.fmsg').textContent)}
+     f.querySelector('[name=dsgvo]').checked=true;let tries=0;for(;;){f.requestSubmit();await sleep(120);const mt=f.querySelector('.fmsg').textContent;if(!f.querySelector('.fmsg.ok')&&/geschlossen|geöffnet/.test(mt)&&tries++<8){const di2=f.querySelector('[data-t=date]');if(di2){const nd=new Date(new Date(di2.value+'T12:00:00').getTime()+864e5).toISOString().slice(0,10);di2.value=nd}const tm2=f.querySelector('[data-t=time]'),mm=mt.match(/von (\d+:\d+) bis/);if(tm2&&mm)tm2.value=mm[1].padStart(5,'0');continue}break}if(f.querySelector('.fmsg.ok'))out.ok++;else out.msgs.push(f.querySelector('.fmsg').textContent)}
     // Termine
     for(const f of [...document.querySelectorAll('form[data-fc=termin]')]){out.forms++;out.termin++;
      const di=f.querySelector('[name=datum]');let day=null;for(let i=1;i<14;i++){const d=new Date(Date.now()+864e5*i).toISOString().slice(0,10);di.value=d;di.dispatchEvent(new Event('input',{bubbles:true}));if(f.querySelector('.slot:not(.off)')){day=d;break}}
