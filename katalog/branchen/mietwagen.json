@@ -39,8 +39,8 @@
    "schritte": "Fahrzeug wählen|Klasse und Zeitraum festlegen;Reservieren|Online mit Kontaktdaten;Abholung|Übergabe mit Fahrzeugcheck;Rückgabe|Zeit und Tankstand abstimmen"
   },
   "preise": {
-   "titel": "Orientierung nach Klasse",
-   "tarife": "Kleinwagen|ab 39 €|Pro Tag, Kilometer nach Paket;Kombi|ab 59 €|Pro Tag, ideal für Familien und Gepäck;Transporter|ab 79 €|Pro Tag, für Umzug und Transport"
+   "titel": "Was im Mietpreis steckt",
+   "tarife": "Kilometer|nach Paket|Inklusivkilometer pro Tag, weitere nach gewähltem Paket;Kaution|je Fahrzeug|Wird bei der Abholung hinterlegt und bei Rückgabe freigegeben;Extras|auf Anfrage|Kindersitz, Navigation und Zusatzfahrer pro Tag buchbar"
   },
   "faq": {
    "titel": "Häufige Fragen",
