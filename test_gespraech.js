@@ -98,5 +98,8 @@ for(const w of [1200,390]){
  const dd=await f.locator('[name=datum]').evaluate(e=>{const d=new Date(Date.now()+864e5*10);return d.toISOString().slice(0,10)});await f.locator('[name=datum]').fill(dd);
  await f.locator('button[type=button]:not([disabled])').first().click().catch(()=>{});await f.locator('button[type=submit]').click();await q.waitForTimeout(300);
  const txt=await q.evaluate(()=>document.body.innerText);ok('Telefon „abc“ im Terminformular wird abgelehnt',/gültige Telefonnummer/.test(txt));await ctx.close()}
+// Bewertung 31 N6: Preisänderung gilt auch in der Terminbuchung
+{const p=await b.newPage();await p.goto('file://'+__dirname+'/index.html');const r=await p.evaluate(()=>{TC.load(katDoc(TC_KAT.find(s=>s.id==='friseur'),'klassisch'));const m=wEdit('Schnitt kurz kostet 45 Euro');return {m,t:doc.blocks.find(b=>b.type==='termin').props.leistungen.split(';')[0],pr:doc.blocks.find(b=>b.type==='preise').props.tarife.split(';')[0]}});
+ ok('N6 (31): Preis „Schnitt kurz“ 45 € in Preisliste und Terminbuchung ('+r.t+' / '+r.pr.slice(0,20)+')',/\|45$/.test(r.t)&&/45/.test(r.pr));await p.close()}
 ok('keine JS-Fehler '+errs.join('|'),!errs.length);
 r.forEach(x=>console.log(x));console.log(r.some(x=>x.startsWith('FEHLER'))?'FEHLER gesamt':'GESAMT OK');await b.close()})();

@@ -32,6 +32,14 @@ for(const w of [1300,390]){
  ok(w+'px: gesperrte Firma lässt sich nicht erneut eintragen (Schreibweise/GmbH/Nummer)',/gesperrt/.test(await p.textContent('#aMsg')));
  await p.click('[data-a=del]');await p.fill('#aName','Gutachter Meier');await p.fill('#aTel','0431 123456');await p.click('#aAdd');
  ok(w+'px: auch nach „Löschen“ bleibt die Firma gesperrt',/gesperrt/.test(await p.textContent('#aMsg'))&&(await p.locator('#aList [data-i]').count())===0);
+ // Bewertung 31 N7: weitere Umgehungsversuche
+ {const sperr=async f=>{await p.fill('#aName',f.n||'');await p.fill('#aTel',f.t||'');await p.fill('#aMail',f.m||'');await p.fill('#aUrl',f.u||'');await p.fill('#aOrt','kiel');await p.click('#aAdd');return /gesperrt/.test(await p.textContent('#aMsg'))};
+  await p.fill('#aName','Haus Sperr Test');await p.fill('#aTel','0431 998877');await p.fill('#aMail','info@sperrtest-firma.de');await p.fill('#aUrl','https://www.sperrtest-firma.de/');await p.fill('#aOrt','kiel');await p.click('#aAdd');
+  await p.selectOption('#aList [data-i="0"] [data-k=status]','Kein Interesse (nicht mehr kontaktieren)');
+  const res=[await sperr({n:'Ganz anders GmbH',u:'sperrtest-firma.de'}),await sperr({n:'Ganz anders',m:'kontakt@sperrtest-firma.de'}),await sperr({n:'Ganz anders',t:'431 998877'}),await sperr({n:'Haus Sperr Test Kiel Filiale'}),await sperr({n:'Ganz anders',m:'x@gmail.com'})];
+  ok(w+'px: Sperre gilt auch für gleiche Webseite, gleiche Firmen-Mail-Domain, Nummer ohne 0 und Namenszusatz, aber nicht für fremde Gmail-Adressen ('+res.join(',')+')',res.slice(0,4).every(Boolean)&&!res[4]);
+  await p.fill('#aName','');await p.fill('#aTel','');await p.fill('#aMail','');await p.fill('#aUrl','');
+  await p.evaluate(()=>{const l=JSON.parse(localStorage.getItem('tc-akquise')||'[]');localStorage.setItem('tc-akquise',JSON.stringify(l.filter(x=>!/^(Ganz anders|Haus Sperr)/.test(x.name))))})}
  await p.fill('#aName','Andere Firma');await p.fill('#aTel','');await p.fill('#aMail','');await p.click('#aAdd');
  await p.reload();await p.click('#stuBtn');await p.click('[data-t=akq]');
  ok(w+'px: Liste bleibt nach Neuladen erhalten',(await p.locator('#aList [data-i]').count())===1);
