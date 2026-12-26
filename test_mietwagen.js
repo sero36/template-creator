@@ -48,6 +48,6 @@ await q.click('a[href="#"]');await q.waitForTimeout(200);
 ok('Neues Auto auf Website sichtbar',(await q.locator('[data-fc=flotte]').innerText()).includes('Test Cabrio'));
 // Handy
 const h=await b.newPage({viewport:{width:390,height:844},deviceScaleFactor:2});await h.goto('file://'+OUT+'export_mietwagen.html#buchen');await h.waitForTimeout(300);
-ok('Handy: Formular einspaltig',await h.evaluate(()=>getComputedStyle(document.querySelector('.bform')).gridTemplateColumns.split(' ').length===1));
+ok('Handy: Formular einspaltig, nur Datum/Zeit-Paare zweispaltig',await h.evaluate(()=>{const f=document.querySelector('.bform');const w=[...f.children].filter(e=>e.tagName==='LABEL'&&!e.classList.contains('half')&&!e.classList.contains('chk')).every(e=>e.getBoundingClientRect().width>f.clientWidth*0.8);const hp=[...f.querySelectorAll('.half')];return w&&hp.length===4&&hp.every(e=>e.getBoundingClientRect().width<f.clientWidth*0.6)}));
 await h.screenshot({path:'screenshot_handy_buchung.png'});
 ok('keine JS-Fehler',errs.length===0);console.log(r.join('\n'),'\n'+errs.join('\n'));await b.close()})();
