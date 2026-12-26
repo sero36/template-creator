@@ -69,7 +69,7 @@ main{overflow:auto;padding:22px;display:flex;justify-content:center;align-items:
 #studio .demo{color:#e8a33d;font-size:11px;border:1px solid #e8a33d;border-radius:6px;padding:0 6px;margin-left:6px}
 #studio .step{border-left:2px solid var(--a);padding:2px 0 2px 12px;margin:0 0 10px;animation:in .3s ease}
 #studio .step b{display:block;font-size:12px;color:var(--mute);font-weight:600}
-#studio select,#studio option{background:#161a24;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:7px 9px;color-scheme:dark}#studio input[type=text],#studio input[type=password],#studio textarea{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 9px}
+#studio .btn:disabled{opacity:.4;cursor:not-allowed;filter:grayscale(.7)}#studio select,#studio option{background:#161a24;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:7px 9px;color-scheme:dark}#studio input:not([type=checkbox]):not([type=radio]):not([type=file]),#studio input[type=text],#studio input[type=password],#studio textarea{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 9px}
 #studio .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 
 .more{position:relative}.more summary{list-style:none;cursor:pointer}.more summary::-webkit-details-marker{display:none}
@@ -459,7 +459,7 @@ main{overflow:auto;padding:22px;display:flex;justify-content:center;align-items:
 <div id="msg"></div>
 <div id="tray" aria-label="Optionale Ergänzungen"></div>
 <div id="studio" role="dialog" aria-label="Studio-Konsole">
- <div class="bar"><span class="logo">◆ Studio</span><span class="tag">Prototyp</span><span class="tag" id="stand">Stand 28.12. 09:20</span><span class="sp"></span>
+ <div class="bar"><span class="logo">◆ Studio</span><span class="tag">Prototyp</span><span class="tag" id="stand">Stand 28.12. 10:00</span><span class="sp"></span>
   <div class="seg"><button class="btn on" data-t="neu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span>Neue Seite</span></button><button class="btn" data-t="vorl"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.6-2-.4-1 .2-2 1.4-2H17a4 4 0 0 0 4-4c0-5-4-10-9-10z"/><path d="M7.5 11h.01M10 7.5h.01M15 8h.01"/></svg><span>Vorlagen</span></button><button class="btn" data-t="kunden"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.5"/><path d="M3 20a6 6 0 0 1 12 0M16 5.2a3.5 3.5 0 0 1 0 6.6M18 14.5a6 6 0 0 1 3 5.5"/></svg><span>Kunden</span></button><button class="btn" data-t="fn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h3v2.5a1.5 1.5 0 1 0 3 0V4h3a1 1 0 0 1 1 1v4h-2.5a1.5 1.5 0 1 0 0 3H20v5a1 1 0 0 1-1 1h-4v-2.5a1.5 1.5 0 1 0-3 0V19H8a1 1 0 0 1-1-1v-4H4.5a1.5 1.5 0 1 1 0-3H7V5a1 1 0 0 1 1-1z"/></svg><span>Funktionen &amp; Updates</span></button></div>
   <span class="sp"></span><button class="btn" id="stuClose"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Zum Editor</span></button></div>
  <div class="body" id="stuBody"></div></div>
@@ -1098,7 +1098,8 @@ function runtime(){
    Object.keys(m.d).forEach(k=>{const v=b.props&&b.props[k];if(typeof v!=='string')p[k]=m.d[k];else if((k==='logo'||k==='src'||k==='foto')&&/^data:image\//.test(v))p[k]=v.length<2e6?v:'';else{if(v.length>4000)CUT++;p[k]=v.slice(0,4000)}});
    o.blocks.push({id:'b'+i+Math.random().toString(36).slice(2,5),type:b.type,props:p})});
   if(!o.blocks.length)throw Error('Keine gültigen Bausteine gefunden.');return o}
- function apply(nd,von,t){doc=nd;draft=null;if(doc.name)document.title=doc.name;hist.push(snap(von,t));if(hist.length>10)hist.shift();const ok=persist();renderPage();return ok}
+ const lnames=d=>{const b=((d&&d.blocks)||[]).find(x=>x.type==='termin');return b?String(b.props.leistungen||'').split(';').map(x=>x.split('|')[0].trim()).filter(Boolean):[]};
+ function apply(nd,von,t){try{const o=lnames(doc),n=lnames(nd);if(o.length&&o.length===n.length){let ch=false;o.forEach((x,i)=>{if(x!==n[i]){st.termine.forEach(tm=>{if(tm.leistung===x){tm.leistung=n[i];ch=true}})}});if(ch)save()}}catch(e){}doc=nd;draft=null;if(doc.name)document.title=doc.name;hist.push(snap(von,t));if(hist.length>10)hist.shift();const ok=persist();renderPage();return ok}
  // ---- Seite
  const page=Q('.page');
  function renderPage(){page.className='page '+doc.theme+(VARS.includes(doc.variante)?' v-'+doc.variante:'');page.style.cssText=doc.akzent?'--pa:'+doc.akzent[0]+';--pb:'+doc.akzent[1]:'';page.innerHTML=doc.blocks.map(b=>R[b.type]?R[b.type](b.props):'').join('');after()}
@@ -1188,6 +1189,7 @@ function runtime(){
    if(!d.von||!d.bis)e.push('Bitte Abhol- und Rückgabedatum wählen.');
    else if(d.von<heute)e.push('Die Abholung darf nicht in der Vergangenheit liegen.');
    else if(d.bis<=d.von)e.push('Die Rückgabe muss nach der Abholung liegen.');
+   else if(tage(d.von,d.bis)>90)e.push('Online sind Mieten bis 90 Tage buchbar. Für längere Zeiträume bitte anfragen.');
    else if(a&&!frei(a.id,d.von,d.bis))e.push('Dieses Fahrzeug ist im gewählten Zeitraum leider nicht verfügbar.');
    if(!d.dsgvo)e.push('Bitte den Datenschutzhinweisen zustimmen.');
    return{d,a,e}};
@@ -1196,7 +1198,7 @@ function runtime(){
   f.addEventListener('submit',ev=>{ev.preventDefault();const{d,a,e}=val();
    if(e.length){msg.className='fmsg full err';msg.textContent=e[0];return}
    const n=tage(d.von,d.bis),b={id:nid('B',1001,st.buchungen),kunde:d.name.trim(),email:d.email.trim(),auto:a.id,von:d.von,bis:d.bis,zeit:d.zeit||'',zeit2:d.zeit2||'',tage:n,summe:n*a.preis,status:'offen',erstellt:new Date().toISOString()};
-   st.buchungen.push(b);if(!save()){st.buchungen.pop();msg.className='fmsg full err';msg.textContent='Die Buchung konnte nicht gespeichert werden (Speicher voll oder gesperrt). Bitte erneut versuchen oder anrufen.';return}f.reset();upd();msg.className='fmsg full ok';msg.textContent=`Danke! Buchungsnummer ${b.id}: ${a.name}, ${n} Tage, ${eur(b.summe)}. Die Bestätigung folgt per E-Mail.`;
+   st.buchungen.push(b);if(!save()){st.buchungen.pop();msg.className='fmsg full err';msg.textContent='Die Buchung konnte nicht gespeichert werden (Speicher voll oder gesperrt). Bitte erneut versuchen oder anrufen.';return}f.reset();upd();msg.className='fmsg full ok';msg.textContent=`Danke! Buchungsnummer ${b.id}: ${a.name}, ${n} ${n===1?'Tag':'Tage'}, ${eur(b.summe)}. Die Bestätigung folgt per E-Mail.`;
   });
  })}
  if(fresh)after();else renderPage();
@@ -1503,7 +1505,7 @@ function vKunden(){
  <table><tr><th>Kunde</th><th>Branche</th><th>Status</th><th>Funktionen</th><th></th></tr>${S.kunden.map(c=>`<tr data-cid="${esc(c.id)}"><td><b>${esc(c.name)}</b>${c.demo?'<span class="demo">Demo</span>':''}<br><span style="color:var(--mute)">/${esc(c.slug)}${c.test?' · Testseite':''}</span></td><td>${esc(c.branche)}${c.notiz?`<br><small style="color:var(--mute)">${esc(c.notiz)}</small>`:''}</td><td>${c.demo?esc(c.status):`<select data-st aria-label="Status">${['Entwurf','live','pausiert'].map(x=>`<option${x===c.status?' selected':''}>${x}</option>`).join('')}</select>`}</td>
  <td>${Object.entries(c.fn).map(([k,v])=>`<span class="pill ${newer(S.fn[k].v,v)?'old':'ok'}">${esc(FN[k]||k)} ${esc(v)}${newer(S.fn[k].v,v)?' → '+esc(S.fn[k].v):''}</span>`).join('')||'–'}</td>
  <td>${c.doc?`<button class="btn" data-open="${esc(c.id)}">Im Editor öffnen</button>`:'<span style="color:var(--mute);font-size:12px">kein Stand gespeichert</span>'}${c.demo?'':` <button class="btn" data-del="${esc(c.id)}">Entfernen</button>`}</td></tr>`).join('')}</table>`;
- document.getElementById('kNew').onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target)),sp=KAT.find(k=>k.id===d.branche),nm=d.name.trim();if(!nm||!sp)return;const doc=katDoc(sp,d.var,nm),fn={};doc.blocks.forEach(b=>{if(FN[b.type])fn[b.type]=S.fn[b.type].v});let slug=nm.toLowerCase().replace(/[äöü]/g,m=>({ä:'ae',ö:'oe',ü:'ue'})[m]).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,39)||'kunde';if(S.kunden.some(k=>k.slug===slug))slug+='-'+(S.kunden.length+1);S.kunden.unshift({id:'k'+Date.now(),name:nm,branche:sp.name,slug,status:'Entwurf',notiz:(d.notiz||'').slice(0,120),fn,doc});save();vKunden()};
+ document.getElementById('kNew').onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target)),sp=KAT.find(k=>k.id===d.branche),nm=d.name.trim();if(!nm||!sp)return;const doc=katDoc(sp,d.var,nm),fn={};doc.blocks.forEach(b=>{if(FN[b.type])fn[b.type]=S.fn[b.type].v});let slug=nm.toLowerCase().replace(/[äöü]/g,m=>({ä:'ae',ö:'oe',ü:'ue',ß:'ss'})[m]).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,39)||'kunde';if(S.kunden.some(k=>k.slug===slug))slug+='-'+(S.kunden.length+1);S.kunden.unshift({id:'k'+Date.now(),name:nm,branche:sp.name,slug,status:'Entwurf',notiz:(d.notiz||'').slice(0,120),fn,doc});save();vKunden()};
  body.querySelectorAll('[data-st]').forEach(x=>x.onchange=()=>{const c=S.kunden.find(k=>k.id===x.closest('tr').dataset.cid);if(c){c.status=x.value;save()}});
  body.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(!confirm('Kunden aus der Liste entfernen? Die Seite selbst wird nicht gelöscht, nur der Eintrag.'))return;S.kunden=S.kunden.filter(k=>k.id!==b.dataset.del);save();vKunden()});
  body.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{const c=S.kunden.find(x=>x.id===b.dataset.open);loadJson(JSON.stringify(c.doc));open(false);window.TC_tab&&TC_tab('web')});
