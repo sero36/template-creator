@@ -55,4 +55,11 @@ const g=(d,t)=>d.blocks.find(x=>x.type===t);
  const ug=await p.evaluate(()=>{wBuild('Friseur',new Set(wSuggest('Friseur').ids),'modern');const before=JSON.stringify(doc.blocks.find(x=>x.type==='oeffnung').props);const m=wEdit('Öffnungszeiten Mo-Fr 25-30 Uhr');return {m,same:before===JSON.stringify(doc.blocks.find(x=>x.type==='oeffnung').props)||/gibt es nicht/.test(m||''),termin:doc.blocks.find(x=>x.type==='termin').props.zeiten}});
  ok('N9 (31): „25-30 Uhr“ wird abgelehnt statt eingetragen ('+(ug.m||'').slice(0,70)+')',/gibt es nicht/.test(ug.m||''));
  const ug2=await sess('friseur',['Öffnungszeiten Mo-Fr 25-30 Uhr']);ok('N9 (31): Kunden-Admin lehnt „25-30 Uhr“ ab ('+ug2.out[0].slice(0,80)+')',/gibt es nicht/.test(ug2.out[0])&&(!ug2.d||g(ug2.d,'termin').props.zeiten.split(',').every(x=>+x.slice(0,2)<24)))}
+// Bewertung 32 N4: Preisänderung bei abweichenden Namen überall gleich
+{const {d}=await sess('massage-spa',['Hot Stone kostet 99 Euro']);const tt=g(d,'termin').props.leistungen,pp=g(d,'preise').props.tarife;
+ ok('N4 (32): Kunden-Admin „Hot Stone“ 99 € in Preisliste und Buchung ('+(/Hot-Stone-Massage\|75\|99/.test(tt))+','+(/Hot Stone\|99/.test(pp))+')',/Hot-Stone-Massage\|75\|99/.test(tt)&&/Hot Stone\|99/.test(pp));
+ const y=await sess('yoga-studio',['Probestunde kostet 15 Euro']);const k=g(y.d,'katalog').props.items,ty=g(y.d,'termin').props.leistungen,py=g(y.d,'preise').props.tarife;
+ ok('N4 (32): Kunden-Admin „Probestunde“ 15 € auf Kurskarte, Buchung und Preisliste',/Probestunde Einsteiger\|[^|]*\|15\|/.test(k)&&/Probestunde Einsteiger\|60\|15/.test(ty)&&/Probestunde\|15/.test(py));
+ const e=await p.evaluate(()=>{TC.load(katDoc(TC_KAT.find(s=>s.id==='massage-spa'),'klassisch'));wEdit('Hot Stone kostet 99 Euro');return {t:doc.blocks.find(b=>b.type==='termin').props.leistungen,p:doc.blocks.find(b=>b.type==='preise').props.tarife}});
+ ok('N4 (32): Gespräch/Editor „Hot Stone“ 99 € in Preisliste und Buchung',/Hot-Stone-Massage\|75\|99/.test(e.t)&&/Hot Stone\|99/.test(e.p))}
 ok('keine JS-Fehler '+errs.join('|'),errs.length===0);console.log(r.join('\n'));await b.close()})();
