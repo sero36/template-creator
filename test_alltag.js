@@ -26,6 +26,7 @@ ok('N1: Teiländerung (nur Sa) lässt Termine Di–Fr unverändert und weist dar
 await q.evaluate(()=>{localStorage.clear()});await q.goto('http://tc.test/?r1#admin');await q.reload();if(await q.locator('#pin').count()){await q.fill('#pin','1234');await q.click('#pinGo')}await q.click('[data-tab=prompt]');
 o=await run('Öffnungszeiten auf Di-Sa 10 bis 16 Uhr');await q.click('#prDo');await q.waitForTimeout(150);d=await doc();te=d.blocks.find(x=>x.type==='termin').props;
 ok('N1: alle Termintage geändert: keine Termine ab 16 Uhr ('+te.zeiten+')',te.zeiten.split(',').every(x=>{const h=+x.split(':')[0];return h>=10&&h<16}));
+ok('N5 (28): neue Zeit überschreibt alte Zeilen der Tage, keine Widersprüche ('+d.blocks.find(x=>x.type==='oeffnung').props.zeiten+')',d.blocks.find(x=>x.type==='oeffnung').props.zeiten.split(';').filter(r=>!/geschlossen/.test(r)).length===1&&/Di–Sa\|10–16/.test(d.blocks.find(x=>x.type==='oeffnung').props.zeiten.replace('-','–')));
 await q.evaluate(()=>{localStorage.clear()});await q.goto('http://tc.test/?r2#admin');await q.reload();if(await q.locator('#pin').count()){await q.fill('#pin','1234');await q.click('#pinGo')}await q.click('[data-tab=prompt]');
 o=await run('Schnitt lang mit Föhnen kostet 60 Euro');await q.click('#prDo');await q.waitForTimeout(150);d=await doc();te=d.blocks.find(x=>x.type==='termin').props.leistungen;
 ok('N2: „Schnitt lang“ geändert, „Schnitt kurz“ unverändert ('+te.split(';').slice(0,2).join(' / ')+')',/Schnitt lang mit Föhnen\|60\|60/.test(te)&&/Schnitt kurz mit Föhnen\|45\|42/.test(te));
