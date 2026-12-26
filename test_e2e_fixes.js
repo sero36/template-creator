@@ -150,4 +150,6 @@ await form('Dora');const l=await ids();ok('K1: nach Löschen keine doppelte Numm
  await w.click('#undo');await w.waitForTimeout(1100);const n2=await w.evaluate(()=>JSON.parse(localStorage.getItem('tc-editor-autosave')).doc.blocks.length);
  await w.click('#undo');await w.waitForTimeout(1100);const n3=await w.evaluate(()=>localStorage.getItem('tc-editor-autosave'));
  ok('N15: Rückgängig ändert den Entwurf ('+n1+' → '+n2+' → '+(n3===null?'leer':'noch da')+')',n1===2&&n2===1&&n3===null);await e.close()}
+// Kurzname mit Umlaut
+{const e=await b.newContext();const w=await e.newPage();await w.goto('file://'+__dirname+'/index.html');const sg=await w.evaluate(()=>{TC.load(katDoc(TC_KAT.find(s=>s.id==='zahnarzt'),'klassisch','Büro Weiß'));return TC.exportHtml().match(/"slug":"([^"]*)"/)[1]});ok('Adresskürzel mit Umlauten: '+sg,sg==='buero-weiss');await e.close()}
 ok('keine JS-Fehler '+errs.join('|'),!errs.length);console.log(r.join('\n'));await b.close()})();

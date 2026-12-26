@@ -457,7 +457,7 @@ main{overflow:auto;padding:22px;display:flex;justify-content:center;align-items:
 <div id="msg"></div>
 <div id="tray" aria-label="Optionale Ergänzungen"></div>
 <div id="studio" role="dialog" aria-label="Studio-Konsole">
- <div class="bar"><span class="logo">◆ Studio</span><span class="tag">Prototyp</span><span class="tag" id="stand">Stand 28.12. 06:40</span><span class="sp"></span>
+ <div class="bar"><span class="logo">◆ Studio</span><span class="tag">Prototyp</span><span class="tag" id="stand">Stand 28.12. 07:00</span><span class="sp"></span>
   <div class="seg"><button class="btn on" data-t="neu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span>Neue Seite</span></button><button class="btn" data-t="vorl"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.6-2-.4-1 .2-2 1.4-2H17a4 4 0 0 0 4-4c0-5-4-10-9-10z"/><path d="M7.5 11h.01M10 7.5h.01M15 8h.01"/></svg><span>Vorlagen</span></button><button class="btn" data-t="kunden"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.5"/><path d="M3 20a6 6 0 0 1 12 0M16 5.2a3.5 3.5 0 0 1 0 6.6M18 14.5a6 6 0 0 1 3 5.5"/></svg><span>Kunden</span></button><button class="btn" data-t="fn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h3v2.5a1.5 1.5 0 1 0 3 0V4h3a1 1 0 0 1 1 1v4h-2.5a1.5 1.5 0 1 0 0 3H20v5a1 1 0 0 1-1 1h-4v-2.5a1.5 1.5 0 1 0-3 0V19H8a1 1 0 0 1-1-1v-4H4.5a1.5 1.5 0 1 1 0-3H7V5a1 1 0 0 1 1-1z"/></svg><span>Funktionen &amp; Updates</span></button></div>
   <span class="sp"></span><button class="btn" id="stuClose"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Zum Editor</span></button></div>
  <div class="body" id="stuBody"></div></div>
@@ -789,7 +789,7 @@ const CAR_VAN='<svg viewBox="0 0 120 48" width="100%" height="64" aria-hidden="t
 function carFor(k){k=String(k||'').toLowerCase();return /transport|lieferwagen|kasten/.test(k)?CAR_TRANS:/kombi|touring|variant/.test(k)?CAR_KOMBI:/elektro|e-auto|\bev\b/.test(k)?CAR_MINI.replace('</svg>','<path d="M64 22l-6 7h5l-3 6" stroke-width="2" fill="currentColor"/></svg>'):/van|bus/.test(k)?CAR_VAN:/suv|gelände|ssuv/.test(k)?CAR_SUV:/klein|mini|city|elektro|e-/.test(k)?CAR_MINI:CAR_SVG}
 function dl(n,m,d){return tcSave(n,new Blob([d],{type:m}))}
 $('#expJson').onclick=()=>dl('template.json','application/json',JSON.stringify(doc,null,2));
-const slug=()=>(doc.name||'seite').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'seite';
+const slug=()=>(doc.name||'seite').toLowerCase().replace(/[äöüß]/g,m=>({ä:'ae',ö:'oe',ü:'ue',ß:'ss'})[m]).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'seite';
 function exportHtml(){
  const fl=doc.blocks.find(b=>b.type==='flotte'),
   autos=P(fl?fl.props.autos:DEF_AUTOS).map(([name,klasse,preis,sitze,getriebe],i)=>({id:'a'+(i+1),name,klasse,preis:+preis||0,sitze,getriebe})),
@@ -1450,7 +1450,7 @@ function vNeu(){
    out.insertAdjacentHTML('beforeend',`<div class="row" style="margin-top:12px"><button class="btn pri" id="sEd">Im Editor öffnen</button><input type="text" id="sName" value="${esc(a.name)}" style="max-width:260px" aria-label="Kundenname"><button class="btn" id="sCust">Als Kunde anlegen</button></div>`);
    $s('#sEd').onclick=()=>{runImport(html,base);open(false);window.TC_tab&&TC_tab('web')};
    $s('#sCust').onclick=()=>{const nm=$s('#sName').value.trim()||a.name,fn={};bl.forEach(([t])=>{if(FN[t])fn[t]=S.fn[t].v});
-    S.kunden.unshift({id:'k'+Date.now(),name:nm,branche:a.typ,slug:nm.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,39),status:'Entwurf',fn,doc:{name:nm,theme:'modern',blocks:bl.map(([type,props])=>({type,props}))}});save();tab='kunden';root.querySelectorAll('.bar .seg .btn').forEach(x=>x.classList.toggle('on',x.dataset.t==='kunden'));draw()};
+    S.kunden.unshift({id:'k'+Date.now(),name:nm,branche:a.typ,slug:nm.toLowerCase().replace(/[äöüß]/g,m=>({ä:'ae',ö:'oe',ü:'ue',ß:'ss'})[m]).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,39),status:'Entwurf',fn,doc:{name:nm,theme:'modern',blocks:bl.map(([type,props])=>({type,props}))}});save();tab='kunden';root.querySelectorAll('.bar .seg .btn').forEach(x=>x.classList.toggle('on',x.dataset.t==='kunden'));draw()};
   }catch(e){out.innerHTML=`<p class="sub">Fehler: ${esc(e.message)}</p>`}};
 }
 
