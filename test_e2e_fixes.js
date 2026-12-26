@@ -1,0 +1,20 @@
+// Fehler aus dem Durchspiel: K1 (Nummernvergabe nach Löschen), K2 (Überschrift ändern hängt keine zweite Seite an)
+const {chromium}=require('playwright');const path=require('path');
+(async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:1300,height:900}});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.goto('file://'+path.join(__dirname,'index.html'));const r=[],ok=(n,c)=>r.push((c?'OK     ':'FEHLER ')+n);
+await p.evaluate(()=>TC.load(katDoc(TC_KAT.find(s=>s.id==='baeckerei'),'klassisch')));
+const n0=await p.evaluate(()=>TC.doc.blocks.length);
+for(const w of ['Ändere die Überschrift auf „Frisch aus dem Ofen“','Ändere die Überschrift der Bäckerei auf Brot mit Liebe']){await p.fill('#kiIn',w);await p.click('#kiGo').catch(()=>p.keyboard.press('Enter'));await p.waitForTimeout(300)}
+const d=await p.evaluate(()=>({n:TC.doc.blocks.length,navs:TC.doc.blocks.filter(x=>x.type==='nav').length,heros:TC.doc.blocks.filter(x=>x.type==='hero').length,foots:TC.doc.blocks.filter(x=>x.type==='footer').length,h:TC.doc.blocks.find(x=>x.type==='hero').props.titel}));
+ok('K2: Blockzahl unverändert, je ein Kopf/Hero/Fuß '+JSON.stringify(d),d.n===n0&&d.navs===1&&d.heros===1&&d.foots===1);
+ok('K2: Überschrift geändert: '+d.h,/Brot mit Liebe/.test(d.h));
+const html=await p.evaluate(()=>TC.exportHtml());
+const q=await ctx.newPage();q.on('pageerror',e=>errs.push(e.message));await q.route('http://tc.test/**',x=>x.fulfill({contentType:'text/html; charset=utf-8',body:html}));
+const form=async(name)=>{await q.goto('http://tc.test/');await q.waitForTimeout(200);const f=q.locator('form[data-fc]').first();for(const i of await f.locator('input:not([type=checkbox]):not([type=file]),textarea').all()){const t=await i.getAttribute('type'),nm=await i.getAttribute('name');try{await i.fill(/mail/i.test(nm||'')||t==='email'?'a@b.de':t==='date'?'2030-01-02':t==='time'?'10:00':t==='number'?'2':t==='tel'?'0123456':name)}catch(e){}}for(const s of await f.locator('select').all())try{await s.selectOption({index:1})}catch(e){}const cb=f.locator('input[name=dsgvo]');if(await cb.count())await cb.check();await f.locator('button[type=submit]').click();await q.waitForTimeout(300)};
+const kids=await q.evaluate(()=>1);
+await form('Anna');await form('Bert');await form('Carla');
+const ids=async()=>q.evaluate(()=>{const k=Object.keys(localStorage).find(k=>/^tc-/.test(k)&&!/-(doc|hist)$/.test(k));return JSON.parse(localStorage.getItem(k)).anfragen.map(a=>a.id+':'+(Object.values(a.felder).find(v=>/^(Anna|Bert|Carla)$/.test(v))||'?'))});
+ok('K1: drei Anfragen, eindeutige Nummern '+JSON.stringify(await ids()),new Set((await ids()).map(x=>x.split(':')[0])).size===3);
+await q.evaluate(()=>{const k=Object.keys(localStorage).find(k=>/^tc-/.test(k)&&!/-(doc|hist)$/.test(k));const s=JSON.parse(localStorage.getItem(k));s.anfragen=s.anfragen.filter(a=>a.id!==s.anfragen[0].id);localStorage.setItem(k,JSON.stringify(s))});
+await form('Dora');const l=await ids();ok('K1: nach Löschen keine doppelte Nummer '+JSON.stringify(l),new Set(l.map(x=>x.split(':')[0])).size===l.length);
+ok('keine JS-Fehler '+errs.join('|'),!errs.length);console.log(r.join('\n'));await b.close()})();

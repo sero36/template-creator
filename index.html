@@ -453,7 +453,7 @@ main{overflow:auto;padding:22px;display:flex;justify-content:center;align-items:
 <div id="msg"></div>
 <div id="tray" aria-label="Optionale Ergänzungen"></div>
 <div id="studio" role="dialog" aria-label="Studio-Konsole">
- <div class="bar"><span class="logo">◆ Studio</span><span class="tag">Prototyp</span><span class="tag" id="stand">Stand 27.12. 17:40</span><span class="sp"></span>
+ <div class="bar"><span class="logo">◆ Studio</span><span class="tag">Prototyp</span><span class="tag" id="stand">Stand 27.12. 18:20</span><span class="sp"></span>
   <div class="seg"><button class="btn on" data-t="neu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span>Neue Seite</span></button><button class="btn" data-t="vorl"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.6-2-.4-1 .2-2 1.4-2H17a4 4 0 0 0 4-4c0-5-4-10-9-10z"/><path d="M7.5 11h.01M10 7.5h.01M15 8h.01"/></svg><span>Vorlagen</span></button><button class="btn" data-t="kunden"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.5"/><path d="M3 20a6 6 0 0 1 12 0M16 5.2a3.5 3.5 0 0 1 0 6.6M18 14.5a6 6 0 0 1 3 5.5"/></svg><span>Kunden</span></button><button class="btn" data-t="fn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h3v2.5a1.5 1.5 0 1 0 3 0V4h3a1 1 0 0 1 1 1v4h-2.5a1.5 1.5 0 1 0 0 3H20v5a1 1 0 0 1-1 1h-4v-2.5a1.5 1.5 0 1 0-3 0V19H8a1 1 0 0 1-1-1v-4H4.5a1.5 1.5 0 1 1 0-3H7V5a1 1 0 0 1 1-1z"/></svg><span>Funktionen &amp; Updates</span></button></div>
   <span class="sp"></span><button class="btn" id="stuClose"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Zum Editor</span></button></div>
  <div class="body" id="stuBody"></div></div>
@@ -625,7 +625,7 @@ const say=m=>{$('#msg').textContent=m;setTimeout(()=>$('#msg').textContent='',40
 async function ki(){
  const txt=$('#kiIn').value.trim();if(!txt)return;
  if(doc.blocks.length){const m=wEdit(txt);if(m){say(m);$('#kiIn').value='';return}
-  if($('#stufe').value==='0'&&!typen().some(([k,re])=>re.test(txt.toLowerCase()))&&!/landing|seite\b|website|webseite|homepage|baue|erstelle/i.test(txt)){say('Das habe ich nicht verstanden. Versuch z. B. „füge Öffnungszeiten hinzu“, „entferne die FAQ“ oder „mach es hell“.');return}}
+  if($('#stufe').value==='0'&&!/landing|baue|erstelle|neue seite|neue webseite|neue website/i.test(txt)){say('Das habe ich nicht verstanden. Versuch z. B. „füge Öffnungszeiten hinzu“, „entferne die FAQ“ oder „mach es hell“.');return}}
  say('KI baut …');
  try{const res=await KI[$('#stufe').value](txt),bl=validate(res);if(!bl.length)throw Error('Keine gültigen Bausteine');
   commit();doc.name=res.name||doc.name;if(res.typ)doc.quelle={...doc.quelle,typ:res.typ};bl.forEach(([t,p])=>doc.blocks.push(mk(t,p)));sel=null;draw();say(`${bl.length} Bausteine hinzugefügt (Undo möglich)`);$('#kiIn').value=''}
@@ -748,6 +748,7 @@ function wEdit(txt){
  const t=txt.toLowerCase();
  if(!/(^|\s)(füge|ergänze|entferne|lösche|nimm|mach|ändere|stelle|verschieb|setze|schiebe|färbe)|hinzu|dazu\b|entfern|\bweg\b|\bohne\b|\braus\b|heller|dunkler|design|\bfarbe\b|nach (oben|unten)/.test(t))return null;
  const FARBEN=[[/\brot\b/,['#e5484d','#f2994a'],'Rot'],[/\bblau\b/,['#2f6bff','#27c1e8'],'Blau'],[/\bgrün\b/,['#1f9d63','#8bcf3f'],'Grün'],[/orange/,['#f2761f','#ffb347'],'Orange'],[/lila|violett/,['#7b4dff','#c25bff'],'Violett'],[/rosa|pink/,['#e8508f','#ff8fb1'],'Rosa'],[/türkis/,['#0fb5ae','#4dd0e1'],'Türkis'],[/gelb|gold/,['#e2a400','#ffcf4d'],'Gelb']];
+ {const m=txt.match(/(?:überschrift|titel|headline)[^"„“]*?(?:auf|zu|in|:)\s*["„“]?(.{3,90}?)["“”]?\s*$/i);if(m&&/ändere|setze|mach|ersetze|nenne|stelle/i.test(t)){const h=doc.blocks.find(b=>b.type==='hero');if(h){commit();h.props.titel=m[1].trim();draw();return'Überschrift: „'+m[1].trim()+'“ (Rückgängig möglich).'}}}
  if(/farbe|akzent|färbe|\bin (rot|blau|grün|orange|lila|violett|rosa|pink|türkis|gelb)/.test(t)){const f=FARBEN.find(([re])=>re.test(t));if(f){commit();doc.akzent=f[1];draw();return'Akzentfarbe: '+f[2]+' (Rückgängig möglich).'}}
  if(/verschieb|schiebe|nach (oben|unten)|setze.*(oben|unten)/.test(t)&&/oben|unten/.test(t)){const up=/oben/.test(t),w=WISH.find(w=>WKEY[w.id].test(t)&&!(w.id==='anfrage'&&/termin|angebot/.test(t)));
   const i=w?doc.blocks.findIndex(b=>wishOf(b.type,b.props)===w.id):-1;if(i<0)return'Welchen Baustein soll ich verschieben? Nenne ihn, z. B. „verschiebe die FAQ nach oben“.';
@@ -1071,6 +1072,7 @@ function runtime(){
  st.anfragen=st.anfragen||[];st.bestellungen=st.bestellungen||[];st.termine=st.termine||[];
  const save=()=>{try{localStorage.setItem(K,JSON.stringify(st));return true}catch(e){return false}};save();
  const EMAIL=/^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+ const nid=(p,b,l)=>p+(l.reduce((m,x)=>{const n=parseInt(String(x.id).slice(1),10);return n>m?n:m},b-1)+1);
  const mem={},SS={get:k=>{try{return sessionStorage.getItem(k)}catch(e){return mem[k]??null}},set:(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){mem[k]=v}},del:k=>{try{sessionStorage.removeItem(k)}catch(e){delete mem[k]}}};
  let doc=null,hist=[];try{doc=JSON.parse(localStorage.getItem(K+'-doc'))}catch(e){}try{hist=JSON.parse(localStorage.getItem(K+'-hist'))||[]}catch(e){}
  const fresh=!doc;if(fresh)doc=JSON.parse(JSON.stringify(cfg.doc));
@@ -1107,7 +1109,7 @@ function runtime(){
   const msg=Q('.fmsg',f),d=Object.fromEntries(new FormData(f)),err=t=>{msg.className='fmsg full err';msg.textContent=t};
   if(!d.name.trim()||!d.adr.trim())return err('Bitte Name und Adresse angeben.');if(!EMAIL.test(d.email))return err('Bitte eine gültige E-Mail-Adresse angeben.');if(!d.dsgvo)return err('Bitte den Datenschutzhinweisen zustimmen.');
   const pos=Object.keys(cart).filter(i=>cart[i]>0).map(i=>{const k=st.katalog.find(x=>x.id===i);return k&&{name:k.name+(sizes[i]?' (Gr. '+sizes[i]+')':''),menge:cart[i],preis:k.preis}}).filter(Boolean);if(!pos.length)return err('Der Warenkorb ist leer.');
-  const o={id:'O'+(2001+st.bestellungen.length),kunde:d.name.trim(),email:d.email.trim(),adr:d.adr.trim(),pos,summe:pos.reduce((x,p)=>x+p.preis*p.menge,0),status:'offen',erstellt:Date.now()};
+  const o={id:nid('O',2001,st.bestellungen),kunde:d.name.trim(),email:d.email.trim(),adr:d.adr.trim(),pos,summe:pos.reduce((x,p)=>x+p.preis*p.menge,0),status:'offen',erstellt:Date.now()};
   st.bestellungen.push(o);if(!save()){st.bestellungen.pop();return err('Speicher voll.')}
   cart={};sizes={};renderCart(`Danke! Bestellung ${o.id} (${eur(o.summe)}) ist eingegangen. Die Bestätigung folgt per E-Mail.`)});
  function renderAutos(){
@@ -1121,7 +1123,7 @@ function runtime(){
      if(t==='datei'){for(const file of [...el.files].slice(0,4)){const u=await new Promise(res=>readImg(file,1000,x=>res(x)));if(u)fotos.push(u)}continue}
      const v=el.value.trim();if(el.dataset.req&&!v)return err(`Bitte „${l}“ ausfüllen.`);if(t==='email'&&v&&!EMAIL.test(v))return err('Bitte eine gültige E-Mail-Adresse angeben.');out.push([l,v])}
     if(!Q('[name=dsgvo]',f).checked)return err('Bitte den Datenschutzhinweisen zustimmen.');
-    const a={id:'A'+(3001+st.anfragen.length),typ:f.dataset.typ,felder:out,fotos,status:'offen',erstellt:Date.now()};
+    const a={id:nid('A',3001,st.anfragen),typ:f.dataset.typ,felder:out,fotos,status:'offen',erstellt:Date.now()};
     st.anfragen.push(a);if(!save()){st.anfragen.pop();return err('Speicher voll – bitte weniger oder kleinere Fotos senden.')}
     f.reset();msg.className='fmsg full ok';msg.textContent=`Danke! Ihre Anfrage ${a.id} ist eingegangen. Wir melden uns bei Ihnen.`})});
 
@@ -1141,7 +1143,7 @@ function runtime(){
     if(taken(d.datum,pick)){draw();return err('Dieses Zeitfenster wurde gerade vergeben. Bitte ein anderes wählen.')}
     if(!d.name||d.name.trim().length<2)return err('Bitte den Namen angeben.');if(!EMAIL.test(d.email||''))return err('Bitte eine gültige E-Mail-Adresse angeben.');
     if(!Q('[name=dsgvo]',f).checked)return err('Bitte den Datenschutzhinweisen zustimmen.');
-    const t={id:'T'+(5001+st.termine.length),leistung:l[0],minuten:+l[1]||0,preis:parseFloat(String(l[2]).replace(',','.'))||0,datum:d.datum,zeit:pick,kunde:d.name.trim(),email:d.email.trim(),tel:(d.tel||'').trim(),status:'offen',erstellt:Date.now()};
+    const t={id:nid('T',5001,st.termine),leistung:l[0],minuten:+l[1]||0,preis:parseFloat(String(l[2]).replace(',','.'))||0,datum:d.datum,zeit:pick,kunde:d.name.trim(),email:d.email.trim(),tel:(d.tel||'').trim(),status:'offen',erstellt:Date.now()};
     st.termine.push(t);if(!save()){st.termine.pop();return err('Speicher voll.')}
     f.reset();draw();msg.className='fmsg full ok';msg.textContent=`Danke! Termin ${t.id}: ${t.leistung} am ${dt(t.datum)} um ${t.zeit} Uhr. Die Bestätigung folgt per E-Mail.`})});
   QA('form[data-fc=buchung]',page).forEach(f=>{
@@ -1160,7 +1162,7 @@ function runtime(){
   f.addEventListener('input',upd);
   f.addEventListener('submit',ev=>{ev.preventDefault();const{d,a,e}=val();
    if(e.length){msg.className='fmsg full err';msg.textContent=e[0];return}
-   const n=tage(d.von,d.bis),b={id:'B'+(1001+st.buchungen.length),kunde:d.name.trim(),email:d.email.trim(),auto:a.id,von:d.von,bis:d.bis,zeit:d.zeit||'',zeit2:d.zeit2||'',tage:n,summe:n*a.preis,status:'offen',erstellt:new Date().toISOString()};
+   const n=tage(d.von,d.bis),b={id:nid('B',1001,st.buchungen),kunde:d.name.trim(),email:d.email.trim(),auto:a.id,von:d.von,bis:d.bis,zeit:d.zeit||'',zeit2:d.zeit2||'',tage:n,summe:n*a.preis,status:'offen',erstellt:new Date().toISOString()};
    st.buchungen.push(b);save();f.reset();upd();msg.className='fmsg full ok';msg.textContent=`Danke! Buchungsnummer ${b.id}: ${a.name}, ${n} Tage, ${eur(b.summe)}. Die Bestätigung folgt per E-Mail.`;
   });
  })}
