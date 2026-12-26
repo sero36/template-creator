@@ -62,4 +62,16 @@ const g=(d,t)=>d.blocks.find(x=>x.type===t);
  ok('N4 (32): Kunden-Admin „Probestunde“ 15 € auf Kurskarte, Buchung und Preisliste',/Probestunde Einsteiger\|[^|]*\|15\|/.test(k)&&/Probestunde Einsteiger\|60\|15/.test(ty)&&/Probestunde\|15/.test(py));
  const e=await p.evaluate(()=>{TC.load(katDoc(TC_KAT.find(s=>s.id==='massage-spa'),'klassisch'));wEdit('Hot Stone kostet 99 Euro');return {t:doc.blocks.find(b=>b.type==='termin').props.leistungen,p:doc.blocks.find(b=>b.type==='preise').props.tarife}});
  ok('N4 (32): Gespräch/Editor „Hot Stone“ 99 € in Preisliste und Buchung',/Hot-Stone-Massage\|75\|99/.test(e.t)&&/Hot Stone\|99/.test(e.p))}
+// Bewertung 32 N11/N15: Alltagssätze im Kunden-Admin
+{const fall=[
+ ['zahnarzt','Sprechzeiten Mo-Do 8-18 Uhr, Fr 8-12 Uhr',d=>/Mo–Do\|8–18/.test(g(d,'oeffnung').props.zeiten)&&/Fr\|8–12/.test(g(d,'oeffnung').props.zeiten)],
+ ['friseur','Samstag machen wir zu',d=>/Sa\|geschlossen/.test(g(d,'oeffnung').props.zeiten)&&!/Sa/.test(g(d,'termin').props.tage)],
+ ['friseur','Montag und Dienstag ist Ruhetag',d=>/(Mo, Di|Mo–Di)\|geschlossen/.test(g(d,'oeffnung').props.zeiten)&&!/Mo|Di/.test(g(d,'termin').props.tage)],
+ ['friseur','Montags geschlossen, sonst 9 bis 19 Uhr',d=>/Mo\|geschlossen/.test(g(d,'oeffnung').props.zeiten)&&/Di–So\|9–19|Di, Mi, Do, Fr, Sa, So\|9–19/.test(g(d,'oeffnung').props.zeiten)],
+ ['friseur','Unsere neue Mailadresse lautet neu@beispiel-salon.de',d=>/neu@beispiel-salon\.de/.test(g(d,'footer').props.text)&&!/salonhaarlinie\.de/.test(g(d,'footer').props.text)],
+ ['friseur','Telefon 0431 998877 und Mail info@mein-salon.de',d=>/0431 998877/.test(g(d,'footer').props.text)&&/info@mein-salon\.de/.test(g(d,'footer').props.text)],
+ ['friseur','Unsere Adresse ist Hafenstraße 5, 24103 Kiel',d=>/Hafenstraße 5, 24103 Kiel/.test(g(d,'footer').props.text)],
+ ['friseur','Der Salon heißt jetzt Klingenwerk',d=>g(d,'nav').props.marke==='Klingenwerk'&&/Klingenwerk/.test(g(d,'footer').props.text)&&!/Haarlinie/.test(g(d,'footer').props.text)]];
+ const bad=[];for(const [id,satz,chk] of fall){const {d,out}=await sess(id,[satz]);if(!chk(d))bad.push(satz+' → '+out[0].slice(0,60))}
+ ok('N11/N15 (32): acht Alltagssätze im Kunden-Admin werden richtig übernommen ('+(bad.join(' ; ')||'8 geprüft')+')',bad.length===0)}
 ok('keine JS-Fehler '+errs.join('|'),errs.length===0);console.log(r.join('\n'));await b.close()})();
