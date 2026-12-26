@@ -40,7 +40,7 @@
   },
   "preise": {
    "titel": "Was im Mietpreis steckt",
-   "tarife": "Kilometer|nach Paket|Inklusivkilometer pro Tag, weitere nach gewähltem Paket;Kaution|je Fahrzeug|Wird bei der Abholung hinterlegt und bei Rückgabe freigegeben;Extras|auf Anfrage|Kindersitz, Navigation und Zusatzfahrer pro Tag buchbar"
+   "tarife": "Kaution|ab 200 €|Wird bei der Abholung hinterlegt und bei Rückgabe freigegeben;Kilometer|150 km pro Tag|Inklusive, weitere Kilometer nach gewähltem Paket;Extras|ab 5 € pro Tag|Kindersitz, Navigation und Zusatzfahrer buchbar"
   },
   "faq": {
    "titel": "Häufige Fragen",
