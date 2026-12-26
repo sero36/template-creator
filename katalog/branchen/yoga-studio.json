@@ -35,7 +35,7 @@
     "titel": "Kurs oder Probestunde buchen",
     "button": "Platz verbindlich buchen",
     "hinweis": "Bitte bringe ein Handtuch mit und komme zehn Minuten früher. Absagen bis vier Stunden vorher kostenlos.",
-    "leistungen": "Probestunde Einsteiger|60|10;Hatha Yoga|75|16;Vinyasa Flow|75|16;Yin Yoga am Abend|75|16;Rücken-Yoga|60|16",
+    "leistungen": "Probestunde Einsteiger|60|10|Mo 17:30;Hatha Yoga|75|16|Mo 09:00,Mi 09:00;Vinyasa Flow|75|16|Di 19:00,Do 19:00;Yin Yoga am Abend|75|16|Fr 19:00;Rücken-Yoga|60|16|Sa 10:30",
     "tage": "Mo,Di,Mi,Do,Fr,Sa",
     "zeiten": "07:30!,09:00,10:30,17:30!,19:00!,20:30!"
    }

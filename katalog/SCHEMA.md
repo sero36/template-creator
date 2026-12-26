@@ -29,7 +29,7 @@ Eine Datei je Branche: `katalog/branchen/<id>.json`. Aus jeder Branche entstehen
 
 ## Funktionsbausteine in `kern` (`[typ, props]`)
 - `anfrage`: `{titel, typ, felder, button}`. `felder` = `Label*\|feldtyp;…`, `*` = Pflicht, Feldtypen: `text,email,tel,date,time,number,area,datei` sowie `wahl:Option1,Option2,…` (Auswahlliste). Mindestens Name, Kontakt (E-Mail oder Telefon).
-- `termin`: `{titel, button, hinweis, leistungen, tage, zeiten}`. `leistungen` = `Name\|Minuten\|Preis in €;…` (Preis `0` = auf Anfrage), `tage` = z. B. `Mo,Di,Mi,Do,Fr`, `zeiten` = Uhrzeiten `HH:MM` mit `,` (Slots); ein angehängtes `!` (z. B. `16:30!`) gilt nur Mo–Fr. Doppelbuchungen werden automatisch verhindert.
+- `termin`: `{titel, button, hinweis, leistungen, tage, zeiten}`. `leistungen` = `Name\|Minuten\|Preis in €[\|Mo 09:00,Mi 09:00];…` (optionale 4. Spalte = feste Kurstage mit Uhrzeiten, dann gelten nur diese Termine) (Preis `0` = auf Anfrage), `tage` = z. B. `Mo,Di,Mi,Do,Fr`, `zeiten` = Uhrzeiten `HH:MM` mit `,` (Slots); ein angehängtes `!` (z. B. `16:30!`) gilt nur Mo–Fr. Doppelbuchungen werden automatisch verhindert.
 - `katalog`: `{titel, modus, items}`. `modus` = `anzeige` oder `shop`. `items` = `Name\|Kategorie\|Preis\|Beschreibung;…` (4–8 Einträge, Preis als Zahl mit Komma, `0` = ohne Preis).
 - `flotte` + `buchung`: nur für Fahrzeug-/Geräte-Vermietung (feste Beispieldaten, keine Props nötig: `{}`).
 
