@@ -1,5 +1,5 @@
 {
- "id":"steuerberater","name":"Steuerberatung","gruppe":"Dienstleistung",
+ "id":"steuerberater","name":"Steuerberatung","gruppe":"Dienstleistung", "motiv": "steuerberater",
  "erkennung":"steuerberater|steuerberatung|steuererklärung|buchhaltung|jahresabschluss|lohnabrechnung|finanzamt|betriebsprüfung",
  "marke":"Kanzlei Grünewald & Partner","titel":"Steuern klar geregelt, Zahlen im Griff","unter":"Persönliche Steuerberatung für Selbstständige, Familien und kleine Unternehmen. Erstgespräch online buchbar.",
  "links":"Leistungen;Ablauf;Erstgespräch;Kontakt","navButton":"Erstgespräch buchen","heroButtons":["Erstgespräch buchen","Leistungen ansehen"],

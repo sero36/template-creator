@@ -1,5 +1,5 @@
 {
- "id":"musikschule","name":"Musikschule","gruppe":"Bildung & Sport","motiv":"dienstleistung",
+ "id":"musikschule","name":"Musikschule","gruppe":"Bildung & Sport","motiv": "musikschule",
  "erkennung":"musikschule|instrumentalunterricht|klavierunterricht|gitarrenunterricht|gesangsunterricht|schlagzeug|probestunde|musikunterricht",
  "marke":"Tonwerk Musikschule","titel":"Musik lernen, die zu dir passt","unter":"Klavier, Gitarre, Gesang und mehr. Probestunde anfragen und den passenden Platz finden.",
  "links":"Instrumente;Preise;Probestunde;Kontakt","navButton":"Probestunde anfragen","heroButtons":["Probestunde anfragen","Instrumente ansehen"],

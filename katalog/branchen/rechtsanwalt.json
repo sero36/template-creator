@@ -1,5 +1,5 @@
 {
- "id":"rechtsanwalt","name":"Rechtsanwaltskanzlei","gruppe":"Dienstleistung",
+ "id":"rechtsanwalt","name":"Rechtsanwaltskanzlei","gruppe":"Dienstleistung", "motiv": "rechtsanwalt",
  "erkennung":"rechtsanwalt|rechtsanwältin|anwaltskanzlei|erstberatung|arbeitsrecht|mietrecht|familienrecht|verkehrsrecht",
  "marke":"Kanzlei Voss & Reinhardt","titel":"Ihr Recht, sorgfältig vertreten","unter":"Beratung und Vertretung in Arbeits-, Miet- und Familienrecht. Erstberatung online anfragen, Rückmeldung in der Regel am nächsten Werktag.",
  "links":"Rechtsgebiete;Anwälte;Erstberatung;Kontakt","navButton":"Erstberatung anfragen","heroButtons":["Erstberatung anfragen","Rechtsgebiete"],

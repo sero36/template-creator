@@ -1,7 +1,7 @@
 {
  "id": "umzug-transport",
  "name": "Umzug und Transport",
- "gruppe": "Dienstleistung",
+ "gruppe": "Dienstleistung", "motiv": "umzug-transport",
  "erkennung": "umzug|umzugsunternehmen|transport|möbeltransport|entrümpelung|möbelmontage|halteverbot|umzugshelfer",
  "marke": "Trageteam Berger",
  "titel": "Umziehen ohne Stress",

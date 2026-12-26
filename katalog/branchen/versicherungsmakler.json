@@ -1,5 +1,5 @@
 {
- "id":"versicherungsmakler","name":"Versicherungsmakler","gruppe":"Dienstleistung",
+ "id":"versicherungsmakler","name":"Versicherungsmakler","gruppe":"Dienstleistung", "motiv": "versicherungsmakler",
  "erkennung":"versicherungsmakler|versicherung|haftpflicht|berufsunfähigkeit|hausrat|vergleich|vorsorge|schadenmeldung",
  "marke":"Schutzgarten Versicherungsmakler","titel":"Versicherungen, die zu Ihnen passen","unter":"Unabhängiger Vergleich von Tarifen für Privatpersonen und Betriebe. Beratung per Telefon, Video oder vor Ort.",
  "links":"Leistungen;Ablauf;Beratung;Kontakt","navButton":"Beratung anfragen","heroButtons":["Beratung anfragen","Leistungen ansehen"],

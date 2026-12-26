@@ -1,7 +1,7 @@
 {
  "id": "fahrdienst-taxi",
  "name": "Fahrdienst und Taxi",
- "gruppe": "Mobilität",
+ "gruppe": "Mobilität", "motiv": "fahrdienst-taxi",
  "erkennung": "taxi|fahrdienst|flughafentransfer|krankenfahrt|kleinbus|personenbeförderung|vorbestellen|transfer",
  "marke": "Stadtfahrt Neumann",
  "titel": "Pünktlich ankommen, entspannt fahren",

@@ -1,5 +1,5 @@
 {
- "id":"immobilienmakler","name":"Immobilienmakler","gruppe":"Dienstleistung",
+ "id":"immobilienmakler","name":"Immobilienmakler","gruppe":"Dienstleistung", "motiv": "immobilienmakler",
  "erkennung":"immobilienmakler|immobilien|maklerin|wohnung verkaufen|haus verkaufen|besichtigung|wertermittlung|exposé",
  "marke":"Hausgold Immobilien Nordlicht","titel":"Das passende Zuhause finden und verkaufen","unter":"Ausgewählte Immobilien in Hamburg und Umgebung. Besichtigung anfragen oder Ihre Immobilie bewerten lassen.",
  "links":"Objekte;Bewertung;Ablauf;Kontakt","navButton":"Besichtigung anfragen","heroButtons":["Objekte ansehen","Wert ermitteln lassen"],

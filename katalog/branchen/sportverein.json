@@ -1,5 +1,5 @@
 {
- "id":"sportverein","name":"Sportverein","gruppe":"Bildung & Sport",
+ "id":"sportverein","name":"Sportverein","gruppe":"Bildung & Sport", "motiv": "sportverein",
  "erkennung":"sportverein|verein|mitgliedschaft|probetraining|jugendabteilung|vereinssport|turnier|trainingszeiten",
  "marke":"SV Rotbuche 1927","titel":"Bewegung, Gemeinschaft, Spaß","unter":"Fußball, Turnen und Tischtennis für Kinder, Jugendliche und Erwachsene. Komm zum Probetraining und lerne uns kennen.",
  "links":"Sportarten;Termine;Mitglied werden;Kontakt","navButton":"Probetraining","heroButtons":["Probetraining anfragen","Aktuelles ansehen"],

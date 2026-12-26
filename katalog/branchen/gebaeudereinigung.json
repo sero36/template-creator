@@ -1,7 +1,7 @@
 {
  "id": "gebaeudereinigung",
  "name": "Gebäudereinigung",
- "gruppe": "Dienstleistung",
+ "gruppe": "Dienstleistung", "motiv": "gebaeudereinigung",
  "erkennung": "gebäudereinigung|büroreinigung|treppenhausreinigung|glasreinigung|unterhaltsreinigung|grundreinigung|hausmeisterdienst|fensterreinigung",
  "marke": "Klarblick Service",
  "titel": "Saubere Räume ohne Aufwand für Sie",

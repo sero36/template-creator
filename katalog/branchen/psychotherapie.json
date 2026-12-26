@@ -1,5 +1,5 @@
 {
- "id":"psychotherapie","name":"Psychotherapeutische Praxis","gruppe":"Gesundheit",
+ "id":"psychotherapie","name":"Psychotherapeutische Praxis","gruppe":"Gesundheit", "motiv": "psychotherapie",
  "erkennung":"psychotherapie|psychotherapeut|verhaltenstherapie|erstgespräch|psychologisch|tiefenpsychologie|beratungsgespräch|therapieplatz",
  "marke":"Praxis Stillwasser","titel":"Ein erstes Gespräch, vertraulich und ohne Druck","unter":"Psychotherapeutische Praxis in ruhiger Lage. Schreiben Sie uns kurz, wir melden uns diskret zurück.",
  "links":"Angebot;Ablauf;Anfrage;Kontakt","navButton":"Erstgespräch anfragen","heroButtons":["Erstgespräch anfragen","So läuft es ab"],

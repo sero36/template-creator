@@ -1,5 +1,5 @@
 {
- "id":"saas-startup","name":"SaaS-Startup","gruppe":"Technik",
+ "id":"saas-startup","name":"SaaS-Startup","gruppe":"Technik", "motiv": "saas-startup",
  "erkennung":"saas|software|startup|cloud-software|dashboard|abonnement|demo|workflow-tool",
  "marke":"Taktwerk","titel":"Projekte planen statt Tabellen pflegen","unter":"Die Web-App für kleine Teams: Aufgaben, Zeiten und Berichte an einem Ort. Zeigen wir Ihnen in einer Demo.",
  "links":"Funktionen;Preise;Demo;Kontakt","navButton":"Demo vereinbaren","heroButtons":["Demo vereinbaren","Preise ansehen"],

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" aria-hidden="true">
+<defs>
+<linearGradient id="ct-a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--pa)"/><stop offset="1" stop-color="var(--pb)"/></linearGradient>
+<linearGradient id="ct-b" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--pb)"/><stop offset="1" stop-color="var(--pa)"/></linearGradient>
+<linearGradient id="ct-w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".98"/><stop offset="1" stop-color="#fff" stop-opacity=".72"/></linearGradient>
+<path id="ct-s" d="M0 -22 L5 -5 L22 0 L5 5 L0 22 L-5 5 L-22 0 L-5 -5 Z"/>
+</defs>
+<circle cx="320" cy="240" r="205" fill="#fff" fill-opacity=".12"/>
+<circle cx="320" cy="240" r="165" fill="none" stroke="#fff" stroke-opacity=".3" stroke-dasharray="2 9" stroke-width="2"/>
+<ellipse cx="320" cy="425" rx="250" ry="18" fill="#000" fill-opacity=".15"/>
+<rect x="40" y="378" width="560" height="12" rx="6" fill="#fff" fill-opacity=".55"/>
+<rect x="56" y="390" width="528" height="7" rx="3.500" fill="#000" fill-opacity=".12"/>
+<g transform="translate(185 0)">
+<path d="M-70 330 L-80 378 M70 330 L80 378" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+<rect x="-16" y="360" width="32" height="18" rx="4" fill="#fff"/>
+<path d="M0 360 C-11 348 -5 342 0 330 C5 342 11 348 0 360 Z" fill="url(#ct-b)" stroke="#fff" stroke-width="2"/>
+<path d="M-88 294 C-88 232 -50 206 0 206 C50 206 88 232 88 294 Z" fill="#000" fill-opacity=".14" transform="translate(5 6)"/>
+<rect x="-92" y="300" width="184" height="30" rx="10" fill="url(#ct-a)" stroke="#fff" stroke-width="3"/>
+<rect x="-98" y="292" width="196" height="12" rx="6" fill="#fff"/>
+<path d="M-88 292 C-88 232 -50 206 0 206 C50 206 88 232 88 292 Z" fill="url(#ct-w)"/>
+<path d="M0 206 C50 206 88 232 88 292 H0 Z" fill="#000" fill-opacity=".09"/>
+<path d="M-70 280 C-70 244 -46 224 -20 218" fill="none" stroke="var(--pa)" stroke-opacity=".4" stroke-width="7" stroke-linecap="round"/>
+<rect x="-5" y="192" width="10" height="16" fill="#fff"/>
+<rect x="-22" y="182" width="44" height="12" rx="6" fill="url(#ct-a)" stroke="#fff" stroke-width="3"/>
+<path d="M-80 318 H80" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>
+</g>
+<g transform="translate(385 0)">
+<ellipse cx="5" cy="381" rx="52" ry="8" fill="#000" fill-opacity=".18"/>
+<ellipse cx="0" cy="374" rx="44" ry="8" fill="#fff"/>
+<rect x="-8" y="352" width="16" height="22" rx="4" fill="#fff" fill-opacity=".92"/>
+<ellipse cx="5" cy="346" rx="108" ry="20" fill="#000" fill-opacity=".16"/>
+<ellipse cx="0" cy="340" rx="108" ry="20" fill="url(#ct-w)" stroke="#fff" stroke-width="2"/>
+<ellipse cx="0" cy="340" rx="86" ry="14" fill="none" stroke="var(--pa)" stroke-opacity=".4" stroke-width="2"/>
+<g>
+<rect x="-96" y="310" width="36" height="16" rx="5" fill="#fff"/><circle cx="-78" cy="306" r="9" fill="url(#ct-a)" stroke="#fff" stroke-width="2"/><circle cx="-81" cy="303" r="2.500" fill="#fff"/>
+<rect x="-44" y="310" width="36" height="16" rx="5" fill="#fff"/><circle cx="-26" cy="306" r="9" fill="url(#ct-b)" stroke="#fff" stroke-width="2"/><circle cx="-29" cy="303" r="2.500" fill="#fff"/>
+<rect x="8" y="310" width="36" height="16" rx="5" fill="#fff"/><circle cx="26" cy="306" r="9" fill="url(#ct-a)" stroke="#fff" stroke-width="2"/><circle cx="23" cy="303" r="2.500" fill="#fff"/>
+<rect x="60" y="310" width="36" height="16" rx="5" fill="#fff"/><circle cx="78" cy="306" r="9" fill="url(#ct-b)" stroke="#fff" stroke-width="2"/><circle cx="75" cy="303" r="2.500" fill="#fff"/>
+<rect x="-70" y="324" width="36" height="16" rx="5" fill="#fff" stroke="#000" stroke-opacity=".08" stroke-width="2"/><circle cx="-52" cy="320" r="9" fill="url(#ct-b)" stroke="#fff" stroke-width="2"/><circle cx="-55" cy="317" r="2.500" fill="#fff"/>
+<rect x="-18" y="324" width="36" height="16" rx="5" fill="#fff" stroke="#000" stroke-opacity=".08" stroke-width="2"/><circle cx="0" cy="320" r="9" fill="url(#ct-a)" stroke="#fff" stroke-width="2"/><circle cx="-3" cy="317" r="2.500" fill="#fff"/>
+<rect x="34" y="324" width="36" height="16" rx="5" fill="#fff" stroke="#000" stroke-opacity=".08" stroke-width="2"/><circle cx="52" cy="320" r="9" fill="url(#ct-b)" stroke="#fff" stroke-width="2"/><circle cx="49" cy="317" r="2.500" fill="#fff"/>
+</g>
+</g>
+<g transform="translate(527 378)">
+<ellipse cx="3" cy="3" rx="24" ry="5" fill="#000" fill-opacity=".16"/>
+<ellipse cx="0" cy="0" rx="24" ry="5" fill="#fff" fill-opacity=".92"/>
+<rect x="-3" y="-86" width="6" height="86" rx="3" fill="#fff" fill-opacity=".9"/>
+<path d="M-34 -190 H34 C38 -130 20 -86 0 -86 C-20 -86 -38 -130 -34 -190 Z" fill="#fff" fill-opacity=".28" stroke="#fff" stroke-opacity=".85" stroke-width="3"/>
+<path d="M-33 -146 H33 C30 -118 18 -94 0 -94 C-18 -94 -30 -118 -33 -146 Z" fill="url(#ct-b)"/>
+<path d="M-24 -178 C-28 -152 -24 -128 -14 -110" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="4" stroke-linecap="round"/>
+<ellipse cx="0" cy="-190" rx="34" ry="6" fill="#fff" fill-opacity=".35" stroke="#fff" stroke-opacity=".8" stroke-width="2"/>
+</g>
+<g transform="translate(582 378)">
+<ellipse cx="3" cy="3" rx="20" ry="4" fill="#000" fill-opacity=".16"/>
+<ellipse cx="0" cy="0" rx="20" ry="4" fill="#fff" fill-opacity=".92"/>
+<rect x="-2.500" y="-100" width="5" height="100" rx="2.500" fill="#fff" fill-opacity=".9"/>
+<path d="M-15 -230 H15 C17 -180 13 -112 0 -102 C-13 -112 -17 -180 -15 -230 Z" fill="#fff" fill-opacity=".28" stroke="#fff" stroke-opacity=".85" stroke-width="3"/>
+<path d="M-14 -205 H14 C15 -170 12 -118 0 -108 C-12 -118 -15 -170 -14 -205 Z" fill="#fff" fill-opacity=".6"/>
+<g fill="#fff"><circle cx="-4" cy="-140" r="2.500"/><circle cx="4" cy="-162" r="2"/><circle cx="-3" cy="-186" r="2"/><circle cx="3" cy="-124" r="1.800"/></g>
+<path d="M-9 -222 C-11 -190 -9 -160 -6 -134" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>
+</g>
+<g fill="#fff"><use href="#ct-s" transform="translate(120 130) scale(.8)" fill-opacity=".9"/><use href="#ct-s" transform="translate(300 110) scale(.55)" fill-opacity=".8"/><use href="#ct-s" transform="translate(470 150) scale(.45)" fill-opacity=".8"/>
+<circle cx="80" cy="240" r="4" fill-opacity=".6"/><circle cx="600" cy="250" r="4" fill-opacity=".5"/><circle cx="560" cy="110" r="5" fill-opacity=".6"/>
+<path d="M60 430 h16 M68 422 v16 M560 430 h14 M567 423 v14" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/></g>
+</svg>

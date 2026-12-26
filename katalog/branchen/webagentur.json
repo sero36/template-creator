@@ -1,5 +1,5 @@
 {
- "id":"webagentur","name":"Webagentur","gruppe":"Technik",
+ "id":"webagentur","name":"Webagentur","gruppe":"Technik", "motiv": "webagentur",
  "erkennung":"webagentur|webdesign|webseite|website erstellen|onlineshop|suchmaschinenoptimierung|relaunch|webentwicklung",
  "marke":"Pixelhof Studio","titel":"Websites, die Anfragen bringen","unter":"Design, Entwicklung und Betreuung für kleine und mittlere Unternehmen. Projektanfrage mit Ziel und Budget in zwei Minuten.",
  "links":"Leistungen;Referenzen;Projekt;Kontakt","navButton":"Projekt anfragen","heroButtons":["Projekt anfragen","Referenzen ansehen"],

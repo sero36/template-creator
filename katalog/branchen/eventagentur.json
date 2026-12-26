@@ -1,5 +1,5 @@
 {
- "id":"eventagentur","name":"Eventagentur","gruppe":"Freizeit & Reisen",
+ "id":"eventagentur","name":"Eventagentur","gruppe":"Freizeit & Reisen", "motiv": "eventagentur",
  "erkennung":"eventagentur|veranstaltung|firmenfeier|firmenevent|eventplanung|sommerfest|catering|eventtechnik",
  "marke":"Kulisse Events","titel":"Events, an die man sich gern erinnert","unter":"Planung und Durchführung von Firmenfeiern, Jubiläen und Messeauftritten. Schildern Sie Anlass, Datum und Gästezahl.",
  "links":"Formate;Ablauf;Eventanfrage;Kontakt","navButton":"Event anfragen","heroButtons":["Event anfragen","Unsere Formate"],

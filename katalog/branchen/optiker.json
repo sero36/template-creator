@@ -1,5 +1,5 @@
 {
- "id":"optiker","name":"Optiker und Augenoptik","gruppe":"Handel",
+ "id":"optiker","name":"Optiker und Augenoptik","gruppe":"Handel", "motiv": "optiker",
  "erkennung":"optiker|augenoptik|brillen|brillenfassung|sehtest|gleitsichtbrille|kontaktlinsen|brillenglas",
  "marke":"Klarblick Augenoptik","titel":"Scharf sehen, gut aussehen","unter":"Sehtest, Brillenanpassung und eine Auswahl an Fassungen. Termin online, Anprobe vor Ort.",
  "links":"Fassungen;Service;Termin;Kontakt","navButton":"Termin buchen","heroButtons":["Sehtest buchen","Fassungen ansehen"],

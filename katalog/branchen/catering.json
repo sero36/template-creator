@@ -1,5 +1,5 @@
 {
- "id":"catering","name":"Catering und Partyservice","gruppe":"Gastronomie",
+ "id":"catering","name":"Catering und Partyservice","gruppe":"Gastronomie", "motiv": "catering",
  "erkennung":"catering|partyservice|firmenfeier|buffet|hochzeitsessen|menüservice|eventverpflegung|fingerfood",
  "marke":"Tafelwerk Catering","titel":"Gutes Essen für besondere Anlässe","unter":"Buffets, Menüs und Fingerfood für Firmenfeier, Hochzeit und Familienfest. Schreib uns Datum und Personenzahl.",
  "links":"Menüs;Anfrage;Ablauf;Kontakt","navButton":"Angebot anfragen","heroButtons":["Angebot anfragen","Menüs ansehen"],

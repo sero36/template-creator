@@ -1,5 +1,5 @@
 {
- "id":"hotel-pension","name":"Hotel und Pension","gruppe":"Freizeit & Reisen",
+ "id":"hotel-pension","name":"Hotel und Pension","gruppe":"Freizeit & Reisen", "motiv": "hotel-pension",
  "erkennung":"pension|hotel|zimmer|übernachtung|frühstücksbuffet|ferienwohnung|gästezimmer|urlaub",
  "marke":"Pension Seeblick Hirschau","titel":"Ankommen und abschalten","unter":"Helle Zimmer, Frühstück mit regionalen Produkten und Wege direkt ab Haus. Frag dein Wunschdatum an.",
  "links":"Zimmer;Anfrage;Umgebung;Kontakt","navButton":"Zimmer anfragen","heroButtons":["Zimmer anfragen","Zimmer ansehen"],

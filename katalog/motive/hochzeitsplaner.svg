@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" aria-hidden="true">
+<defs>
+<linearGradient id="hz-a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--pa)"/><stop offset="1" stop-color="var(--pb)"/></linearGradient>
+<linearGradient id="hz-b" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--pb)"/><stop offset="1" stop-color="var(--pa)"/></linearGradient>
+<linearGradient id="hz-w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".98"/><stop offset="1" stop-color="#fff" stop-opacity=".72"/></linearGradient>
+<path id="hz-s" d="M0 -22 L5 -5 L22 0 L5 5 L0 22 L-5 5 L-22 0 L-5 -5 Z"/>
+<path id="hz-h" d="M0 24 C-34 -2 -24 -30 -8 -26 C-3 -25 0 -20 0 -16 C0 -20 3 -25 8 -26 C24 -30 34 -2 0 24 Z"/>
+<g id="hz-f"><circle cy="-10" r="9" stroke="#000" stroke-opacity=".12" stroke-width="1"/><circle cy="-10" r="9" transform="rotate(72)" stroke="#000" stroke-opacity=".12" stroke-width="1"/><circle cy="-10" r="9" transform="rotate(144)" stroke="#000" stroke-opacity=".12" stroke-width="1"/><circle cy="-10" r="9" transform="rotate(216)" stroke="#000" stroke-opacity=".12" stroke-width="1"/><circle cy="-10" r="9" transform="rotate(288)" stroke="#000" stroke-opacity=".12" stroke-width="1"/><circle r="6" fill="url(#hz-a)" stroke="#fff" stroke-width="1.500"/></g>
+</defs>
+<circle cx="320" cy="240" r="205" fill="#fff" fill-opacity=".12"/>
+<circle cx="320" cy="240" r="165" fill="none" stroke="#fff" stroke-opacity=".3" stroke-dasharray="2 9" stroke-width="2"/>
+<ellipse cx="320" cy="425" rx="260" ry="18" fill="#000" fill-opacity=".15"/>
+<path d="M190 385 V215 A130 130 0 0 1 450 215 V385 Z" fill="#fff" fill-opacity=".1"/>
+<path d="M190 385 V215 A130 130 0 0 1 450 215 V385" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="12" stroke-linecap="round"/>
+<path d="M190 385 V215 A130 130 0 0 1 450 215 V385" fill="none" stroke="var(--pa)" stroke-opacity=".35" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>
+<g fill="#fff" fill-opacity=".6"><ellipse cx="200" cy="190" rx="14" ry="6" transform="rotate(-50 200 190)"/><ellipse cx="222" cy="128" rx="14" ry="6" transform="rotate(-30 222 128)"/><ellipse cx="288" cy="92" rx="14" ry="6" transform="rotate(-8 288 92)"/><ellipse cx="352" cy="92" rx="14" ry="6" transform="rotate(8 352 92)"/><ellipse cx="418" cy="128" rx="14" ry="6" transform="rotate(30 418 128)"/><ellipse cx="440" cy="190" rx="14" ry="6" transform="rotate(50 440 190)"/></g>
+<use href="#hz-f" transform="translate(190 215) scale(1.200)" fill="#fff"/>
+<use href="#hz-f" transform="translate(207 150) scale(1.100)" fill="url(#hz-b)"/>
+<use href="#hz-f" transform="translate(255 102) scale(1.300)" fill="#fff"/>
+<use href="#hz-f" transform="translate(320 85) scale(1.500)" fill="url(#hz-b)"/>
+<use href="#hz-f" transform="translate(385 102) scale(1.300)" fill="#fff"/>
+<use href="#hz-f" transform="translate(433 150) scale(1.100)" fill="url(#hz-b)"/>
+<use href="#hz-f" transform="translate(450 215) scale(1.200)" fill="#fff"/>
+<use href="#hz-f" transform="translate(190 300) scale(.9)" fill="url(#hz-b)"/>
+<use href="#hz-f" transform="translate(450 300) scale(.9)" fill="url(#hz-b)"/>
+<ellipse cx="326" cy="390" rx="136" ry="10" fill="#000" fill-opacity=".16"/>
+<ellipse cx="320" cy="380" rx="128" ry="14" fill="url(#hz-w)" stroke="#fff" stroke-opacity=".8" stroke-width="2"/>
+<rect x="232" y="316" width="176" height="62" rx="10" fill="url(#hz-w)"/>
+<path d="M320 316 H398 A10 10 0 0 1 408 326 V368 A10 10 0 0 1 398 378 H320 Z" fill="#000" fill-opacity=".08"/>
+<rect x="232" y="340" width="176" height="12" fill="url(#hz-a)"/>
+<path d="M240 346 H400" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="0 14" stroke-linecap="round"/>
+<rect x="262" y="262" width="116" height="56" rx="9" fill="url(#hz-w)"/>
+<path d="M320 262 H369 A9 9 0 0 1 378 271 V309 A9 9 0 0 1 369 318 H320 Z" fill="#000" fill-opacity=".08"/>
+<rect x="262" y="290" width="116" height="10" fill="url(#hz-b)"/>
+<path d="M270 295 H370" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="0 12" stroke-linecap="round"/>
+<rect x="292" y="214" width="56" height="50" rx="8" fill="url(#hz-w)"/>
+<path d="M320 214 H340 A8 8 0 0 1 348 222 V256 A8 8 0 0 1 340 264 H320 Z" fill="#000" fill-opacity=".08"/>
+<rect x="292" y="238" width="56" height="9" fill="url(#hz-a)"/>
+<use href="#hz-f" transform="translate(246 316) scale(.8)" fill="url(#hz-b)"/>
+<use href="#hz-f" transform="translate(394 316) scale(.8)" fill="url(#hz-b)"/>
+<use href="#hz-f" transform="translate(272 262) scale(.6)" fill="#fff"/>
+<use href="#hz-h" transform="translate(320 195) scale(.8)" fill="#000" fill-opacity=".14" x="3" y="4"/>
+<use href="#hz-h" transform="translate(320 195) scale(.8)" fill="url(#hz-b)" stroke="#fff" stroke-width="3.500" stroke-linejoin="round"/>
+<g transform="translate(100 345)">
+<ellipse cx="0" cy="44" rx="56" ry="6" fill="#000" fill-opacity=".16"/>
+<ellipse cx="-24" cy="3" rx="34" ry="38" fill="none" stroke="#000" stroke-opacity=".14" stroke-width="12" transform="translate(4 4)"/>
+<ellipse cx="-24" cy="0" rx="34" ry="38" fill="none" stroke="#fff" stroke-width="12"/>
+<ellipse cx="-24" cy="0" rx="34" ry="38" fill="none" stroke="var(--pa)" stroke-opacity=".3" stroke-width="2"/>
+<ellipse cx="24" cy="0" rx="34" ry="38" fill="none" stroke="url(#hz-a)" stroke-width="12"/>
+<ellipse cx="24" cy="0" rx="34" ry="38" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3"/>
+<path d="M0 -27 A34 38 0 0 1 10 0" fill="none" stroke="#fff" stroke-width="12"/>
+<path d="M24 -60 L36 -46 L24 -32 L12 -46 Z" fill="#fff" stroke="var(--pb)" stroke-width="3" stroke-linejoin="round"/>
+<path d="M18 -46 L24 -52 L30 -46" fill="none" stroke="var(--pa)" stroke-opacity=".5" stroke-width="2"/>
+</g>
+<use href="#hz-h" transform="translate(540 300) scale(1.600)" fill="#000" fill-opacity=".14" x="3" y="4"/>
+<use href="#hz-h" transform="translate(540 300) scale(1.600)" fill="url(#hz-b)" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+<use href="#hz-h" transform="translate(520 160) scale(.7)" fill="#fff" fill-opacity=".9"/>
+<g fill="#fff"><use href="#hz-s" transform="translate(110 150) scale(.8)" fill-opacity=".9"/><use href="#hz-s" transform="translate(560 200) scale(.5)" fill-opacity=".8"/><use href="#hz-s" transform="translate(130 250) scale(.4)" fill-opacity=".8"/>
+<circle cx="70" cy="240" r="4" fill-opacity=".6"/><circle cx="595" cy="110" r="4" fill-opacity=".5"/><circle cx="90" cy="90" r="3" fill-opacity=".5"/>
+<path d="M550 420 h16 M558 412 v16 M70 430 h14 M77 423 v14" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/></g>
+</svg>

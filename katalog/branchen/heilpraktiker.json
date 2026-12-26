@@ -1,5 +1,5 @@
 {
- "id":"heilpraktiker","name":"Heilpraktikerpraxis","gruppe":"Gesundheit",
+ "id":"heilpraktiker","name":"Heilpraktikerpraxis","gruppe":"Gesundheit", "motiv": "heilpraktiker",
  "erkennung":"heilpraktiker|naturheilkunde|akupunktur|ganzheitlich|osteopathie|naturheilpraxis|schröpfen|phytotherapie",
  "marke":"Naturheilpraxis Birkenhain","titel":"Naturheilkundliche Begleitung mit Zeit","unter":"Ausführliches Erstgespräch und ergänzende Verfahren. Termin online buchen, keine Notfallversorgung.",
  "links":"Angebot;Über mich;Termin;Kontakt","navButton":"Termin buchen","heroButtons":["Termin buchen","Mein Angebot"],

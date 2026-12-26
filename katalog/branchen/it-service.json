@@ -1,5 +1,5 @@
 {
- "id":"it-service","name":"IT-Service","gruppe":"Technik",
+ "id":"it-service","name":"IT-Service","gruppe":"Technik", "motiv": "it-service",
  "erkennung":"it-service|it-dienstleister|computerhilfe|netzwerk|wartungsvertrag|datensicherung|systemhaus|fernwartung",
  "marke":"Bytekern IT-Service","titel":"IT, die einfach läuft","unter":"Support, Wartung und Datensicherung für Büros und kleine Betriebe. Anfrage senden oder Wartungsvertrag vergleichen.",
  "links":"Leistungen;Wartung;Anfrage;Kontakt","navButton":"Support anfragen","heroButtons":["Support anfragen","Wartungspakete"],

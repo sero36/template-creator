@@ -1,5 +1,5 @@
 {
- "id":"fotograf","name":"Fotografie","gruppe":"Freizeit & Reisen",
+ "id":"fotograf","name":"Fotografie","gruppe":"Freizeit & Reisen", "motiv": "fotograf",
  "erkennung":"fotograf|fotografin|fotoshooting|portraitfotos|hochzeitsfotos|businessfotos|familienfotos|bewerbungsfotos",
  "marke":"Atelier Lichtwerk","titel":"Bilder, die Ihre Geschichte erzählen","unter":"Portrait, Familie, Business und Events. Shooting anfragen, Pakete vergleichen, Ergebnisse als Online-Galerie erhalten.",
  "links":"Galerie;Pakete;Shooting;Kontakt","navButton":"Shooting anfragen","heroButtons":["Shooting anfragen","Pakete ansehen"],

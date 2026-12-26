@@ -1,5 +1,5 @@
 {
- "id":"hochzeitsplaner","name":"Hochzeitsplanung","gruppe":"Freizeit & Reisen",
+ "id":"hochzeitsplaner","name":"Hochzeitsplanung","gruppe":"Freizeit & Reisen", "motiv": "hochzeitsplaner",
  "erkennung":"hochzeitsplaner|hochzeitsplanung|hochzeit|trauung|weddingplanner|brautpaar|freie trauung|polterabend",
  "marke":"Zwei Ringe Hochzeitsplanung","titel":"Euer Tag, entspannt geplant","unter":"Wir begleiten euch von der ersten Idee bis zum letzten Tanz. Lernt uns in einem unverbindlichen Kennenlerngespräch kennen.",
  "links":"Pakete;Ablauf;Kennenlernen;Kontakt","navButton":"Kennenlernen anfragen","heroButtons":["Kennenlernen anfragen","Pakete ansehen"],

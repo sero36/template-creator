@@ -1,5 +1,5 @@
 {
- "id":"ingenieurbuero-vermessung","name":"Ingenieurbüro für Vermessung","gruppe":"Technik",
+ "id":"ingenieurbuero-vermessung","name":"Ingenieurbüro für Vermessung","gruppe":"Technik", "motiv": "ingenieurbuero-vermessung",
  "erkennung":"vermessung|vermessungsbüro|vermessungsingenieur|grenzfeststellung|lageplan|gebäudeeinmessung|absteckung|geländeaufnahme",
  "marke":"Messwerk Tiefenbach","titel":"Genaue Daten für sichere Bauprojekte","unter":"Lagepläne, Absteckungen und Geländeaufnahmen für Bauherren, Architekten und Gemeinden. Auftrag mit Frist einfach anfragen.",
  "links":"Leistungen;Ablauf;Auftrag;Kontakt","navButton":"Auftrag anfragen","heroButtons":["Auftrag anfragen","Leistungen ansehen"],
