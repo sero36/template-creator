@@ -322,6 +322,7 @@ main{overflow:auto;padding:22px;display:flex;justify-content:center;align-items:
 .page .item .bk{margin-top:12px;align-self:flex-start;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;padding:0 18px}
 .page.v-minimal .hero .hv{border-radius:4px;box-shadow:none;aspect-ratio:16/10}.page.v-minimal .hero.split{grid-template-columns:1fr 1fr}.page .kz .kzrow b{color:color-mix(in srgb,var(--pa) 62%,var(--ptx))}
 .page .bform select{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.page .foot .adml{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin:-14px 0 -14px 2px;opacity:.55;vertical-align:middle;text-decoration:none}.page .foot .adml:hover{opacity:1}
 </style>
 </head>
 <body>
@@ -974,7 +975,7 @@ function runtime(){
  // ---- Seite
  const page=Q('.page');
  function renderPage(){page.className='page '+doc.theme+(VARS.includes(doc.variante)?' v-'+doc.variante:'');page.style.cssText=doc.akzent?'--pa:'+doc.akzent[0]+';--pb:'+doc.akzent[1]:'';page.innerHTML=doc.blocks.map(b=>R[b.type]?R[b.type](b.props):'').join('');after()}
- function after(){ensure();renderAutos();renderKatalog();wireForms();const ft=Q('.foot',page);if(ft){ft.innerHTML=ft.innerHTML.replace('Impressum','<a href="#impressum" data-legal="impressum">Impressum</a>').replace('Datenschutz','<a href="#datenschutz" data-legal="datenschutz">Datenschutz</a>');ft.insertAdjacentHTML('beforeend',' · <a href="#admin">Admin</a>')}else page.insertAdjacentHTML('beforeend','<footer class="foot"><a href="#admin">Admin</a></footer>')}
+ function after(){ensure();renderAutos();renderKatalog();wireForms();const ft=Q('.foot',page);if(ft){ft.innerHTML=ft.innerHTML.replace('Impressum','<a href="#impressum" data-legal="impressum">Impressum</a>').replace('Datenschutz','<a href="#datenschutz" data-legal="datenschutz">Datenschutz</a>');ft.insertAdjacentHTML('beforeend',' <a class="adml" href="#admin" aria-label="Admin-Bereich" title="Admin-Bereich"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></a>')}else page.insertAdjacentHTML('beforeend','<footer class="foot"><a href="#admin">Admin</a></footer>')}
  const heute=new Date().toISOString().slice(0,10),tage=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5);
  const frei=(auto,von,bis)=>!st.buchungen.some(b=>b.auto===auto&&b.status!=='storniert'&&von<b.bis&&bis>b.von);
  const nm=id=>(st.autos.find(a=>a.id===id)||{name:'(gelöscht)'}).name;
