@@ -1,7 +1,7 @@
 {
  "id": "elektriker",
  "name": "Elektrobetrieb",
- "gruppe": "Handwerk",
+ "gruppe": "Handwerk", "motiv": "elektriker",
  "erkennung": "elektriker|elektroinstallation|elektrotechnik|sicherungskasten|steckdose|wallbox|smart home|stromausfall",
  "marke": "Voltwerk Brandt",
  "titel": "Strom sicher und sauber installiert",

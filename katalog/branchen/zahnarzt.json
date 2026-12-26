@@ -1,5 +1,5 @@
 {
- "id":"zahnarzt","name":"Zahnarztpraxis","gruppe":"Gesundheit",
+ "id":"zahnarzt","name":"Zahnarztpraxis","gruppe":"Gesundheit", "motiv": "zahnarzt",
  "erkennung":"zahnarzt|zahnärzt|zahnreinigung|prophylaxe|zahnersatz|kieferorthop|implantat|zahnschmerz",
  "marke":"Praxis am Lindenhof","titel":"Gesunde Zähne, entspannt behandelt","unter":"Moderne Zahnmedizin in ruhiger Atmosphäre. Termine auch kurzfristig online.",
  "links":"Leistungen;Team;Termin;Kontakt","navButton":"Termin buchen","heroButtons":["Termin buchen","Unsere Leistungen"],

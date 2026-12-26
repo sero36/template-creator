@@ -1,7 +1,7 @@
 {
  "id": "kfz-gutachter",
  "name": "Kfz-Gutachter",
- "gruppe": "Dienstleistung",
+ "gruppe": "Dienstleistung", "motiv": "kfz-gutachter",
  "erkennung": "kfz-gutachter|unfallgutachten|schadensgutachten|fahrzeugbewertung|haftpflichtschaden|kostenvoranschlag|wertgutachten|sachverständiger",
  "marke": "Gutachterbüro Rieger",
  "titel": "Unfallschaden fachlich dokumentiert",
