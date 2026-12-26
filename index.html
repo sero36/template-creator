@@ -457,7 +457,7 @@ main{overflow:auto;padding:22px;display:flex;justify-content:center;align-items:
 <div id="msg"></div>
 <div id="tray" aria-label="Optionale Ergänzungen"></div>
 <div id="studio" role="dialog" aria-label="Studio-Konsole">
- <div class="bar"><span class="logo">◆ Studio</span><span class="tag">Prototyp</span><span class="tag" id="stand">Stand 28.12. 06:10</span><span class="sp"></span>
+ <div class="bar"><span class="logo">◆ Studio</span><span class="tag">Prototyp</span><span class="tag" id="stand">Stand 28.12. 06:40</span><span class="sp"></span>
   <div class="seg"><button class="btn on" data-t="neu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span>Neue Seite</span></button><button class="btn" data-t="vorl"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.6-2-.4-1 .2-2 1.4-2H17a4 4 0 0 0 4-4c0-5-4-10-9-10z"/><path d="M7.5 11h.01M10 7.5h.01M15 8h.01"/></svg><span>Vorlagen</span></button><button class="btn" data-t="kunden"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.5"/><path d="M3 20a6 6 0 0 1 12 0M16 5.2a3.5 3.5 0 0 1 0 6.6M18 14.5a6 6 0 0 1 3 5.5"/></svg><span>Kunden</span></button><button class="btn" data-t="fn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h3v2.5a1.5 1.5 0 1 0 3 0V4h3a1 1 0 0 1 1 1v4h-2.5a1.5 1.5 0 1 0 0 3H20v5a1 1 0 0 1-1 1h-4v-2.5a1.5 1.5 0 1 0-3 0V19H8a1 1 0 0 1-1-1v-4H4.5a1.5 1.5 0 1 1 0-3H7V5a1 1 0 0 1 1-1z"/></svg><span>Funktionen &amp; Updates</span></button></div>
   <span class="sp"></span><button class="btn" id="stuClose"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Zum Editor</span></button></div>
  <div class="body" id="stuBody"></div></div>
@@ -548,11 +548,11 @@ const LIB={
 // ===== Dokument + Undo =====
 let doc={version:1,name:'Neues Template',theme:'modern',blocks:[]},hist=[],fut=[],sel=null,uid=0;
 const $=s=>document.querySelector(s),id=()=>'b'+(++uid)+Math.random().toString(36).slice(2,5),snap=()=>JSON.stringify(doc);
-let _as=0;const AUTOKEY='tc-editor-autosave';function autoSave(){const rb=document.getElementById('restore');if(rb&&doc.blocks.length)rb.remove();clearTimeout(_as);_as=setTimeout(()=>{try{if(doc.blocks.length)localStorage.setItem(AUTOKEY,JSON.stringify({t:Date.now(),doc}))}catch(e){}},800)}
+let _as=0;const AUTOKEY='tc-editor-autosave';function autoSave(z){const rb=document.getElementById('restore');if(rb&&doc.blocks.length)rb.remove();clearTimeout(_as);_as=setTimeout(()=>{try{if(doc.blocks.length)localStorage.setItem(AUTOKEY,JSON.stringify({t:Date.now(),doc}));else if(z)localStorage.removeItem(AUTOKEY)}catch(e){}},800)}
 function commit(){hist.push(snap());if(hist.length>100)hist.shift();fut=[];autoSave()}
 const mk=(type,props)=>({id:id(),type,props:{...LIB[type].d,...props}});
-function undo(){if(!hist.length)return;fut.push(snap());doc=JSON.parse(hist.pop());draw()}
-function redo(){if(!fut.length)return;hist.push(snap());doc=JSON.parse(fut.pop());draw()}
+function undo(){if(!hist.length)return;fut.push(snap());doc=JSON.parse(hist.pop());draw();autoSave(1)}
+function redo(){if(!fut.length)return;hist.push(snap());doc=JSON.parse(fut.pop());draw();autoSave(1)}
 const tools='<div class="tools"><button data-a="up" title="Hoch" aria-label="Hoch">↑</button><button data-a="dn" title="Runter" aria-label="Runter">↓</button><button data-a="del" title="Löschen" aria-label="Löschen">✕</button></div>';
 function draw(){
  const pg=$('#page');pg.className=pageCls(doc);pg.style.cssText=pageSt(doc);$('#live').hidden=$('#liveAdm').hidden=!doc.blocks.length;$('#theme').value=doc.theme;

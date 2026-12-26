@@ -144,4 +144,10 @@ await form('Dora');const l=await ids();ok('K1: nach Löschen keine doppelte Numm
  await w.click('[data-tab=social]');await w.waitForTimeout(200);await w.fill('#socT','Mein eigener Text 123');await w.selectOption('#socF','1:1');await w.waitForTimeout(200);const a=await w.inputValue('#socT');
  await w.selectOption('#socI','1');await w.waitForTimeout(150);const mid=await w.inputValue('#socT');await w.selectOption('#socI','0');await w.waitForTimeout(150);const b2=await w.inputValue('#socT');
  ok('N18: eigener Text bleibt ('+a+' | '+mid.slice(0,18)+' | '+b2+')',a==='Mein eigener Text 123'&&mid!==a&&b2===a);await e.close()}
+// N15 Rückgängig landet im Entwurf
+{const e=await b.newContext({viewport:{width:1300,height:800}});const w=await e.newPage();w.on('pageerror',x=>errs.push(x.message));await w.goto('file://'+__dirname+'/index.html');await w.waitForTimeout(300);
+ await w.evaluate(()=>{TC.add('hero');TC.add('faq')});await w.waitForTimeout(1000);const n1=await w.evaluate(()=>JSON.parse(localStorage.getItem('tc-editor-autosave')).doc.blocks.length);
+ await w.click('#undo');await w.waitForTimeout(1100);const n2=await w.evaluate(()=>JSON.parse(localStorage.getItem('tc-editor-autosave')).doc.blocks.length);
+ await w.click('#undo');await w.waitForTimeout(1100);const n3=await w.evaluate(()=>localStorage.getItem('tc-editor-autosave'));
+ ok('N15: Rückgängig ändert den Entwurf ('+n1+' → '+n2+' → '+(n3===null?'leer':'noch da')+')',n1===2&&n2===1&&n3===null);await e.close()}
 ok('keine JS-Fehler '+errs.join('|'),!errs.length);console.log(r.join('\n'));await b.close()})();
