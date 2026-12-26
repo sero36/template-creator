@@ -5,7 +5,7 @@
  "links":"Fächer;Preise;Probestunde;Kontakt","navButton":"Probestunde anfragen","heroButtons":["Probestunde anfragen","Preise ansehen"],
  "akzent":["#1d6fb8","#d1470f"],
  "features":{"titel":"So lernen wir","items":"Kleine Gruppen|Maximal vier Schüler pro Gruppe für echte Fragen;Passend zum Stoff|Wir arbeiten an Schulstoff, Lücken und Klausuren;Rückmeldung|Eltern erhalten kurze Berichte zum Lernfortschritt"},
- "kern":[["anfrage",{"titel":"Probestunde anfragen","typ":"Probestunde","felder":"Name des Schülers*|text;Klasse*|number;Fach*|text;E-Mail der Eltern*|email;Telefon|tel;Wunschzeit|text;Worum geht es|area","button":"Probestunde anfragen"}]],
+ "kern":[["anfrage",{"titel":"Probestunde anfragen","typ":"Probestunde","felder":"Name des Schülers*|text;Klasse*|number:1-13;Fach*|text;E-Mail der Eltern*|email;Telefon|tel;Wunschzeit|text;Worum geht es|area","button":"Probestunde anfragen"}]],
  "zusatz":{
   "preise":{"titel":"Preise im Überblick","tarife":"Gruppe 4 Personen|18 € pro Stunde|Zwei Stunden pro Woche möglich;Einzelstunde|38 € pro Stunde|Intensive Förderung;Prüfungsvorbereitung|ab 120 €|Paket mit sechs Stunden"},
   "ablauf":{"titel":"Von der Anfrage zur Förderung","schritte":"Anfrage|Fach, Klasse und Wunschzeit senden;Probestunde|Wir klären Stand und Ziele;Plan|Wir vereinbaren Termine und Inhalte;Rückmeldung|Kurze Berichte an die Eltern"},

@@ -13,4 +13,6 @@ const mk=async(mode)=>{const p=await b.newPage({viewport:{width:1300,height:900}
 {const p=await mk('block');await p.fill('#dFirma','Müller & Söhne');await p.fill('#dOrt','Köln');await p.click('#dGo');await p.waitForTimeout(1500);
  const t=await p.locator('#dOut').innerText();const rows=await p.$$eval('#dOut [data-d]',e=>e.map(x=>x.dataset.d));
  ok('Abfrage blockiert: ehrlicher Hinweis, Vorschläge bleiben ('+rows.length+', z. B. '+rows[0]+')',/nicht möglich/.test(t)&&/nicht prüfbar/.test(t)&&rows.some(d=>/^mueller-soehne-koeln\.de$/.test(d)));await p.close()}
+// Handy: Felder nutzbar breit, Hinweistexte nicht abgeschnitten
+{const p=await mk('ok');await p.setViewportSize({width:390,height:844});await p.waitForTimeout(200);const w=await p.evaluate(()=>['#dWunsch','#dFirma','#dOrt','#dBr','#dGo'].map(s=>Math.round(document.querySelector(s).getBoundingClientRect().width)));const ov=await p.evaluate(()=>{const b=document.querySelector('#stuBody');return b.scrollWidth-b.clientWidth});ok('Domain-Reiter bei 390 px: Felder '+w.join('/')+' px breit, kein seitlicher Überlauf ('+ov+')',w.every(x=>x>=100)&&ov<=1);await p.close()}
 ok('keine JS-Fehler '+errs.join('|'),errs.length===0);console.log(r.join('\n'));await b.close()})();
