@@ -427,6 +427,7 @@ main{overflow:auto;padding:22px;display:flex;justify-content:center;align-items:
 .page .nav .lk span[role=link],.page .btn1[role=button],.page .btn2[role=button]{cursor:pointer}.page .nav .lk span[role=link]:focus-visible,.page [role=button]:focus-visible{outline:2px solid var(--pa);outline-offset:2px}
 .page .bform>.half:not(.half+.half):not(:has(+.half)):not(:has(+label:not(.full):not(.half))){grid-column:1/-1}.page .bform>:is(.full,p,div,small)+label:not(.full):not(.half):not(:has(+label:not(.full))){grid-column:1/-1}.page .bform>:first-child:is(label):not(.full):not(:has(+label:not(.full))){grid-column:1/-1}.page .bform input[type=date],.page .bform input[type=time],.page .bform select{height:50px;box-sizing:border-box}
 @container (max-width:700px){.page .bform>.half:not(.half+.half):not(:has(+.half)){grid-column:1/-1}}
+@container (max-width:700px){.page .nav>b{min-width:0;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.page .nav>.burger{flex:none}}
 </style>
 </head>
 <body>
@@ -458,7 +459,7 @@ main{overflow:auto;padding:22px;display:flex;justify-content:center;align-items:
 <div id="msg"></div>
 <div id="tray" aria-label="Optionale Ergänzungen"></div>
 <div id="studio" role="dialog" aria-label="Studio-Konsole">
- <div class="bar"><span class="logo">◆ Studio</span><span class="tag">Prototyp</span><span class="tag" id="stand">Stand 28.12. 08:40</span><span class="sp"></span>
+ <div class="bar"><span class="logo">◆ Studio</span><span class="tag">Prototyp</span><span class="tag" id="stand">Stand 28.12. 09:20</span><span class="sp"></span>
   <div class="seg"><button class="btn on" data-t="neu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span>Neue Seite</span></button><button class="btn" data-t="vorl"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.6-2-.4-1 .2-2 1.4-2H17a4 4 0 0 0 4-4c0-5-4-10-9-10z"/><path d="M7.5 11h.01M10 7.5h.01M15 8h.01"/></svg><span>Vorlagen</span></button><button class="btn" data-t="kunden"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.5"/><path d="M3 20a6 6 0 0 1 12 0M16 5.2a3.5 3.5 0 0 1 0 6.6M18 14.5a6 6 0 0 1 3 5.5"/></svg><span>Kunden</span></button><button class="btn" data-t="fn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h3v2.5a1.5 1.5 0 1 0 3 0V4h3a1 1 0 0 1 1 1v4h-2.5a1.5 1.5 0 1 0 0 3H20v5a1 1 0 0 1-1 1h-4v-2.5a1.5 1.5 0 1 0-3 0V19H8a1 1 0 0 1-1-1v-4H4.5a1.5 1.5 0 1 1 0-3H7V5a1 1 0 0 1 1-1z"/></svg><span>Funktionen &amp; Updates</span></button></div>
   <span class="sp"></span><button class="btn" id="stuClose"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Zum Editor</span></button></div>
  <div class="body" id="stuBody"></div></div>
@@ -1090,11 +1091,11 @@ function runtime(){
  const fresh=!doc;if(fresh)doc=JSON.parse(JSON.stringify(cfg.doc));
  const snap=(von,t)=>({t:Date.now(),von,beschr:t,doc:JSON.stringify(doc)});if(!hist.length)hist.push(snap('Studio','Auslieferung'));
  const persist=()=>{for(;;){try{localStorage.setItem(K+'-doc',JSON.stringify(doc));localStorage.setItem(K+'-hist',JSON.stringify(hist));return true}catch(e){if(hist.length<=1)return false;hist.shift()}}};
- function clean(d){ // gleiche Schemaprüfung für Kunde, Support und KI: unbekannte Bausteine/Felder fliegen raus
+ let CUT=0;function clean(d){ // gleiche Schemaprüfung für Kunde, Support und KI: unbekannte Bausteine/Felder fliegen raus
   if(!d||!Array.isArray(d.blocks))throw Error('Kein gültiges Template (blocks fehlt).');
   const o={version:1,name:String(d.name||doc.name||'').slice(0,80),theme:['modern','hell','warm'].includes(d.theme)?d.theme:doc.theme,variante:VARS.includes(d.variante)?d.variante:(doc.variante||''),akzent:(Array.isArray(d.akzent)&&d.akzent.length===2&&d.akzent.every(c=>/^#[0-9a-f]{6}$/i.test(c)))?d.akzent:(doc.akzent||null),marketing:d.marketing||doc.marketing||null,blocks:[]};
-  d.blocks.slice(0,60).forEach((b,i)=>{const m=b&&META[b.type];if(!m)return;const p={};
-   Object.keys(m.d).forEach(k=>{const v=b.props&&b.props[k];if(typeof v!=='string')p[k]=m.d[k];else if((k==='logo'||k==='src'||k==='foto')&&/^data:image\//.test(v))p[k]=v.length<2e6?v:'';else p[k]=v.slice(0,1200)});
+  CUT=0;d.blocks.slice(0,60).forEach((b,i)=>{const m=b&&META[b.type];if(!m)return;const p={};
+   Object.keys(m.d).forEach(k=>{const v=b.props&&b.props[k];if(typeof v!=='string')p[k]=m.d[k];else if((k==='logo'||k==='src'||k==='foto')&&/^data:image\//.test(v))p[k]=v.length<2e6?v:'';else{if(v.length>4000)CUT++;p[k]=v.slice(0,4000)}});
    o.blocks.push({id:'b'+i+Math.random().toString(36).slice(2,5),type:b.type,props:p})});
   if(!o.blocks.length)throw Error('Keine gültigen Bausteine gefunden.');return o}
  function apply(nd,von,t){doc=nd;draft=null;if(doc.name)document.title=doc.name;hist.push(snap(von,t));if(hist.length>10)hist.shift();const ok=persist();renderPage();return ok}
@@ -1270,7 +1271,7 @@ function runtime(){
   const t=String(txt||'').trim(),low=t.toLowerCase(),d=JSON.parse(JSON.stringify(doc)),out=[],bad=[];
   const first=ty=>d.blocks.find(b=>b.type===ty),q=re=>{const m=t.match(re);return m?(m[1]||m[2]||'').trim().replace(/[.!]$/,''):''};
   const quoted=lab=>q(new RegExp('(?:'+lab+')\\s*(?:auf|zu|in|:|=|ist|soll)?\\s*(?:„([^“]+)“|"([^"]+)"|\'([^\']+)\')','i'))||q(new RegExp('(?:'+lab+')\\s*(?:auf|zu|:|=)\\s*(.+)$','i'));
-  const set=(ty,k,v,label)=>{const b=first(ty);if(!b){bad.push(label+': dieser Baustein ist auf der Seite nicht vorhanden.');return}if(!v||v.length>300){bad.push(label+': Text fehlt oder ist zu lang.');return}b.props[k]=v;out.push(label+' geändert auf „'+v+'“.')};
+  const used=[],set=(ty,k,v,label)=>{used.push(v);const b=first(ty);if(!b){bad.push(label+': dieser Baustein ist auf der Seite nicht vorhanden.');return}if(!v||v.length>300){bad.push(label+': Text fehlt oder ist zu lang.');return}b.props[k]=v;out.push(label+' geändert auf „'+v+'“.')};
   // Design
   const dm=low.match(/\b(klassisch|kraftvoll|bold|minimal|glas)\b/);if(dm&&/(design|stil|look|variante|aussehen)/.test(low)){const v=dm[1]==='kraftvoll'?'bold':dm[1];d.variante=v;out.push('Design-Variante: '+v+'.')}
   if(/(modus|hintergrund|seite|design|theme|farbschema)/.test(low)){const tm=low.match(/\b(dunkel|dark|hell|warm)\b/);if(tm){d.theme=tm[1]==='hell'?'hell':tm[1]==='warm'?'warm':'modern';out.push('Farbschema: '+({modern:'dunkel',hell:'hell',warm:'warm'})[d.theme]+'.')}}
@@ -1283,12 +1284,13 @@ function runtime(){
   if(v=quoted('überschrift|titel|headline|hauptüberschrift'))set('hero','titel',v,'Überschrift');
   if(v=quoted('unterzeile|untertitel|beschreibung|unterüberschrift'))set('hero','unter',v,'Unterzeile');
   if(v=quoted('knopf|button|schaltfläche'))set('hero','button1',v,'Hauptknopf');
-  if(v=quoted('name|marke|firmenname')){const n=first('nav');if(n&&v){const alt=n.props.marke;n.props.marke=v;const f=first('footer');if(f&&alt)f.props.text=f.props.text.split(alt).join(v);d.name=v;out.push('Name geändert auf „'+v+'“.')}}
+  if(v=quoted('name|marke|firmenname')){used.push(v);const n=first('nav');if(n&&v){const alt=n.props.marke;n.props.marke=v;const f=first('footer');if(f&&alt)f.props.text=f.props.text.split(alt).join(v);d.name=v;out.push('Name geändert auf „'+v+'“.')}}
   if(v=quoted('adresse|anschrift'))set('oeffnung','adresse',v,'Adresse');
   // Bausteine entfernen / hinzufügen
-  const bl=Object.keys(BLK).sort((a,b)=>b.length-a.length).find(k=>low.includes(k));
-  if(/(entferne|lösche|loesche|streiche|ohne|weg mit)/.test(low)&&bl){const ty=BLK[bl],n=d.blocks.length;d.blocks=d.blocks.filter(b=>b.type!==ty);if(d.blocks.length<n)out.push('Baustein „'+META[ty].n+'“ entfernt.');else bad.push('„'+META[ty].n+'“ ist auf der Seite nicht vorhanden.')}
-  else if(/(füge|fuege|ergänze|ergaenze|nimm|brauche|hinzufügen|hinzufuegen)/.test(low)&&bl){const ty=BLK[bl];if(d.blocks.some(b=>b.type===ty))bad.push('„'+META[ty].n+'“ gibt es schon.');else{const i=Math.max(0,d.blocks.findIndex(b=>b.type==='footer'));d.blocks.splice(i<0?d.blocks.length:i,0,{id:'p'+Date.now().toString(36),type:ty,props:{...META[ty].d}});out.push('Baustein „'+META[ty].n+'“ hinzugefügt (Beispieltext, bitte unter „Website bearbeiten“ anpassen).')}}
+  let nq=low.replace(/„[^“]*“|"[^"]*"|'[^']*'/g,' ');used.forEach(u=>{if(u)nq=nq.split(String(u).toLowerCase()).join(' ')});
+  const bl=Object.keys(BLK).sort((a,b)=>b.length-a.length).find(k=>nq.includes(k));
+  if(/(entferne|lösche|loesche|streiche|ohne|weg mit)/.test(nq)&&bl){const ty=BLK[bl],n=d.blocks.length;d.blocks=d.blocks.filter(b=>b.type!==ty);if(d.blocks.length<n)out.push('Baustein „'+META[ty].n+'“ entfernt.');else bad.push('„'+META[ty].n+'“ ist auf der Seite nicht vorhanden.')}
+  else if(/(füge|fuege|ergänze|ergaenze|nimm|brauche|hinzufügen|hinzufuegen)/.test(nq)&&bl){const ty=BLK[bl];if(d.blocks.some(b=>b.type===ty))bad.push('„'+META[ty].n+'“ gibt es schon.');else{const i=Math.max(0,d.blocks.findIndex(b=>b.type==='footer'));d.blocks.splice(i<0?d.blocks.length:i,0,{id:'p'+Date.now().toString(36),type:ty,props:{...META[ty].d}});out.push('Baustein „'+META[ty].n+'“ hinzugefügt (Beispieltext, bitte unter „Website bearbeiten“ anpassen).')}}
   if(!out.length&&!bad.length)bad.push('Das habe ich nicht verstanden. Beispiele: „Mach die Farbe grün“, „Design minimal“, „Seite dunkel“, „Überschrift auf „Willkommen““, „Adresse „Hauptstraße 5, Kiel““, „Füge FAQ hinzu“, „Entferne das Zitat“.');
   return{doc:d,out,bad}}
 
@@ -1372,7 +1374,7 @@ function runtime(){
   else if(a==='rm'){draft.blocks.splice(+eb.dataset.i,1);admin()}
   else if(a==='noimg'){draft.blocks[+eb.dataset.i].props[e.target.dataset.k]='';admin()}
   else if(a==='addb'){const t=Q('#addtype',adm).value;draft.blocks.push({id:'n'+Date.now().toString(36),type:t,props:{...META[t].d}});admin()}
-  else if(a==='pub'){try{const ok=apply(clean(draft),'Kunde','Website bearbeitet');draft=null;note(ok?'Veröffentlicht.':'Veröffentlicht, aber der Speicher ist knapp: ältere Versionen wurden entfernt. Bitte kleinere Bilder verwenden.',ok)}catch(x){note(x.message,false)}admin()}
+  else if(a==='pub'){try{const ok=apply(clean(draft),'Kunde','Website bearbeitet');draft=null;note(ok?('Veröffentlicht.'+(CUT?' Achtung: '+CUT+' sehr lange Texte wurden auf 4000 Zeichen gekürzt.':'')):'Veröffentlicht, aber der Speicher ist knapp: ältere Versionen wurden entfernt. Bitte kleinere Bilder verwenden.',ok)}catch(x){note(x.message,false)}admin()}
   else if(a==='restore'){const h=hist[+e.target.dataset.v];if(h){apply(clean(JSON.parse(h.doc)),'Kunde','Version vom '+fmt(h.t)+' wiederhergestellt');draft=null;note('Version wiederhergestellt.',true)}admin()}
   else if(a==='support'){try{apply(clean(JSON.parse(Q('#supj',adm).value)),'Support','Änderung durch Support eingespielt');draft=null;note('Support-Änderung eingespielt. Im Verlauf lässt sie sich zurücknehmen.',true)}catch(x){note('Ungültig: '+x.message,false)}admin()}
   else if(a==='copy'){const t=JSON.stringify(doc);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{note('Stand kopiert.',true);admin()},()=>{note('Kopieren nicht erlaubt.',false);admin()})}

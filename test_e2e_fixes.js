@@ -170,4 +170,14 @@ await form('Dora');const l=await ids();ok('K1: nach Löschen keine doppelte Numm
  for(let i=0;i<n;i++){await q.evaluate(()=>scrollTo(0,0));await q.waitForTimeout(100);const lab=(await q.locator(sel).nth(i).textContent()).trim();await q.locator(sel).nth(i).click();await q.waitForTimeout(800);
   const at=await q.evaluate(()=>{let best=null,bd=1e9;for(const x of document.querySelectorAll('.page > *')){if(x.matches('.nav,#cartpill,#callfab'))continue;const t=Math.abs(x.getBoundingClientRect().top-80);if(t<bd){bd=t;best=x}}return !!(best&&best.querySelector('[data-modus],[data-fc=katalog]'))});labs.push(lab+':'+at);if(!at)okAll=false}
  ok('D13: Shop-Hero-Knöpfe führen zu den Produkten ('+labs.join(', ')+')',okAll);await e.close()}
+// D5 lange Texte
+{const e=await b.newContext({viewport:{width:1100,height:800}});const q=await e.newPage();q.on('pageerror',x=>errs.push(x.message));const html=await p.evaluate(()=>{TC.load(katDoc(TC_KAT.find(s=>s.id==='zahnarzt'),'klassisch'));return TC.exportHtml()});await e.route('http://tc.test/**',x=>x.fulfill({contentType:'text/html; charset=utf-8',body:html}));await q.goto('http://tc.test/#admin');await q.waitForTimeout(250);
+ const pin=q.locator('input[type=password]');if(await pin.count()){await pin.first().fill('1234');await pin.first().press('Enter');await q.waitForTimeout(250)}
+ await q.click('[data-tab=website]');await q.waitForTimeout(200);const ta=q.locator('#adm textarea').first();const has=await ta.count();let len=0;
+ if(has){await ta.fill('A'.repeat(2500));await q.click('[data-act=pub]');await q.waitForTimeout(300);len=await q.evaluate(()=>{const k=Object.keys(localStorage).find(k=>/-doc$/.test(k));return Math.max(...JSON.parse(localStorage.getItem(k)).blocks.flatMap(b=>Object.values(b.props).map(v=>String(v).length)))})}
+ ok('D5: 2500 Zeichen langer Text bleibt vollständig ('+len+')',has&&len===2500);await e.close()}
+// D12 langer Firmenname am Handy
+{const e=await b.newContext({viewport:{width:390,height:800}});const q=await e.newPage();q.on('pageerror',x=>errs.push(x.message));const html=await p.evaluate(()=>{TC.load(katDoc(TC_KAT.find(s=>s.id==='zahnarzt'),'klassisch','Gemeinschaftspraxis Dr. Müller-Lüdenscheidt & Partner'));return TC.exportHtml()});await e.route('http://tc.test/**',x=>x.fulfill({contentType:'text/html; charset=utf-8',body:html}));await q.goto('http://tc.test/');await q.waitForTimeout(300);
+ const r=await q.evaluate(()=>{const bg=document.querySelector('.nav .burger').getBoundingClientRect();return {right:Math.round(bg.right),vw:innerWidth,sw:document.documentElement.scrollWidth}});
+ ok('D12: Menü-Knopf bleibt sichtbar bei langem Namen ('+JSON.stringify(r)+')',r.right<=r.vw&&r.sw<=r.vw+1);await e.close()}
 ok('keine JS-Fehler '+errs.join('|'),!errs.length);console.log(r.join('\n'));await b.close()})();

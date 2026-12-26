@@ -7,6 +7,10 @@ const ctx=await b.newContext({viewport:{width:1200,height:900}});await ctx.route
 const q=await ctx.newPage();q.on('pageerror',e=>errs.push(e.message));await q.goto('http://tc.test/#admin');
 await q.fill('#pin','1234');await q.click('#pinGo');await q.click('[data-tab=prompt]');
 const run=async t=>{await q.fill('#prT',t);await q.click('[data-act=prPrev]');return await q.locator('#prOut').innerText()};
+{const pr=await q.evaluate(()=>null);}
+let o0=await run('Überschrift auf „Schnitt ohne Termin, faire Preise“');ok('D4: Überschrift mit „ohne“ und „Preise“ löscht keinen Baustein: '+o0.replace(/\s+/g,' ').slice(-90),/Überschrift geändert/.test(o0)&&!/entfernt/.test(o0));
+o0=await run('Überschrift auf Gesunde Zähne ohne Preise und Zitat');ok('D4b: auch ohne Anführungszeichen',/Überschrift geändert/.test(o0)&&!/entfernt/.test(o0));
+o0=await run('Entferne das Zitat');ok('Entfernen weiter möglich',/entfernt|nicht vorhanden/.test(o0));
 let o=await run('Mach die Farbe grün');ok('Farbe wird erkannt: '+o.split('\n').slice(-1),/Akzentfarbe: grün/.test(o));
 await q.click('#prDo');await q.waitForTimeout(100);await q.goto('http://tc.test/');
 ok('Akzent auf der Seite gesetzt',await q.evaluate(()=>getComputedStyle(document.querySelector('.page')).getPropertyValue('--pa').trim())==='#15803d');
