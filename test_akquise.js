@@ -40,7 +40,19 @@ for(const w of [1300,390]){
   ok(w+'px: Sperre gilt auch für gleiche Webseite, gleiche Firmen-Mail-Domain, Nummer ohne 0 und Namenszusatz, aber nicht für fremde Gmail-Adressen ('+res.join(',')+')',res.slice(0,4).every(Boolean)&&!res[4]);
   await p.fill('#aName','');await p.fill('#aTel','');await p.fill('#aMail','');await p.fill('#aUrl','');
   await p.evaluate(()=>{const l=JSON.parse(localStorage.getItem('tc-akquise')||'[]');localStorage.setItem('tc-akquise',JSON.stringify(l.filter(x=>!/^(Ganz anders|Haus Sperr)/.test(x.name))))})}
- await p.fill('#aName','Andere Firma');await p.fill('#aTel','');await p.fill('#aMail','');await p.click('#aAdd');
+ // Bewertung 32 N3: keine Fehlalarme, Sperre einsehbar und aufhebbar
+ {const sp=async f=>{await p.fill('#aName',f.n||'');await p.fill('#aTel',f.t||'');await p.fill('#aMail',f.m||'');await p.fill('#aUrl',f.u||'');await p.fill('#aOrt',f.o||'');await p.click('#aAdd');return /gesperrt/.test(await p.textContent('#aMsg'))};
+  await p.evaluate(()=>{localStorage.setItem('tc-akq-sperre',JSON.stringify([{n:'friseur',t:'',m:'',h:'',o:'kiel',nm:'Friseur'},{n:'cafblau',t:'',m:'',h:'',o:'kiel',nm:'Café Blau'}]));localStorage.removeItem('tc-akquise')});await p.reload();await p.click('#stuBtn');await p.click('[data-t=akq]');
+  const fa=[await sp({n:'Friseur Lohmann',o:'Hamburg'}),await sp({n:'Friseur Lohmann',o:'Kiel'}),await sp({n:'Fa Eins',u:'https://facebook.com/fa-eins',o:'Kiel'})];
+  ok(w+'px: keine Fehlalarme (kurzer Name in anderer Stadt, Namensteil, Facebook-Adresse) ('+fa.join(',')+')',!fa.some(Boolean));
+  await p.evaluate(()=>{const l=JSON.parse(localStorage.getItem('tc-akq-sperre'));l.push({n:'facebookfirma',t:'',m:'',h:'',o:'kiel',nm:'x'});localStorage.setItem('tc-akq-sperre',JSON.stringify(l));localStorage.removeItem('tc-akquise')});await p.reload();await p.click('#stuBtn');await p.click('[data-t=akq]');
+  const r1=await sp({n:'Café Blau',o:'Kiel'});ok(w+'px: gleicher Name am gleichen Ort bleibt gesperrt',r1);
+  await p.click('#aSp summary');ok(w+'px: Sperrliste ist einsehbar ('+(await p.locator('[data-unb]').count())+' Einträge)',(await p.locator('[data-unb]').count())===3);
+  await p.locator('[data-unb]').nth(1).click();ok(w+'px: Sperre lässt sich aufheben',(await p.locator('[data-unb]').count())===2&&!(await sp({n:'Café Blau',o:'Kiel'})));
+  await p.evaluate(()=>{localStorage.removeItem('tc-akquise');localStorage.removeItem('tc-akq-sperre')});await p.reload();await p.click('#stuBtn');await p.click('[data-t=akq]')}
+ await p.fill('#aName','');await p.fill('#aTel','');await p.fill('#aMail','');await p.fill('#aUrl','');await p.fill('#aOrt','')
+ // (Sperrliste wurde oben geleert, weiter mit frischem Zustand)
+ await p.fill('#aName','Andere Firma');await p.click('#aAdd');
  await p.reload();await p.click('#stuBtn');await p.click('[data-t=akq]');
  ok(w+'px: Liste bleibt nach Neuladen erhalten',(await p.locator('#aList [data-i]').count())===1);
  await p.evaluate(()=>localStorage.removeItem('tc-akquise'));await p.reload();await p.click('#stuBtn');await p.click('[data-t=akq]');

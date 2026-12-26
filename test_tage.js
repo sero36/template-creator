@@ -42,11 +42,16 @@ const g=(d,t)=>d.blocks.find(x=>x.type===t);
   ['Mo, Mi, Fr 9-18 Uhr',d=>d.tage==='Mo,Mi,Fr',d=>/Mo/.test(d.tage)&&/Mi/.test(d.tage)&&/Fr/.test(d.tage)],
   ['Mo-Fr 9-12 und 14-18 Uhr',d=>/(14|15|16|17):/.test(d.zeiten)&&/09:00/.test(d.zeiten)&&!/12:30/.test(d.zeiten),d=>/(14|15|16|17):/.test(d.zeiten)&&/09:00/.test(d.zeiten)],
   ['Di bis Sa von 12 bis 20 Uhr',d=>d.tage==='Di,Mi,Do,Fr,Sa'&&+d.zeiten.split(',')[0].slice(0,2)>=12,d=>/Di/.test(d.tage)&&/Sa/.test(d.tage)],
-  ['täglich 8-20 Uhr',d=>d.tage==='Mo,Di,Mi,Do,Fr,Sa,So',d=>d.tage==='Mo,Di,Mi,Do,Fr,Sa,So']];
+  ['täglich 8-20 Uhr',d=>d.tage==='Mo,Di,Mi,Do,Fr,Sa,So',d=>d.tage==='Mo,Di,Mi,Do,Fr,Sa,So'],
+  ['Mo-Fr von 9 Uhr bis 18 Uhr',d=>d.tage==='Mo,Di,Mi,Do,Fr',d=>/Mo,Di,Mi,Do,Fr/.test(d.tage)],
+  ['wochentags 8-17 Uhr',d=>d.tage==='Mo,Di,Mi,Do,Fr',d=>/Mo,Di,Mi,Do,Fr/.test(d.tage)],
+  ['Mo-Fr 9.30 Uhr bis 17 Uhr',d=>d.tage==='Mo,Di,Mi,Do,Fr'&&d.zeiten.split(',').every(x=>x>='09:30'),d=>/Mo,Di,Mi,Do,Fr/.test(d.tage)],
+  ['Mo-Fr 9-18 Uhr außer Mittwoch',d=>d.tage==='Mo,Di,Do,Fr',d=>/Mo/.test(d.tage)],
+  ['am Wochenende 10-14 Uhr',d=>d.tage==='Sa,So',d=>/Sa/.test(d.tage)&&/So/.test(d.tage)]];
  const bad=[];
  for(const [txt,chk] of cases){const r=await p.evaluate(tx=>{wBuild('Friseur',new Set(wSuggest('Friseur').ids),'modern');const m=wEdit('Öffnungszeiten '+tx);const tb=doc.blocks.find(x=>x.type==='termin').props;return {m,tage:tb.tage,zeiten:tb.zeiten}},txt);if(!chk(r))bad.push('Gespräch: '+txt+' → '+r.tage+' '+r.zeiten.slice(0,30))}
  for(const [txt,,chk] of cases){const {d}=await sess('friseur',['Öffnungszeiten '+txt]);const tb=g(d,'termin').props;if(!chk({tage:tb.tage,zeiten:tb.zeiten}))bad.push('Kunden-Admin: '+txt+' → '+tb.tage+' '+tb.zeiten.slice(0,30))}
- ok('N1/N9 (31): sechs Formulierungen ergeben in Gespräch und Kunden-Admin die richtigen Termintage/-zeiten ('+(bad.join(' ; ')||'12 geprüft')+')',bad.length===0);
+ ok('N1/N9 (31): zehn Formulierungen ergeben in Gespräch und Kunden-Admin die richtigen Termintage/-zeiten ('+(bad.join(' ; ')||'20 geprüft')+')',bad.length===0);
  const ug=await p.evaluate(()=>{wBuild('Friseur',new Set(wSuggest('Friseur').ids),'modern');const before=JSON.stringify(doc.blocks.find(x=>x.type==='oeffnung').props);const m=wEdit('Öffnungszeiten Mo-Fr 25-30 Uhr');return {m,same:before===JSON.stringify(doc.blocks.find(x=>x.type==='oeffnung').props)||/gibt es nicht/.test(m||''),termin:doc.blocks.find(x=>x.type==='termin').props.zeiten}});
  ok('N9 (31): „25-30 Uhr“ wird abgelehnt statt eingetragen ('+(ug.m||'').slice(0,70)+')',/gibt es nicht/.test(ug.m||''));
  const ug2=await sess('friseur',['Öffnungszeiten Mo-Fr 25-30 Uhr']);ok('N9 (31): Kunden-Admin lehnt „25-30 Uhr“ ab ('+ug2.out[0].slice(0,80)+')',/gibt es nicht/.test(ug2.out[0])&&(!ug2.d||g(ug2.d,'termin').props.zeiten.split(',').every(x=>+x.slice(0,2)<24)))}
