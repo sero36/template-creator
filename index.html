@@ -330,6 +330,8 @@ main{overflow:auto;padding:22px;display:flex;justify-content:center;align-items:
 @container (max-width:560px){.page .kz .kzrow:has(>:nth-child(3):last-child){grid-template-columns:repeat(2,1fr)}.page .kz .kzrow:has(>:nth-child(3):last-child)>:nth-child(3){grid-column:1/-1}}
 .page #callfab{position:fixed;left:16px;bottom:16px;z-index:30;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:99px;color:var(--pa);font-weight:600;text-decoration:none;background:var(--pcard);border:1.5px solid var(--pa);box-shadow:0 8px 24px -8px rgba(0,0,0,.35)}
 @container (min-width:701px){.page #callfab{display:none}}
+.page .bform input:not([type=checkbox]),.page .bform select,.page .bform textarea{border:1.5px solid color-mix(in srgb,var(--ptx) 52%,var(--pcard))}
+.page summary::after{color:color-mix(in srgb,var(--pa) 55%,var(--ptx));font-weight:600}
 </style>
 </head>
 <body>
