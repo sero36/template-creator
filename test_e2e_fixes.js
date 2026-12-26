@@ -17,4 +17,13 @@ const ids=async()=>q.evaluate(()=>{const k=Object.keys(localStorage).find(k=>/^t
 ok('K1: drei Anfragen, eindeutige Nummern '+JSON.stringify(await ids()),new Set((await ids()).map(x=>x.split(':')[0])).size===3);
 await q.evaluate(()=>{const k=Object.keys(localStorage).find(k=>/^tc-/.test(k)&&!/-(doc|hist)$/.test(k));const s=JSON.parse(localStorage.getItem(k));s.anfragen=s.anfragen.filter(a=>a.id!==s.anfragen[0].id);localStorage.setItem(k,JSON.stringify(s))});
 await form('Dora');const l=await ids();ok('K1: nach Löschen keine doppelte Nummer '+JSON.stringify(l),new Set(l.map(x=>x.split(':')[0])).size===l.length);
+// S1 Handy-Menü, S5 Umbenennen erhält Fußzeile
+{const m=await ctx.newPage();m.on('pageerror',e=>errs.push(e.message));await m.setViewportSize({width:390,height:800});await m.route('http://tc.test/**',x=>x.fulfill({contentType:'text/html; charset=utf-8',body:html}));await m.goto('http://tc.test/');await m.waitForTimeout(300);
+ const vis=()=>m.evaluate(()=>{const l=document.querySelector('.nav .lk');return getComputedStyle(l).display!=='none'&&l.getBoundingClientRect().height>40});
+ ok('S1: Menü zu Beginn zu',!(await vis()));await m.click('.nav .burger');await m.waitForTimeout(150);ok('S1: Menü nach Tippen offen',await vis());
+ const sy0=await m.evaluate(()=>scrollY);await m.click('.nav.open .lk span >> nth=2');await m.waitForTimeout(900);ok('S1: Tippen auf Eintrag scrollt und schließt',(await m.evaluate(()=>scrollY))>sy0&&!(await vis()));}
+{await q.goto('http://tc.test/');await q.waitForTimeout(200);const f0=await q.evaluate(()=>document.querySelector('.foot').textContent);
+ await q.goto('http://tc.test/#admin');if(await q.locator('#pin').count()){await q.fill('#pin','1234');await q.click('#pinGo')}await q.click('[data-tab=prompt]');await q.fill('#prT','Name auf „Hirschen Kiel“');await q.click('[data-act=prPrev]');await q.waitForTimeout(300);await q.click('#prDo');await q.waitForTimeout(300);await q.goto('http://tc.test/');await q.waitForTimeout(200);
+ const o=await q.evaluate(()=>document.querySelector('.foot').textContent);const has=x=>/Impressum/.test(x)&&/Datenschutz/.test(x);
+ ok('S5: Fußzeile behält Rechtslinks, neuer Name drin: '+o.slice(0,100),/Hirschen Kiel/.test(o)&&has(o)===has(f0)&&o.length>=f0.length-20);}
 ok('keine JS-Fehler '+errs.join('|'),!errs.length);console.log(r.join('\n'));await b.close()})();
