@@ -22,7 +22,7 @@
 <rect x="312" y="190" width="16" height="18" rx="4" fill="#fff" fill-opacity=".8"/>
 <circle cx="320" cy="184" r="16" fill="url(#rs-w)" stroke="var(--pb)" stroke-opacity=".5" stroke-width="2"/>
 <ellipse cx="315" cy="179" rx="6" ry="4" fill="#fff"/>
-<g transform="translate(78 262)"><rect x="-5" y="20" width="10" height="92" rx="5" fill="url(#rs-m)"/><rect x="-22" y="-70" width="7" height="52" rx="3.500" fill="url(#rs-m)"/><rect x="-3.500" y="-70" width="7" height="52" rx="3.500" fill="url(#rs-m)"/><rect x="15" y="-70" width="7" height="52" rx="3.500" fill="url(#rs-m)"/><path d="M-22 -24h44v8q0 28-22 28t-22-28z" fill="url(#rs-m)"/><rect x="-5" y="40" width="4" height="70" rx="2" fill="#000" fill-opacity=".08"/></g>
+<g transform="translate(78 262)"><path d="M-14 4 Q-6 10 -5 28 H5 Q6 10 14 4 Z" fill="url(#rs-m)"/><rect x="-5" y="2" width="10" height="110" rx="5" fill="url(#rs-m)"/><rect x="-22" y="-70" width="7" height="52" rx="3.500" fill="url(#rs-m)"/><rect x="-3.500" y="-70" width="7" height="52" rx="3.500" fill="url(#rs-m)"/><rect x="15" y="-70" width="7" height="52" rx="3.500" fill="url(#rs-m)"/><path d="M-22 -24h44v8q0 28-22 28t-22-28z" fill="url(#rs-m)"/><rect x="-5" y="40" width="4" height="70" rx="2" fill="#000" fill-opacity=".08"/></g>
 <g transform="translate(122 262)"><path d="M-9 -70q20 0 20 30v62h-20z" fill="url(#rs-m)"/><rect x="-9" y="14" width="20" height="98" rx="9" fill="url(#rs-a)"/><path d="M-9 -66v90" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
 <ellipse cx="548" cy="383" rx="32" ry="6" fill="#000" fill-opacity=".16"/>
 <ellipse cx="548" cy="378" rx="28" ry="6" fill="#fff" fill-opacity=".92"/>
