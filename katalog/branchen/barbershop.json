@@ -1,5 +1,5 @@
 {
- "id":"barbershop","name":"Barbershop","gruppe":"Beauty",
+ "id":"barbershop","name":"Barbershop","gruppe":"Beauty", "motiv": "barbershop",
  "erkennung":"barbershop|barbier|bartpflege|herrenfriseur|fade|rasur|herrenschnitt|bartschnitt",
  "marke":"Eisenkamm Barbers","titel":"Scharfe Schnitte, saubere Rasur","unter":"Herrenschnitt, Bartpflege und Rasur im klassischen Barbershop. Termin online sichern, ohne Wartezeit.",
  "links":"Leistungen;Barbers;Termin;Kontakt","navButton":"Termin buchen","heroButtons":["Termin buchen","Preise ansehen"],

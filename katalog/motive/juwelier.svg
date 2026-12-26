@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" aria-hidden="true">
+<defs>
+<linearGradient id="jw-a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--pa)"/><stop offset="1" stop-color="var(--pb)"/></linearGradient>
+<linearGradient id="jw-b" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--pb)"/><stop offset="1" stop-color="var(--pa)"/></linearGradient>
+<linearGradient id="jw-w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity=".68"/></linearGradient>
+<linearGradient id="jw-m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#bfc5d1"/><stop offset="1" stop-color="#fff"/></linearGradient>
+<path id="jw-s" d="M0 -22 L5 -5 L22 0 L5 5 L0 22 L-5 5 L-22 0 L-5 -5 Z"/>
+<g id="jw-er"><circle r="9" fill="#fff"/><path d="M0 9V34" stroke="#fff" stroke-width="3"/><path d="M0 34L-12 52 0 66 12 52Z" fill="url(#jw-a)" stroke="#fff" stroke-width="2.500" stroke-linejoin="round"/><path d="M-12 52H12M0 34V66" stroke="#fff" stroke-opacity=".6"/><path d="M0 70C-22 90-24 114 0 124 24 114 22 90 0 70Z" fill="url(#jw-b)" stroke="#fff" stroke-width="3"/><path d="M-8 88Q-12 100-4 110" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/></g>
+</defs>
+<circle cx="320" cy="240" r="205" fill="#fff" fill-opacity=".12"/>
+<circle cx="320" cy="240" r="165" fill="none" stroke="#fff" stroke-opacity=".3" stroke-dasharray="2 9" stroke-width="2"/>
+<ellipse cx="320" cy="425" rx="260" ry="18" fill="#000" fill-opacity=".15"/>
+<rect x="60" y="410" width="520" height="16" rx="8" fill="#fff" fill-opacity=".55"/>
+<rect x="74" y="426" width="492" height="8" rx="4" fill="#000" fill-opacity=".12"/>
+<ellipse cx="320" cy="410" rx="110" ry="9" fill="#000" fill-opacity=".16"/>
+<path d="M68 128C68 300 232 300 232 128" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="5" stroke-dasharray="7 4" stroke-linecap="round"/>
+<g transform="translate(150 278)"><circle r="22" fill="#000" fill-opacity=".14" transform="translate(3 4)"/><circle r="22" fill="url(#jw-m)" stroke="#fff" stroke-width="2"/><path d="M0 -14L11 -2 0 18-11-2Z" fill="url(#jw-a)" stroke="#fff" stroke-width="2.500" stroke-linejoin="round"/><path d="M-11-2H11" stroke="#fff" stroke-opacity=".7"/></g>
+<path d="M150 308C124 330 126 358 150 366 174 358 176 330 150 308Z" fill="url(#jw-b)" stroke="#fff" stroke-width="3" transform="translate(0 -4)"/>
+<path d="M138 330Q134 346 142 356" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3.500" stroke-linecap="round" transform="translate(0 -4)"/>
+<circle cx="320" cy="318" r="76" fill="none" stroke="#000" stroke-opacity=".14" stroke-width="22" transform="translate(4 6)"/>
+<circle cx="320" cy="318" r="76" fill="none" stroke="url(#jw-m)" stroke-width="22"/>
+<circle cx="320" cy="318" r="86" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>
+<circle cx="320" cy="318" r="65" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="3"/>
+<path d="M254 292A70 70 0 0 1 290 252" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-opacity=".9"/>
+<path d="M290 246L302 262M350 246L338 262" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+<path d="M288 160H352L380 190H260Z" fill="url(#jw-a)" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+<path d="M260 190H380L320 250Z" fill="url(#jw-b)" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+<g fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"><path d="M288 160L300 190 320 160 340 190 352 160"/><path d="M300 190L320 250 340 190"/><path d="M260 190L300 190M340 190L380 190"/></g>
+<path d="M296 166L284 186" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-opacity=".85"/>
+<g transform="translate(498 158)"><use href="#jw-er"/></g><g transform="translate(570 190) scale(.85)"><use href="#jw-er"/></g>
+<g fill="#fff"><use href="#jw-s" transform="translate(330 120) scale(1.3)"/><use href="#jw-s" transform="translate(262 140) scale(.6)" fill-opacity=".9"/><use href="#jw-s" transform="translate(110 200) scale(.8)" fill-opacity=".9"/><use href="#jw-s" transform="translate(440 250) scale(.6)" fill-opacity=".8"/><use href="#jw-s" transform="translate(560 340) scale(.8)" fill-opacity=".9"/><use href="#jw-s" transform="translate(396 160) scale(.5)" fill-opacity=".8"/><circle cx="560" cy="90" r="6" fill-opacity=".6"/><circle cx="85" cy="300" r="4" fill-opacity=".5"/><circle cx="450" cy="90" r="3" fill-opacity=".5"/></g>
+</svg>

@@ -1,5 +1,5 @@
 {
- "id":"online-shop-mode","name":"Online-Shop Mode","gruppe":"Handel",
+ "id":"online-shop-mode","name":"Online-Shop Mode","gruppe":"Handel", "motiv": "online-shop-mode",
  "erkennung":"modeshop|online-shop|kleidung|streetwear|damenmode|herrenmode|outfit|kollektion",
  "marke":"Linienwerk Studio","titel":"Mode, die lange gefällt","unter":"Zeitlose Schnitte aus weichen Stoffen. Neue Kollektion, faire Größen und einfache Rückgabe.",
  "links":"Shop;Kollektion;Versand;Kontakt","navButton":"Zum Shop","heroButtons":["Jetzt shoppen","Neue Kollektion"],

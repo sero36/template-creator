@@ -1,5 +1,5 @@
 {
- "id":"restaurant","name":"Restaurant","gruppe":"Gastronomie",
+ "id":"restaurant","name":"Restaurant","gruppe":"Gastronomie", "motiv": "restaurant",
  "erkennung":"restaurant|speisekarte|tischreservierung|mittagstisch|gasthaus|abendkarte|küche|wirtshaus",
  "marke":"Gasthaus Zum Silbernen Krug","titel":"Frisch gekocht, herzlich serviert","unter":"Saisonale Küche aus der Region, hausgemachte Klassiker und ein Tisch, der auf dich wartet. Jetzt online reservieren.",
  "links":"Speisekarte;Reservieren;Über uns;Kontakt","navButton":"Tisch reservieren","heroButtons":["Tisch reservieren","Speisekarte ansehen"],

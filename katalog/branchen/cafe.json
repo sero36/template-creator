@@ -1,5 +1,5 @@
 {
- "id":"cafe","name":"Café","gruppe":"Gastronomie",
+ "id":"cafe","name":"Café","gruppe":"Gastronomie", "motiv": "cafe",
  "erkennung":"café|kaffeehaus|espresso|kuchen|frühstück|barista|torten|brunch",
  "marke":"Kaffeehaus Morgenlicht","titel":"Dein Platz für Kaffee und Kuchen","unter":"Frisch geröstete Bohnen, selbstgebackene Torten und ein Frühstück, das bis in den Nachmittag geht.",
  "links":"Karte;Reservieren;Café;Kontakt","navButton":"Platz reservieren","heroButtons":["Platz reservieren","Zur Karte"],

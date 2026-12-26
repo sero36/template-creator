@@ -1,5 +1,5 @@
 {
- "id":"blumenladen","name":"Blumenladen","gruppe":"Handel",
+ "id":"blumenladen","name":"Blumenladen","gruppe":"Handel", "motiv": "blumenladen",
  "erkennung":"blumenladen|floristik|blumenstrauß|blumenabo|trauerfloristik|hochzeitsfloristik|schnittblumen|florist",
  "marke":"Blütenwerk Sonnhild","titel":"Blumen, die Freude weitergeben","unter":"Handgebundene Sträuße aus saisonalen Blumen, mit Lieferung in der Stadt und als Abo für zu Hause.",
  "links":"Sträuße;Lieferung;Floristik;Kontakt","navButton":"Strauß bestellen","heroButtons":["Strauß bestellen","Sträuße ansehen"],

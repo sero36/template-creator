@@ -1,7 +1,7 @@
 {
  "id": "mietwagen",
  "name": "Autovermietung",
- "gruppe": "Mobilität",
+ "gruppe": "Mobilität", "motiv": "mietwagen",
  "erkennung": "mietwagen|autovermietung|fahrzeugmiete|kleinwagen mieten|transporter mieten|mietauto|wochenendmiete|flotte",
  "marke": "Roadly Nord",
  "titel": "Mietwagen für jeden Anlass",

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" aria-hidden="true">
+<defs>
+<linearGradient id="om-a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--pa)"/><stop offset="1" stop-color="var(--pb)"/></linearGradient>
+<linearGradient id="om-b" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--pb)"/><stop offset="1" stop-color="var(--pa)"/></linearGradient>
+<linearGradient id="om-w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity=".68"/></linearGradient>
+<linearGradient id="om-m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#cfd4de"/><stop offset="1" stop-color="#fff"/></linearGradient>
+<path id="om-s" d="M0 -22 L5 -5 L22 0 L5 5 L0 22 L-5 5 L-22 0 L-5 -5 Z"/>
+<g id="om-hrt"><path d="M0 8C-22-8-20-24-8-24C-3-24 0-20 0-17C0-20 3-24 8-24C20-24 22-8 0 8Z"/></g>
+</defs>
+<circle cx="320" cy="240" r="205" fill="#fff" fill-opacity=".12"/>
+<circle cx="320" cy="240" r="165" fill="none" stroke="#fff" stroke-opacity=".3" stroke-dasharray="2 9" stroke-width="2"/>
+<ellipse cx="320" cy="425" rx="260" ry="18" fill="#000" fill-opacity=".15"/>
+<ellipse cx="270" cy="428" rx="150" ry="10" fill="#000" fill-opacity=".12"/>
+<path d="M436 276q0-58 34-58t34 58" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="8" stroke-linecap="round"/>
+<path d="M404 272h132l-8 128h-116z" fill="#000" fill-opacity=".14" transform="translate(5 6)"/>
+<path d="M404 272h132l-8 128h-116z" fill="url(#om-b)" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
+<path d="M470 272h66l-8 128h-58z" fill="#000" fill-opacity=".14"/>
+<rect x="398" y="264" width="144" height="16" rx="8" fill="#fff" fill-opacity=".92"/>
+<path d="M418 296l8 94" stroke="#fff" stroke-opacity=".5" stroke-width="6" stroke-linecap="round"/>
+<circle cx="470" cy="338" r="26" fill="#fff" fill-opacity=".2"/><use href="#om-hrt" transform="translate(470 342) scale(1.5)" fill="#fff"/>
+<circle cx="436" cy="278" r="5" fill="#fff"/><circle cx="504" cy="278" r="5" fill="#fff"/>
+<path d="M250 124V104Q250 82 272 82Q294 82 294 100Q294 114 276 118" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+<path d="M250 124L166 172Q156 180 170 180H330Q344 180 334 172Z" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
+<g transform="translate(0 -1)"><path d="M204 180L224 180Q250 228 276 180L296 180Q304 232 288 268L352 398Q250 418 148 398L212 268Q196 232 204 180Z" fill="#000" fill-opacity=".12" transform="translate(6 6)"/>
+<path d="M204 180L224 180Q250 228 276 180L296 180Q304 232 288 268L352 398Q250 418 148 398L212 268Q196 232 204 180Z" fill="url(#om-a)" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
+<path d="M250 268L352 398Q300 410 262 408Q262 330 250 268Z" fill="#000" fill-opacity=".13"/>
+<path d="M214 272L286 272L292 288L208 288Z" fill="#fff" fill-opacity=".92"/>
+<g fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"><path d="M226 296L186 392"/><path d="M250 296V404"/><path d="M274 296L314 392"/></g>
+<path d="M212 196Q214 240 224 262" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="5" stroke-linecap="round"/></g>
+<path d="M290 280Q326 296 336 330" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2.500"/>
+<g transform="translate(340 334) rotate(18)"><path d="M0 0H40L58 20 40 40H0Z" fill="#000" fill-opacity=".14" transform="translate(3 4)"/><path d="M0 0H40L58 20 40 40H0Z" fill="url(#om-w)" stroke="var(--pb)" stroke-opacity=".5" stroke-width="2"/><circle cx="46" cy="20" r="5" fill="#000" fill-opacity=".45"/><path d="M12 14H30M12 26H24" stroke="var(--pa)" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/></g>
+<use href="#om-hrt" transform="translate(556 170) scale(1.1)" fill="#fff" fill-opacity=".85"/><use href="#om-hrt" transform="translate(100 230) scale(.8)" fill="#fff" fill-opacity=".6"/>
+<g fill="#fff"><use href="#om-s" transform="translate(120 130) scale(.7)" fill-opacity=".9"/><use href="#om-s" transform="translate(410 150) scale(.5)" fill-opacity=".8"/><circle cx="560" cy="90" r="6" fill-opacity=".6"/><circle cx="600" cy="260" r="4" fill-opacity=".5"/><circle cx="70" cy="330" r="3" fill-opacity=".5"/></g>
+</svg>

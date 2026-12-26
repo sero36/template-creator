@@ -1,5 +1,5 @@
 {
- "id":"bar-cocktail","name":"Cocktailbar","gruppe":"Gastronomie",
+ "id":"bar-cocktail","name":"Cocktailbar","gruppe":"Gastronomie", "motiv": "bar-cocktail",
  "erkennung":"cocktailbar|cocktails|barkeeper|longdrink|happy hour|whisky|gin tonic|drinks",
  "marke":"Bar Nachtjasmin","titel":"Cocktails mit Handschrift","unter":"Klassiker, hauseigene Kreationen und alkoholfreie Drinks mit Anspruch. Reserviere deinen Platz an der Bar.",
  "links":"Karte;Reservieren;Events;Kontakt","navButton":"Platz sichern","heroButtons":["Platz reservieren","Karte ansehen"],

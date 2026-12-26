@@ -1,5 +1,5 @@
 {
- "id":"fitnessstudio","name":"Fitnessstudio","gruppe":"Bildung & Sport",
+ "id":"fitnessstudio","name":"Fitnessstudio","gruppe":"Bildung & Sport", "motiv": "fitnessstudio",
  "erkennung":"fitnessstudio|probetraining|mitgliedschaft|krafttraining|gruppenkurse|personaltraining|trainingsplan|kraftraum",
  "marke":"Eisenwerk Training","titel":"Training, das zu dir passt","unter":"Geräte, Kurse und Betreuung auf einer Fläche. Starte mit einem kostenlosen Probetraining.",
  "links":"Training;Preise;Probetraining;Kontakt","navButton":"Probetraining","heroButtons":["Probetraining anfragen","Preise ansehen"],

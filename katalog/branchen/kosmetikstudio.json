@@ -1,5 +1,5 @@
 {
- "id":"kosmetikstudio","name":"Kosmetikstudio","gruppe":"Beauty",
+ "id":"kosmetikstudio","name":"Kosmetikstudio","gruppe":"Beauty", "motiv": "kosmetikstudio",
  "erkennung":"kosmetikstudio|kosmetikerin|gesichtsbehandlung|wimpern|augenbrauen|hautpflege|waxing|fußpflege",
  "marke":"Studio Seidenglanz","titel":"Pflege, die zu Ihrer Haut passt","unter":"Gesichtsbehandlungen, Wimpern und Wellness-Auszeit. Termin online reservieren.",
  "links":"Behandlungen;Preise;Termin;Kontakt","navButton":"Termin buchen","heroButtons":["Termin buchen","Behandlungen ansehen"],

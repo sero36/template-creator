@@ -1,5 +1,5 @@
 {
- "id":"friseur","name":"Friseursalon","gruppe":"Beauty",
+ "id":"friseur","name":"Friseursalon","gruppe":"Beauty", "motiv": "friseur",
  "erkennung":"friseur|friseursalon|haarschnitt|haarfarbe|strähnen|balayage|haarpflege|damenfriseur",
  "marke":"Salon Haarlinie","titel":"Schnitt, Farbe, Stil: genau Ihr Look","unter":"Persönliche Beratung und Handwerk mit Liebe zum Detail. Termin bequem online wählen.",
  "links":"Leistungen;Team;Termin;Kontakt","navButton":"Termin buchen","heroButtons":["Termin buchen","Preise ansehen"],

@@ -1,5 +1,5 @@
 {
- "id":"baeckerei","name":"Bäckerei","gruppe":"Gastronomie",
+ "id":"baeckerei","name":"Bäckerei","gruppe":"Gastronomie", "motiv": "baeckerei",
  "erkennung":"bäckerei|backstube|brötchen|vollkornbrot|sauerteig|konditorei|vorbestellung|torten",
  "marke":"Backstube Kornblume","titel":"Brot, das noch nach Backstube duftet","unter":"Handwerklich gebacken, mit langer Teigruhe und regionalem Mehl. Bestelle vor und hole frisch ab.",
  "links":"Sortiment;Vorbestellen;Backstube;Kontakt","navButton":"Vorbestellen","heroButtons":["Jetzt vorbestellen","Sortiment ansehen"],

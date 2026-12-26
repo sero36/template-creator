@@ -1,7 +1,7 @@
 {
  "id": "fahrschule",
  "name": "Fahrschule",
- "gruppe": "Bildung & Sport", "motiv": "mobilitaet",
+ "gruppe": "Bildung & Sport", "motiv": "fahrschule",
  "erkennung": "fahrschule|führerschein|probefahrstunde|theorieunterricht|fahrstunden|klasse b|motorrad|fahrlehrer",
  "marke": "Fahrschule Kurswechsel",
  "titel": "Führerschein ohne Umwege",

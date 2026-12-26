@@ -1,7 +1,7 @@
 {
  "id": "maler-lackierer",
  "name": "Malerbetrieb",
- "gruppe": "Handwerk",
+ "gruppe": "Handwerk", "motiv": "maler-lackierer",
  "erkennung": "maler|lackierer|malerarbeiten|fassadenanstrich|tapezieren|spachteln|wandgestaltung|renovierung",
  "marke": "Farbatelier Lorenz",
  "titel": "Wände, die zu Ihnen passen",

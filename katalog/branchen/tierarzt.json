@@ -1,5 +1,5 @@
 {
- "id":"tierarzt","name":"Tierarztpraxis","gruppe":"Gesundheit",
+ "id":"tierarzt","name":"Tierarztpraxis","gruppe":"Gesundheit", "motiv": "tierarzt",
  "erkennung":"tierarzt|tierärzt|tierklinik|impfung hund|kastration|haustier|kleintier|tierpraxis",
  "marke":"Tierpraxis Wiesengrund","titel":"Gut betreut: Hund, Katze und Kleintier","unter":"Vorsorge, Impfungen und Behandlung mit Ruhe und Erfahrung. Termin online oder im Notfall direkt anrufen.",
  "links":"Leistungen;Notfall;Termin;Kontakt","navButton":"Termin buchen","heroButtons":["Termin buchen","Notfall-Hinweise"],

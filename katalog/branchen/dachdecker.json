@@ -1,7 +1,7 @@
 {
  "id": "dachdecker",
  "name": "Dachdeckerbetrieb",
- "gruppe": "Handwerk",
+ "gruppe": "Handwerk", "motiv": "dachdecker",
  "erkennung": "dachdecker|dachsanierung|dachcheck|dachrinne|flachdach|dachziegel|sturmschaden|dachfenster",
  "marke": "Dachhaus Petersen",
  "titel": "Ihr Dach in sicheren Händen",

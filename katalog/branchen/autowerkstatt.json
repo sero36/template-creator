@@ -1,7 +1,7 @@
 {
  "id": "autowerkstatt",
  "name": "Autowerkstatt",
- "gruppe": "Mobilität",
+ "gruppe": "Mobilität", "motiv": "autowerkstatt",
  "erkennung": "autowerkstatt|kfz-werkstatt|reifenwechsel|inspektion|bremsen|ölwechsel|klimaservice|hu-vorbereitung",
  "marke": "Schraubwerk Möller",
  "titel": "Werkstatt-Termin in einer Minute",

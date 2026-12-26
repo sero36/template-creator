@@ -1,5 +1,5 @@
 {
- "id":"massage-spa","name":"Massage und Spa","gruppe":"Beauty",
+ "id":"massage-spa","name":"Massage und Spa","gruppe":"Beauty", "motiv": "massage-spa",
  "erkennung":"massage|wellness|entspannungsmassage|hot stone|aromamassage|gutschein|sauna|wellnessmassage",
  "marke":"Oase Sonnenhof Spa","titel":"Abschalten, durchatmen, loslassen","unter":"Entspannende Massagen und Wellness-Rituale. Termin online buchen oder einen Gutschein anfragen.",
  "links":"Anwendungen;Gutschein;Termin;Kontakt","navButton":"Termin buchen","heroButtons":["Termin buchen","Gutschein anfragen"],

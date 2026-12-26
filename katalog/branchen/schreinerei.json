@@ -1,7 +1,7 @@
 {
  "id": "schreinerei",
  "name": "Schreinerei",
- "gruppe": "Handwerk",
+ "gruppe": "Handwerk", "motiv": "schreinerei",
  "erkennung": "schreinerei|tischler|möbelbau|einbauschrank|massivholz|küchenbau|treppenbau|innenausbau",
  "marke": "Holzwerk Sander",
  "titel": "Möbel nach Maß aus ehrlichem Holz",

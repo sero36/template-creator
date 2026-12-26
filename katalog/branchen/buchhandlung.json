@@ -1,5 +1,5 @@
 {
- "id":"buchhandlung","name":"Buchhandlung","gruppe":"Handel",
+ "id":"buchhandlung","name":"Buchhandlung","gruppe":"Handel", "motiv": "buchhandlung",
  "erkennung":"buchhandlung|bücher|lesung|buchempfehlung|belletristik|kinderbuch|sachbuch|literatur",
  "marke":"Buchhandlung Lesezeichen","titel":"Bücher, die wir selbst gelesen haben","unter":"Persönliche Empfehlungen, Bestellung bis zum nächsten Tag und Lesungen im Laden.",
  "links":"Bücher;Veranstaltungen;Über uns;Kontakt","navButton":"Zum Bücherregal","heroButtons":["Bücher entdecken","Lesung anfragen"],

@@ -1,5 +1,5 @@
 {
- "id":"physiotherapie","name":"Physiotherapiepraxis","gruppe":"Gesundheit",
+ "id":"physiotherapie","name":"Physiotherapiepraxis","gruppe":"Gesundheit", "motiv": "physiotherapie",
  "erkennung":"physiotherapie|physiotherapeut|krankengymnastik|manuelle therapie|rückenschmerzen|lymphdrainage|massagetherapie|heilmittel",
  "marke":"Bewegtraum Physio","titel":"Beweglich bleiben, Schritt für Schritt","unter":"Individuelle Physiotherapie mit viel Zeit für Sie. Termine einfach online wählen, Rezept bitte mitbringen.",
  "links":"Behandlungen;Team;Termin;Kontakt","navButton":"Termin buchen","heroButtons":["Termin buchen","Behandlungsarten"],

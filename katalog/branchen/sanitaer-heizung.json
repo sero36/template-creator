@@ -1,7 +1,7 @@
 {
  "id": "sanitaer-heizung",
  "name": "Sanitär und Heizung",
- "gruppe": "Handwerk",
+ "gruppe": "Handwerk", "motiv": "sanitaer-heizung",
  "erkennung": "sanitär|heizung|installateur|rohrbruch|heizungsausfall|badsanierung|wärmepumpe|notdienst",
  "marke": "Wasserwerk Hellmann",
  "titel": "Heizung und Wasser wieder in Ordnung",

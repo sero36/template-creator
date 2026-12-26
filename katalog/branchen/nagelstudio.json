@@ -1,5 +1,5 @@
 {
- "id":"nagelstudio","name":"Nagelstudio","gruppe":"Beauty",
+ "id":"nagelstudio","name":"Nagelstudio","gruppe":"Beauty", "motiv": "nagelstudio",
  "erkennung":"nagelstudio|nageldesign|gelnägel|maniküre|nagelmodellage|shellac|nagellack|acrylnägel",
  "marke":"Nagelwerk Pastell","titel":"Gepflegte Nägel, Ihr Design","unter":"Maniküre, Gel und Nail Art mit sauberem Handwerk. Termin online wählen.",
  "links":"Leistungen;Galerie;Termin;Kontakt","navButton":"Termin buchen","heroButtons":["Termin buchen","Leistungen ansehen"],
