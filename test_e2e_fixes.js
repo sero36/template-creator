@@ -41,6 +41,7 @@ await form('Dora');const l=await ids();ok('K1: nach Löschen keine doppelte Numm
  await w.setViewportSize({width:390,height:844});await w.waitForTimeout(200);await w.click('.page .hero h1',{force:true});await w.waitForTimeout(300);
  ok('S7: am Handy ist der Inspektor sichtbar und hat Eingabefelder',await w.evaluate(()=>{const a=document.querySelector('aside.r');return getComputedStyle(a).display!=='none'&&a.querySelectorAll('input,textarea').length>0}));
  await w.locator('#insp textarea,#insp input:not([type=checkbox]):not([type=file])').first().fill('Handy bearbeitet');await w.waitForTimeout(200);
+ ok('Handy-Inspektor hat Schließen-Knopf, der ihn schließt',await (async()=>{const v=await w.locator('#inspX').isVisible();await w.click('#inspX');await w.waitForTimeout(200);return v&&await w.evaluate(()=>getComputedStyle(document.querySelector('aside.r')).display==='none')})());
  ok('S7: Texteingabe am Handy ändert die Seite',await w.evaluate(()=>TC.doc.blocks.find(b=>b.type==='hero').props.titel==='Handy bearbeitet'));await e.close()}
 // S3/S4 neue Auslieferung ersetzt alten Stand, gleiche Auslieferung behält Kundenänderungen; S2 Zur Website
 {const e=await b.newContext({viewport:{width:1300,height:900}});const w=await e.newPage();w.on('pageerror',x=>errs.push(x.message));
@@ -99,6 +100,8 @@ await form('Dora');const l=await ids();ok('K1: nach Löschen keine doppelte Numm
  await f.locator('input[type=file]').first().setInputFiles([{name:'ok.png',mimeType:'image/png',buffer:png},{name:'kaputt.pdf',mimeType:'application/pdf',buffer:Buffer.from('%PDF-1.4')},{name:'x.heic',mimeType:'image/heic',buffer:Buffer.from('heic')}]);
  await f.locator('button[type=submit]').click();await w.waitForTimeout(800);const m=await f.locator('.fmsg').innerText();
  ok('N9: Hinweis bei nicht übernommenen Fotos: '+m.slice(0,160),/1 von 3 Fotos/.test(m));
+ await w.goto('http://tc.test/#admin');if(await w.locator('#pin').count()){await w.fill('#pin','1234');await w.click('#pinGo')}await w.click('[data-tab=anfragen]');await w.waitForTimeout(200);await w.click('.thumbs img');await w.waitForTimeout(150);
+ ok('N21: Foto im Admin lässt sich vergrößern und schließen',await w.evaluate(()=>{const o=document.querySelector('[aria-label="Foto vergrößert"][role=dialog]');return !!o&&o.getBoundingClientRect().width>=innerWidth*0.9})&&(await w.keyboard.press('Escape'),await w.waitForTimeout(100),await w.evaluate(()=>!document.querySelector('[role=dialog][aria-label="Foto vergrößert"]'))));
  await e.close()}
 {const e=await b.newContext({viewport:{width:1300,height:900}});const w=await e.newPage();await w.goto('file://'+path.join(__dirname,'index.html'));await w.evaluate(()=>{TC.load(katDoc(TC_KAT.find(s=>s.id==='friseur'),'klassisch'));TC.doc.marketing={ideen:['Idee A','Idee B'],tags:['Friseur']};TC.doc.name='MarketingTest'});
  await w.fill('#kiIn','Ändere die Überschrift auf „M“');await w.keyboard.press('Enter');await w.waitForTimeout(1200);await w.reload();await w.waitForTimeout(400);await w.click('#restoreGo');await w.waitForTimeout(300);
@@ -109,4 +112,8 @@ await form('Dora');const l=await ids();ok('K1: nach Löschen keine doppelte Numm
  await p.click('#undo');await p.waitForTimeout(200);ok('K2: Rückgängig bringt die alte Seite zurück',await p.evaluate(()=>TC.doc.blocks.filter(x=>x.type==='nav').length===1));
  await q.goto('http://tc.test/#admin');if(await q.locator('#pin').count()){await q.fill('#pin','1234');await q.click('#pinGo')}await q.click('[data-tab=prompt]');await q.fill('#prT','Name auf „Neuer Name GmbH“');await q.click('[data-act=prPrev]');await q.waitForTimeout(300);await q.click('#prDo');await q.waitForTimeout(400);
  ok('S5: Admin-Kopf und Browsertitel zeigen den neuen Namen',await q.evaluate(()=>/Neuer Name GmbH/.test(document.querySelector('.ahead').textContent)&&/Neuer Name GmbH/.test(document.title)));}
+// N19 langer Firmenname auf Social-Bild
+{const e=await b.newContext({viewport:{width:1300,height:900}});await e.addInitScript(()=>{window.__ft=[];const o=CanvasRenderingContext2D.prototype.fillText;CanvasRenderingContext2D.prototype.fillText=function(t,x,y){window.__ft.push({t,w:this.measureText(t).width,x,cw:this.canvas.width});return o.apply(this,arguments)}});
+ const w=await e.newPage();w.on('pageerror',x=>errs.push(x.message));const html=await p.evaluate(()=>{TC.load(katDoc(TC_KAT.find(s=>s.id==='baeckerei'),'klassisch','Bäckerei Größe & Söhne mit einem ziemlich langen Firmennamen GmbH'));return TC.exportHtml()});await w.route('http://tc.test/**',x=>x.fulfill({contentType:'text/html; charset=utf-8',body:html}));await w.goto('http://tc.test/#admin');if(await w.locator('#pin').count()){await w.fill('#pin','1234');await w.click('#pinGo')}await w.click('[data-tab=social]');await w.waitForTimeout(800);
+ const bad=await w.evaluate(()=>window.__ft.filter(f=>f.x+f.w>f.cw-4).map(f=>f.t.slice(0,30)));ok('N19: kein Text auf dem Social-Bild ragt über den Rand '+JSON.stringify(bad),bad.length===0&&await w.evaluate(()=>window.__ft.length>0));await e.close()}
 ok('keine JS-Fehler '+errs.join('|'),!errs.length);console.log(r.join('\n'));await b.close()})();

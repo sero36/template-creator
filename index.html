@@ -50,7 +50,7 @@ main{overflow:auto;padding:22px;display:flex;justify-content:center;align-items:
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(min-width:981px){header{overflow-x:auto;scrollbar-width:thin;min-width:0}header>#expHtml,header>details.more{position:sticky;z-index:3;background:var(--bg,#0b0d12);flex:none}header>details.more{right:0;padding-left:6px}header>#expHtml{right:96px}header>*{flex-shrink:0}header>.sp{flex:1 0 8px}}
 @media(max-width:980px){body{display:flex;flex-direction:column;height:auto;min-height:100vh}header{overflow-x:auto;min-height:56px;flex-shrink:0}header .logo{order:-3}header .tag{display:none}header #stuBtn{order:-2}header #imp{order:-1}
- main{order:1;padding:12px;min-height:55vh}aside:not(.r){order:2;border:0;border-top:1px solid var(--line);padding-bottom:110px}aside.r{display:none}aside.r:has(#insp :is(input,textarea,select)){display:block;position:fixed;left:8px;right:8px;bottom:68px;max-height:42vh;overflow:auto;z-index:20;background:var(--bg,#0b0d12);border:1px solid var(--line);border-radius:16px;box-shadow:0 -10px 40px rgba(0,0,0,.5);padding:12px 14px}
+ main{order:1;padding:12px;min-height:55vh}aside:not(.r){order:2;border:0;border-top:1px solid var(--line);padding-bottom:110px}aside.r{display:none}aside.r #inspX{display:inline-flex!important}aside.r:has(#insp :is(input,textarea,select)){display:block;position:fixed;left:8px;right:8px;bottom:68px;max-height:42vh;overflow:auto;z-index:20;background:var(--bg,#0b0d12);border:1px solid var(--line);border-radius:16px;box-shadow:0 -10px 40px rgba(0,0,0,.5);padding:12px 14px}
  .pal{display:flex;overflow-x:auto;gap:8px;padding-bottom:6px}.pal .chip{flex:0 0 96px}#frame{margin-bottom:20px}}
 
 /* ===== Studio-Konsole ===== */
@@ -455,7 +455,7 @@ main{overflow:auto;padding:22px;display:flex;justify-content:center;align-items:
 <div id="msg"></div>
 <div id="tray" aria-label="Optionale Ergänzungen"></div>
 <div id="studio" role="dialog" aria-label="Studio-Konsole">
- <div class="bar"><span class="logo">◆ Studio</span><span class="tag">Prototyp</span><span class="tag" id="stand">Stand 27.12. 23:50</span><span class="sp"></span>
+ <div class="bar"><span class="logo">◆ Studio</span><span class="tag">Prototyp</span><span class="tag" id="stand">Stand 28.12. 00:30</span><span class="sp"></span>
   <div class="seg"><button class="btn on" data-t="neu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span>Neue Seite</span></button><button class="btn" data-t="vorl"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.6-2-.4-1 .2-2 1.4-2H17a4 4 0 0 0 4-4c0-5-4-10-9-10z"/><path d="M7.5 11h.01M10 7.5h.01M15 8h.01"/></svg><span>Vorlagen</span></button><button class="btn" data-t="kunden"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.5"/><path d="M3 20a6 6 0 0 1 12 0M16 5.2a3.5 3.5 0 0 1 0 6.6M18 14.5a6 6 0 0 1 3 5.5"/></svg><span>Kunden</span></button><button class="btn" data-t="fn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h3v2.5a1.5 1.5 0 1 0 3 0V4h3a1 1 0 0 1 1 1v4h-2.5a1.5 1.5 0 1 0 0 3H20v5a1 1 0 0 1-1 1h-4v-2.5a1.5 1.5 0 1 0-3 0V19H8a1 1 0 0 1-1-1v-4H4.5a1.5 1.5 0 1 1 0-3H7V5a1 1 0 0 1 1-1z"/></svg><span>Funktionen &amp; Updates</span></button></div>
   <span class="sp"></span><button class="btn" id="stuClose"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Zum Editor</span></button></div>
  <div class="body" id="stuBody"></div></div>
@@ -560,9 +560,10 @@ function draw(){
 function insp(){
  const b=doc.blocks.find(x=>x.id===sel),e=$('#insp');if(!b){e.innerHTML=report();return}
  const f=LIB[b.type].f;
- e.innerHTML=`<b>${LIB[b.type].n}</b><div style="margin-top:10px">`+Object.keys(f).map(k=>`<div class="field"><label>${k}</label>${f[k]==='a'?`<textarea data-k="${k}">${esc(b.props[k])}</textarea>`:f[k].startsWith('o:')?`<select data-k="${k}">${f[k].slice(2).split(',').map(o=>`<option ${o===b.props[k]?'selected':''}>${o}</option>`).join('')}</select>`:`<input data-k="${k}" value="${esc(b.props[k])}">`}</div>`).join('')+'</div><p style="font-size:12px">Listen mit <kbd>;</kbd> trennen, Felder mit <kbd>|</kbd>.</p>';
+ e.innerHTML=`<button class="btn" id="inspX" aria-label="Inspektor schließen" style="display:none;float:right">Schließen ✕</button><b>${LIB[b.type].n}</b><div style="margin-top:10px">`+Object.keys(f).map(k=>`<div class="field"><label>${k}</label>${f[k]==='a'?`<textarea data-k="${k}">${esc(b.props[k])}</textarea>`:f[k].startsWith('o:')?`<select data-k="${k}">${f[k].slice(2).split(',').map(o=>`<option ${o===b.props[k]?'selected':''}>${o}</option>`).join('')}</select>`:`<input data-k="${k}" value="${esc(b.props[k])}">`}</div>`).join('')+'</div><p style="font-size:12px">Listen mit <kbd>;</kbd> trennen, Felder mit <kbd>|</kbd>.</p>';
 }
 // ===== Interaktion =====
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#inspX')){sel=null;draw()}});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sel&&!document.querySelector('dialog[open]')&&!document.getElementById('dlg').offsetParent){sel=null;draw()}});
 $('#pal').innerHTML=Object.entries(LIB).map(([k,v])=>`<div class="chip" draggable="true" data-t="${k}"><i>${ic(v.i)}</i>${v.n}</div>`).join('');
 function add(type,props,at){commit();const b=mk(type,props);at==null?doc.blocks.push(b):doc.blocks.splice(at,0,b);sel=b.id;draw();return b}
 $('#pal').addEventListener('click',e=>{const t=e.target.closest('.chip');if(t)add(t.dataset.t)});
@@ -1183,7 +1184,7 @@ function runtime(){
    else if(a&&!frei(a.id,d.von,d.bis))e.push('Dieses Fahrzeug ist im gewählten Zeitraum leider nicht verfügbar.');
    if(!d.dsgvo)e.push('Bitte den Datenschutzhinweisen zustimmen.');
    return{d,a,e}};
-  const upd=()=>{const{d,a}=val();sum.textContent=(a&&d.von&&d.bis&&d.bis>d.von)?`${tage(d.von,d.bis)} Tage · ${eur(tage(d.von,d.bis)*a.preis)} gesamt`:'Der Gesamtpreis erscheint nach Auswahl von Fahrzeug und Zeitraum.'};
+  const upd=()=>{const{d,a}=val();sum.textContent=(a&&d.von&&d.bis&&d.bis>d.von)?`${tage(d.von,d.bis)} ${tage(d.von,d.bis)===1?'Tag':'Tage'} · ${eur(tage(d.von,d.bis)*a.preis)} gesamt`:'Der Gesamtpreis erscheint nach Auswahl von Fahrzeug und Zeitraum.'};
   f.addEventListener('input',upd);
   f.addEventListener('submit',ev=>{ev.preventDefault();const{d,a,e}=val();
    if(e.length){msg.className='fmsg full err';msg.textContent=e[0];return}
@@ -1228,12 +1229,13 @@ function runtime(){
   x.fillStyle='rgba(0,0,0,.28)';x.fillRect(0,0,W,H);
   x.globalAlpha=.18;x.fillStyle='#fff';x.beginPath();x.arc(W*(.85+.05*Math.sin(t*3)),H*.15,W*.32*ease(t*1.5),0,7);x.fill();x.globalAlpha=1;
   x.fillStyle='#fff';x.textBaseline='top';const pad=W*.09;
-  x.font=`600 ${W*.04}px system-ui,sans-serif`;x.globalAlpha=ease(t*4);x.fillText(String(d.marke).toUpperCase(),pad,pad);x.globalAlpha=1;
+  const fit=(txt,maxW,sz,wt)=>{let f=sz;x.font=`${wt} ${f}px system-ui,sans-serif`;while(x.measureText(txt).width>maxW&&f>sz*.55){f*=.94;x.font=`${wt} ${f}px system-ui,sans-serif`}if(x.measureText(txt).width>maxW){while(txt.length>3&&x.measureText(txt+'…').width>maxW)txt=txt.slice(0,-1);txt=txt.trimEnd()+'…'}return txt};
+  {const mk=fit(String(d.marke).toUpperCase(),W-2*pad,W*.04,600);x.globalAlpha=ease(t*4);x.fillText(mk,pad,pad);x.globalAlpha=1}
   // Umbruch
   const fs=W*.085;x.font=`800 ${fs}px system-ui,sans-serif`;const words=String(idee).split(' '),lines=[];let cur='';
   words.forEach(w=>{const tst=cur?cur+' '+w:w;if(x.measureText(tst).width>W-2*pad&&cur){lines.push(cur);cur=w}else cur=tst});if(cur)lines.push(cur);
   const L=lines.slice(0,6),y0=H*.28;L.forEach((l,i)=>{const k=ease(t*3-i*.25);x.globalAlpha=k;x.fillText(l,pad,y0+i*fs*1.15+(1-k)*30);});x.globalAlpha=1;
-  const bw=W*.5,bh=W*.12,by=H-pad-bh,k2=ease(t*3-1.2);x.globalAlpha=k2;x.fillStyle='#fff';x.beginPath();x.roundRect?x.roundRect(pad,by,bw,bh,bh/2):x.rect(pad,by,bw,bh);x.fill();x.fillStyle=d.ak[0];x.font=`700 ${W*.038}px system-ui,sans-serif`;x.textBaseline='middle';x.fillText(d.cta,pad+bh*.5,by+bh/2);x.globalAlpha=1}
+  const bw=W*.5,bh=W*.12,by=H-pad-bh,k2=ease(t*3-1.2);x.globalAlpha=k2;x.fillStyle='#fff';x.beginPath();x.roundRect?x.roundRect(pad,by,bw,bh,bh/2):x.rect(pad,by,bw,bh);x.fill();x.fillStyle=d.ak[0];x.textBaseline='middle';{const ct=fit(String(d.cta),bw-bh,W*.038,700);x.fillText(ct,pad+bh*.5,by+bh/2)}x.globalAlpha=1}
  function tabSocial(){
   const d=socData(),sz=SOC.fmt==='4:5'?[1080,1350]:(SOC.fmt==='9:16'?[1080,1920]:[1080,1080]);
   return `<h3>Social Media</h3><p class="hint">Beitragstext, Bild und Video werden direkt im Browser erzeugt. Nichts wird hochgeladen. Veröffentlichen Sie selbst in Instagram oder Facebook (automatisches Posten braucht ein Konto, das Ihr Studio einrichtet).</p>
@@ -1354,6 +1356,7 @@ function runtime(){
   if(e.target.id!=='addcar')return;const d=Object.fromEntries(new FormData(e.target));
   if(!d.name.trim()||!d.klasse.trim()||!(+d.preis>0)||!(+d.sitze>0)){note('Bitte Name, Klasse, Preis und Sitze ausfüllen.',false);return admin()}
   st.autos.push({id:'a'+Date.now().toString(36),name:d.name.trim(),klasse:d.klasse.trim(),preis:+d.preis,sitze:d.sitze,getriebe:d.getriebe.trim()||'Automatik'});save();renderAutos();note('Fahrzeug hinzugefügt.',true);admin()});
+ adm.addEventListener('click',e=>{const im=e.target.closest&&e.target.closest('.thumbs img');if(!im)return;const ov=document.createElement('div');ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Foto vergrößert');ov.tabIndex=0;ov.style.cssText='position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.88);display:grid;place-items:center;padding:16px;cursor:zoom-out';ov.innerHTML='<img alt="Foto vergrößert" style="max-width:100%;max-height:100%;border-radius:10px">';ov.firstChild.src=im.src;const cl=()=>{ov.remove();removeEventListener('keydown',kd)},kd=k=>{if(k.key==='Escape')cl()};ov.onclick=cl;addEventListener('keydown',kd);document.body.appendChild(ov);ov.focus()});
  adm.addEventListener('click',async e=>{const a=e.target.dataset.act,tg=e.target.dataset.tab;
   if(tg){tab=tg;note();admin();return}if(!a)return;
   const tr=e.target.closest('tr'),eb=e.target.closest('.eb');
@@ -1379,7 +1382,7 @@ function runtime(){
   else if(a==='prMic'){const SR=window.SpeechRecognition||window.webkitSpeechRecognition,o=Q('#prOut',adm);if(!SR){o.innerHTML='<p class="fmsg err" style="display:block">Spracheingabe ist in diesem Browser nicht verfügbar. Bitte das Mikrofon der Tastatur nutzen oder tippen.</p>';return}
    const r=new SR();r.lang='de-DE';r.interimResults=false;r.onresult=e=>{Q('#prT',adm).value=e.results[0][0].transcript;PR=promptEdit(Q('#prT',adm).value);prShow()};r.onerror=e=>{o.innerHTML='<p class="fmsg err" style="display:block">Mikrofon: '+esc(e.error)+'</p>'};try{r.start();o.innerHTML='<p>Ich höre zu …</p>'}catch(x){o.innerHTML='<p class="fmsg err" style="display:block">'+esc(x.message)+'</p>'}}
   else if(a==='delk'){st.katalog=st.katalog.filter(x=>x.id!==tr.dataset.kid);save();renderKatalog();note('Eintrag gelöscht.',true);admin()}
-  else if(a==='qdone'||a==='qdel'){const x=st.anfragen.findIndex(q=>q.id===tr.dataset.aid);if(x>=0){if(a==='qdel')st.anfragen.splice(x,1);else st.anfragen[x].status='erledigt';save()}admin()}
+  else if(a==='qdone'||a==='qdel'){const x=st.anfragen.findIndex(q=>q.id===tr.dataset.aid);if(x>=0){if(a==='qdel'&&e.target.dataset.cf!=='1'){const bt=e.target,tx=bt.textContent;bt.dataset.cf='1';bt.textContent='Wirklich löschen?';bt.setAttribute('aria-label','Anfrage '+tr.dataset.aid+' endgültig löschen, bitte bestätigen');setTimeout(()=>{bt.dataset.cf='';bt.textContent=tx},4000);return}if(a==='qdel')st.anfragen.splice(x,1);else st.anfragen[x].status='erledigt';save()}admin()}
   else if(a==='oship'||a==='ocancel'){const o=st.bestellungen.find(q=>q.id===tr.dataset.oid);if(o){o.status=a==='oship'?'versendet':'storniert';save()}admin()}
   else if(a==='out'){SS.del(K+'-a');admin()}
   else if(a==='neuok'){delete st.neu;save();admin()}
