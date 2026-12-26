@@ -103,4 +103,10 @@ await form('Dora');const l=await ids();ok('K1: nach Löschen keine doppelte Numm
 {const e=await b.newContext({viewport:{width:1300,height:900}});const w=await e.newPage();await w.goto('file://'+path.join(__dirname,'index.html'));await w.evaluate(()=>{TC.load(katDoc(TC_KAT.find(s=>s.id==='friseur'),'klassisch'));TC.doc.marketing={ideen:['Idee A','Idee B'],tags:['Friseur']};TC.doc.name='MarketingTest'});
  await w.fill('#kiIn','Ändere die Überschrift auf „M“');await w.keyboard.press('Enter');await w.waitForTimeout(1200);await w.reload();await w.waitForTimeout(400);await w.click('#restoreGo');await w.waitForTimeout(300);
  ok('N8: Social-Ideen nach Wiederherstellen vorhanden',await w.evaluate(()=>!!(TC.doc.marketing&&TC.doc.marketing.ideen&&TC.doc.marketing.ideen.length===2)));await e.close()}
+// K2-Rest: Baubefehl ersetzt statt anzuhängen; S5-Rest: Name im Admin-Kopf und Titel
+{await p.evaluate(()=>TC.load(katDoc(TC_KAT.find(s=>s.id==='baeckerei'),'klassisch')));await p.fill('#kiIn','Erstelle eine neue Seite für meine Bäckerei');await p.keyboard.press('Enter');await p.waitForTimeout(500);
+ const d=await p.evaluate(()=>({navs:TC.doc.blocks.filter(x=>x.type==='nav').length,foots:TC.doc.blocks.filter(x=>x.type==='footer').length,n:TC.doc.blocks.length}));ok('K2: „Erstelle eine neue Seite“ ersetzt statt anzuhängen '+JSON.stringify(d),d.navs===1&&d.foots===1);
+ await p.click('#undo');await p.waitForTimeout(200);ok('K2: Rückgängig bringt die alte Seite zurück',await p.evaluate(()=>TC.doc.blocks.filter(x=>x.type==='nav').length===1));
+ await q.goto('http://tc.test/#admin');if(await q.locator('#pin').count()){await q.fill('#pin','1234');await q.click('#pinGo')}await q.click('[data-tab=prompt]');await q.fill('#prT','Name auf „Neuer Name GmbH“');await q.click('[data-act=prPrev]');await q.waitForTimeout(300);await q.click('#prDo');await q.waitForTimeout(400);
+ ok('S5: Admin-Kopf und Browsertitel zeigen den neuen Namen',await q.evaluate(()=>/Neuer Name GmbH/.test(document.querySelector('.ahead').textContent)&&/Neuer Name GmbH/.test(document.title)));}
 ok('keine JS-Fehler '+errs.join('|'),!errs.length);console.log(r.join('\n'));await b.close()})();
