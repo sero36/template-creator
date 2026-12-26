@@ -26,4 +26,12 @@ await form('Dora');const l=await ids();ok('K1: nach Löschen keine doppelte Numm
  await q.goto('http://tc.test/#admin');if(await q.locator('#pin').count()){await q.fill('#pin','1234');await q.click('#pinGo')}await q.click('[data-tab=prompt]');await q.fill('#prT','Name auf „Hirschen Kiel“');await q.click('[data-act=prPrev]');await q.waitForTimeout(300);await q.click('#prDo');await q.waitForTimeout(300);await q.goto('http://tc.test/');await q.waitForTimeout(200);
  const o=await q.evaluate(()=>document.querySelector('.foot').textContent);const has=x=>/Impressum/.test(x)&&/Datenschutz/.test(x);
  ok('S5: Fußzeile behält Rechtslinks, neuer Name drin: '+o.slice(0,100),/Hirschen Kiel/.test(o)&&has(o)===has(f0)&&o.length>=f0.length-20);}
+// S6 Entwurf nach Neuladen wiederherstellbar
+{const e=await b.newContext({viewport:{width:1300,height:900}});const w=await e.newPage();await w.goto('file://'+path.join(__dirname,'index.html'));
+ ok('S6: frischer Start ohne Wiederherstellungsleiste',(await w.locator('#restore').count())===0);
+ await w.evaluate(()=>TC.load(katDoc(TC_KAT.find(s=>s.id==='friseur'),'bold')));await w.fill('#kiIn','Ändere die Überschrift auf „Neu gestaltet“');await w.keyboard.press('Enter');await w.waitForTimeout(1200);
+ await w.reload();await w.waitForTimeout(400);ok('S6: nach Neuladen Leiste da',(await w.locator('#restore').count())===1);
+ const n0=await w.evaluate(()=>TC.doc.blocks.length);await w.click('#restoreGo');await w.waitForTimeout(300);
+ const r2=await w.evaluate(()=>({n:TC.doc.blocks.length,h:TC.doc.blocks.find(b=>b.type==='hero').props.titel}));ok('S6: Seite zurück samt Änderung '+JSON.stringify(r2),r2.n>3&&/Neu gestaltet/.test(r2.h));
+ await w.reload();await w.waitForTimeout(300);await w.click('#restoreNo');await w.reload();await w.waitForTimeout(300);ok('S6: Schließen verwirft den Entwurf',(await w.locator('#restore').count())===0);await e.close()}
 ok('keine JS-Fehler '+errs.join('|'),!errs.length);console.log(r.join('\n'));await b.close()})();
