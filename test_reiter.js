@@ -17,4 +17,9 @@ const fr=p.frameLocator('#kfr');ok('Kunden-Admin zeigt Anmeldung',await fr.locat
 await fr.locator('#pin').fill('1234');await fr.locator('#pinGo').click();await p.waitForTimeout(200);
 ok('Kunden-Admin: Termin-Tab da',await fr.locator('[data-tab=termine]').count()===1);
 await p.screenshot({path:'screenshot_kunden_admin.png'});
+// Handy: Reiter bleiben in jedem Bereich sichtbar und man kommt zurück (Rückmeldung Inhaber)
+{const q=await b.newPage({viewport:{width:390,height:800}});await q.goto('file://'+path.join(__dirname,'index.html'));await q.evaluate(()=>TC.load(katDoc(TC_KAT.find(s=>s.id==='kfz-gutachter'),'klassisch')));const res=[];
+ for(const m of ['kadm','uadm']){await q.click('[data-mt='+m+']');await q.waitForTimeout(400);res.push(await q.evaluate(()=>{const bs=[...document.querySelectorAll('#mainTabs .btn')].map(x=>x.getBoundingClientRect());const t=bs[0];const e=document.elementFromPoint(bs[1].left+bs[1].width/2,bs[1].top+bs[1].height/2);return bs.every(x=>x.left>=-1&&x.right<=391)&&!!(e&&e.closest('#mainTabs'))}))}
+ await q.click('[data-mt=web]');await q.waitForTimeout(200);res.push(await q.evaluate(()=>document.querySelector('#kadm').hidden&&!document.querySelector('#studio.on')));
+ ok('Handy 390 px: Reiter in Kunden-Admin und Unser Admin sichtbar und klickbar, Rückweg zur Kundenwebseite ('+res.join('/')+')',res.every(Boolean));await q.close()}
 ok('keine JS-Fehler '+errs.join('|'),!errs.length);console.log(r.join('\n'));await b.close()})();

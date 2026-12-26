@@ -10,4 +10,6 @@ const hl=await p.evaluate(()=>{wBuild('Ich gebe Reitunterricht für Kinder und E
 ok('Heldentitel ist kein „Ich“-Satz ('+hl+')',!/^ich\b/i.test(hl));
 const nm=await p.evaluate(()=>{wBuild('Wir sind ein Optiker in Hamburg',wSuggest('Wir sind ein Optiker in Hamburg').ids,'hell');return [TC.doc.name,TC.doc.blocks.filter(x=>['hero','termin','angebot'].includes(x.type)).map(x=>x.type).join(',')]});
 ok('Optiker: fertige Vorlage mit Terminbuchung gebaut ('+nm.join(' / ')+')',/Optiker/i.test(nm[0])&&/termin/.test(nm[1]));
+{const r=await p.evaluate(()=>{const tx='Ich bin neuer Kunde, ich habe ein Gutachten, ich will Template rot haben';const s=wSuggest(tx);wBuild(tx,s.ids,'modern');const a=JSON.stringify({n:doc.name,ak:doc.akzent,w:s.why.includes('Rot')});const tx2='Ich habe ein Café, die Seite soll dunkel und grün sein';const s2=wSuggest(tx2);wBuild(tx2,s2.ids,'hell');return a+'|'+doc.theme+'|'+doc.akzent[0]});
+ ok('Wunsch „Gutachten, Template rot“: Gutachter-Vorlage in Rot, Café „dunkel und grün“ wird übernommen ('+r.slice(0,110)+')',/Gutachter/.test(r)&&/#e5484d/.test(r.split('|')[0])&&/modern\|#1f9d63/.test(r.split('|').slice(1).join('|')))}
 ok('keine JS-Fehler '+errs.join('|'),errs.length===0);console.log(r.join('\n'));await b.close()})();
