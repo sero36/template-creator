@@ -1,0 +1,21 @@
+const {chromium}=require('playwright');const path=require('path');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1200,height:900}});
+const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.goto('file://'+path.join(__dirname,'index.html'));const r=[],ok=(n,c)=>r.push((c?'OK     ':'FEHLER ')+n);
+const html=await p.evaluate(()=>{TC.load(katDoc(TC_KAT.find(s=>s.id==='zahnarzt'),'klassisch'));return TC.exportHtml()});
+const ctx=await b.newContext({viewport:{width:1200,height:900}});await ctx.route('http://tc.test/**',r=>r.fulfill({contentType:'text/html; charset=utf-8',body:html}));
+const q=await ctx.newPage();q.on('pageerror',e=>errs.push(e.message));await q.goto('http://tc.test/#admin');
+await q.fill('#pin','1234');await q.click('#pinGo');await q.click('[data-tab=website]');
+ok('Upload-Feld „Foto im Kopfbereich“ in der Verwaltung',await q.locator('input[data-img=foto]').count()===1);
+// echtes PNG (Canvas) hochladen
+const png=await q.evaluate(()=>{const c=document.createElement('canvas');c.width=640;c.height=480;const g=c.getContext('2d');g.fillStyle='#c33';g.fillRect(0,0,640,480);g.fillStyle='#fff';g.fillRect(100,100,200,200);return c.toDataURL('image/png').split(',')[1]});
+await q.setInputFiles('input[data-img=foto]',{name:'foto.png',mimeType:'image/png',buffer:Buffer.from(png,'base64')});
+await q.waitForTimeout(600);
+ok('Foto im Entwurf übernommen',await q.evaluate(()=>/data:image/.test(document.querySelector('input[data-img=foto]')?.closest('.imgrow')?.innerHTML||'')));
+const pub=await q.locator('[data-act=publish],[data-act=pub],#pubBtn').first();
+const btn=await q.evaluate(()=>[...document.querySelectorAll('#adm button')].filter(b=>/veröffentlichen/i.test(b.textContent)).map(b=>b.getAttribute('data-act')||b.id));
+if(btn.length)await q.click(`[data-act=${btn[0]}]`).catch(()=>{});
+await q.waitForTimeout(500);await q.goto('http://tc.test/');await q.waitForTimeout(500);
+const h=await q.evaluate(()=>{const e=document.querySelector('.hero .hv.photo img');return e?{src:/^data:image/.test(e.src),w:e.naturalWidth,scene:!!document.querySelector('.hero .hv.scene')}:null});
+ok('Kundenseite zeigt das Foto statt des Motivs',!!h&&h.src&&h.w>0&&!h.scene);
+ok('keine JS-Fehler '+errs.join('|'),!errs.length);console.log(r.join('\n'));await b.close();process.exit(r.some(x=>x.startsWith('FEHLER'))?1:0)})();
