@@ -10,7 +10,7 @@ await q.fill('#pin','1234');await q.click('#pinGo');await q.click('[data-tab=pro
 const run=async t=>{await q.fill('#prT',t);await q.click('[data-act=prPrev]');return (await q.locator('#prOut').innerText()).replace(/\s+/g,' ')};
 const doc=async()=>q.evaluate(()=>{const k=Object.keys(localStorage).find(k=>/-doc$/.test(k));return k?JSON.parse(localStorage.getItem(k)):null});
 let o=await run('Die Telefonnummer ist jetzt 0431 987654');ok('Telefon erkannt: '+o.slice(-70),/Telefonnummer geändert auf 0431 987654/.test(o));await q.click('#prDo');await q.waitForTimeout(150);await q.click('[data-tab=prompt]');
-o=await run('Öffnungszeiten auf Mo-Fr 8-17 Uhr, Sa 9-12 Uhr');ok('Öffnungszeiten erkannt: '+o.slice(-90),/Öffnungszeiten geändert: Mo-Fr 8-17 Uhr, Sa 9-12 Uhr/.test(o));await q.click('#prDo');await q.waitForTimeout(150);await q.click('[data-tab=prompt]');
+o=await run('Öffnungszeiten auf Mo-Fr 8-17 Uhr, Sa 9-12 Uhr');ok('Öffnungszeiten erkannt: '+o.slice(-90),/Öffnungszeiten geändert: Mo[–-]Fr 8[–-]17 Uhr, Sa 9[–-]12 Uhr/.test(o));await q.click('#prDo');await q.waitForTimeout(150);await q.click('[data-tab=prompt]');
 o=await run('Der Preis für Balayage ist jetzt 180 Euro');ok('Preis erkannt: '+o.slice(-80),/Preis „Balayage“ geändert auf 180 €/.test(o));await q.click('#prDo');await q.waitForTimeout(150);
 await q.goto('http://tc.test/');await q.waitForTimeout(300);
 const txt=await q.evaluate(()=>document.querySelector('.page').innerText);
@@ -22,10 +22,10 @@ o=await run('Der Preis für Zaubertrank ist jetzt 5 Euro');ok('Unbekannter Preis
 await q.evaluate(()=>{localStorage.clear()});await q.goto('http://tc.test/?r0#admin');await q.reload();if(await q.locator('#pin').count()){await q.fill('#pin','1234');await q.click('#pinGo')}await q.click('[data-tab=prompt]');
 o=await run('Öffnungszeiten Sa 10-12 Uhr');await q.click('#prDo');await q.waitForTimeout(150);let d=await doc();let oe=d.blocks.find(x=>x.type==='oeffnung').props.zeiten,te=d.blocks.find(x=>x.type==='termin').props;
 ok('N1: nur Samstag geändert, andere Tage bleiben ('+oe+')',/Di–Fr\|9–18 Uhr/.test(oe)&&/Sa\|10-12 Uhr|Sa\|10–12 Uhr/.test(oe));
-ok('N1: Terminzeiten liegen in den Öffnungszeiten ('+te.zeiten+')',te.zeiten.split(',').every(x=>{const h=+x.split(':')[0];return h>=10&&h<12})&&/Sa/.test(te.tage));
+ok('N1: Teiländerung (nur Sa) lässt Termine Di–Fr unverändert und weist darauf hin ('+te.zeiten.slice(0,24)+')',te.zeiten.startsWith('09:00,09:45')&&te.tage==='Di,Mi,Do,Fr,Sa'&&/Terminbuchung gilt für alle Tage/.test(o));
 await q.evaluate(()=>{localStorage.clear()});await q.goto('http://tc.test/?r1#admin');await q.reload();if(await q.locator('#pin').count()){await q.fill('#pin','1234');await q.click('#pinGo')}await q.click('[data-tab=prompt]');
-o=await run('Öffnungszeiten auf Di-Fr 10-16 Uhr');await q.click('#prDo');await q.waitForTimeout(150);d=await doc();te=d.blocks.find(x=>x.type==='termin').props;
-ok('N1: nach „10–16 Uhr“ keine Termine ab 16 Uhr ('+te.zeiten+')',te.zeiten.split(',').every(x=>{const h=+x.split(':')[0];return h>=10&&h<16}));
+o=await run('Öffnungszeiten auf Di-Sa 10 bis 16 Uhr');await q.click('#prDo');await q.waitForTimeout(150);d=await doc();te=d.blocks.find(x=>x.type==='termin').props;
+ok('N1: alle Termintage geändert: keine Termine ab 16 Uhr ('+te.zeiten+')',te.zeiten.split(',').every(x=>{const h=+x.split(':')[0];return h>=10&&h<16}));
 await q.evaluate(()=>{localStorage.clear()});await q.goto('http://tc.test/?r2#admin');await q.reload();if(await q.locator('#pin').count()){await q.fill('#pin','1234');await q.click('#pinGo')}await q.click('[data-tab=prompt]');
 o=await run('Schnitt lang mit Föhnen kostet 60 Euro');await q.click('#prDo');await q.waitForTimeout(150);d=await doc();te=d.blocks.find(x=>x.type==='termin').props.leistungen;
 ok('N2: „Schnitt lang“ geändert, „Schnitt kurz“ unverändert ('+te.split(';').slice(0,2).join(' / ')+')',/Schnitt lang mit Föhnen\|60\|60/.test(te)&&/Schnitt kurz mit Föhnen\|45\|42/.test(te));
@@ -35,5 +35,11 @@ ok('N2: „Schnitt lang“ geändert, „Schnitt kurz“ unverändert ('+te.spli
  const nm=await p.evaluate(()=>TC.doc.blocks.find(x=>x.type==='katalog').props.items.split(';')[3].split('|')[0]);
  o=await run('Setze den Preis vom '+nm+' auf 9,90 €');await q.click('#prDo');await q.waitForTimeout(150);const d2=await doc();const its=d2.blocks.find(x=>x.type==='katalog').props.items.split(';');
  ok('N5: Sortimentspreis geändert ('+nm+': '+its[3]+'), Nachbar unverändert',/\|9,90(\||$)/.test(its[3])&&!/\|9,90(\||$)/.test(its[2])&&/geändert auf 9,9/.test(o))}
+// N1 Formulierungen: Wochentag ausgeschrieben, „am Samstag auf 10 bis 12 Uhr“
+await q.evaluate(()=>{localStorage.clear()});await q.goto('http://tc.test/?r9#admin');await q.reload();if(await q.locator('#pin').count()){await q.fill('#pin','1234');await q.click('#pinGo')}await q.click('[data-tab=prompt]');
+o=await run('Die Öffnungszeiten am Samstag sind jetzt von 10 bis 12 Uhr');await q.click('#prDo');await q.waitForTimeout(150);d=await doc();oe=d.blocks.find(x=>x.type==='oeffnung').props.zeiten;
+ok('N1: „am Samstag … 10 bis 12 Uhr“ ergibt genau eine Zeile Sa ('+oe+')',oe.split(';').filter(r=>/^Sa\|/.test(r)).length===1&&/Sa\|10–12 Uhr/.test(oe)&&/Mo–Fr/.test(oe));
+// N3: Teiltreffer ändern keinen falschen Artikel
+o=await run('Der Preis für Premium Laugenbrezel ist jetzt 5 Euro');ok('N3: „Premium Laugenbrezel“ trifft nicht „Laugenbrezel“ ('+o.slice(-60)+')',/nicht gefunden/.test(o));
 ok('keine JS-Fehler '+errs.join('|'),errs.length===0);
 console.log(r.join('\n'));await b.close()})();
