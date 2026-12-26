@@ -9,7 +9,7 @@ await p.click('#wBig');ok('Assistent öffnet',await p.locator('#wish.on').count(
 await p.fill('#wTxt','Ich bin Kfz-Gutachter in Köln. Kunden sollen mir Fotos vom Schaden schicken und ich will auf Instagram sein.');await p.waitForTimeout(500);
 ok('KI erkennt Branche und erklärt',/Gutachter/.test(await p.textContent('#wVer')));
 const on=await p.$$eval('#wGrid .w.on',e=>e.map(x=>x.dataset.w));ok('Vorschläge angehakt: '+on.join(','),on.length>=2&&on.includes('social'));
-await p.click('#wGrid [data-w=faq]');await p.click('#wGrid [data-w=social]');await p.click('#wTh [data-th=hell]');
+if(!on.includes('faq'))await p.click('#wGrid [data-w=faq]');await p.click('#wGrid [data-w=social]');await p.click('#wTh [data-th=hell]');
 await p.screenshot({path:'screenshot_wunsch.png'});
 await p.click('#wGo');let t=await types();
 ok('Seite gebaut, FAQ dazu, Social abgewählt → fehlt',t.includes('faq')&&!t.includes('social')&&t.includes('nav')&&t.includes('footer'));
