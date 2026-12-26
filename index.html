@@ -325,6 +325,8 @@ main{overflow:auto;padding:22px;display:flex;justify-content:center;align-items:
 .page .foot .adml{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin:-14px 0 -14px 2px;opacity:.55;vertical-align:middle;text-decoration:none}.page .foot .adml:hover{opacity:1}
 @container (max-width:760px){.page.v-minimal .hero.split{grid-template-columns:1fr}.page .hero.split .hv{width:100%;max-width:none;justify-self:stretch}}
 .page .slot:not(.on):not(:disabled){border:1.5px solid color-mix(in srgb,var(--pa) 45%,var(--pline));font-weight:600}
+@container (min-width:701px){.page .grid3:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,1fr)}.page .grid3:has(>:nth-child(2):last-child){grid-template-columns:repeat(2,1fr)}}
+@container (min-width:901px){.page .grid3:has(>:nth-child(5):last-child){grid-template-columns:repeat(6,1fr)}.page .grid3:has(>:nth-child(7):last-child){grid-template-columns:repeat(12,1fr)}.page .grid3:has(>:nth-child(5):last-child)>*{grid-column:span 2}.page .grid3:has(>:nth-child(7):last-child)>*{grid-column:span 3}.page .grid3:has(>:nth-child(7):last-child)>:nth-child(n+5){grid-column:span 4}.page .grid3:has(>:nth-child(5):last-child)>:nth-child(n+4){grid-column:span 3}}
 </style>
 </head>
 <body>
