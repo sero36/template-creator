@@ -84,5 +84,19 @@ for(const w of [1200,390]){
  p=await mk('fail');await say(p,'Kannst du es irgendwie frischer machen?');ok('KI-Anbindung: Ausfall wird ehrlich gemeldet',/nicht erreichbar/.test(await last(p)));await p.close();
  p=await mk('leer');await say(p,'Kannst du es irgendwie frischer machen?');ok('KI-Anbindung: leere Antwort fällt auf die ehrliche Regel-Meldung zurück',/noch nicht verstanden/.test(await last(p)));await p.close();
  p=await mk('none');await say(p,'Kannst du es irgendwie frischer machen?');ok('ohne KI-Anbindung: ehrliche Meldung wie bisher',/noch nicht verstanden/.test(await last(p)));await p.close()}
+// Bewertung 31 N2: Begrüßung, „Laden heißt“ vor „ich heiße“, Farbe ist kein Ort
+{const p=await b.newPage({viewport:{width:1200,height:850}});p.on('pageerror',e=>errs.push(e.message));await p.goto('file://'+__dirname+'/index.html');await p.click('#cBtn');
+ const say=async t=>{await p.fill('#cIn',t);await p.click('#cSend');await p.waitForTimeout(450)};
+ await say('Hallo zusammen');await say('Ich bin Friseur und heiße Murat, der Laden heißt Blade & Beard');
+ const r=await p.evaluate(()=>({m:doc.blocks.find(b=>b.type==='nav').props.marke,ov:doc.blocks.find(b=>b.type==='hero').props.titel}));
+ ok('N2 (31): „Hallo zusammen“ wird keine Überschrift, Firma = „Blade & Beard“ ('+r.m+')',r.m==='Blade & Beard'&&!/zusammen/i.test(r.ov));
+ await say('Ja bitte, in Rot');ok('N2 (31): „in Rot“ wird nicht als Ort gespeichert',!/Rot/.test(await p.evaluate(()=>doc.blocks.find(b=>b.type==='footer').props.text)));await p.close()}
+// Bewertung 31: Terminformular lehnt Telefon „abc“ ab
+{const p=await b.newPage();await p.goto('file://'+__dirname+'/index.html');const html=await p.evaluate(()=>{TC.load(katDoc(TC_KAT.find(s=>s.id==='friseur'),'klassisch'));return TC.exportHtml()});await p.close();
+ const ctx=await b.newContext({viewport:{width:1200,height:900}});await ctx.route('http://tc.test/**',x=>x.fulfill({contentType:'text/html; charset=utf-8',body:html}));const q=await ctx.newPage();await q.goto('http://tc.test/');
+ const f=q.locator('form[data-fc=termin]').first();await f.locator('[name=name]').fill('Max Muster');await f.locator('[name=email]').fill('max@muster.de');await f.locator('[name=tel]').fill('abc');await f.locator('[name=dsgvo]').check();
+ const dd=await f.locator('[name=datum]').evaluate(e=>{const d=new Date(Date.now()+864e5*10);return d.toISOString().slice(0,10)});await f.locator('[name=datum]').fill(dd);
+ await f.locator('button[type=button]:not([disabled])').first().click().catch(()=>{});await f.locator('button[type=submit]').click();await q.waitForTimeout(300);
+ const txt=await q.evaluate(()=>document.body.innerText);ok('Telefon „abc“ im Terminformular wird abgelehnt',/gültige Telefonnummer/.test(txt));await ctx.close()}
 ok('keine JS-Fehler '+errs.join('|'),!errs.length);
 r.forEach(x=>console.log(x));console.log(r.some(x=>x.startsWith('FEHLER'))?'FEHLER gesamt':'GESAMT OK');await b.close()})();
