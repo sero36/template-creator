@@ -22,5 +22,10 @@ ok('Logo-Ersatz: erstes Kopfbild vor dem Text: '+R.logo,/kopf\.gif$/.test(R.logo
 ok('Leistungs-Ersatz aus Tabellen/Listen: '+R.feats.join(','),R.feats.includes('Gleisvermessung')&&R.feats.includes('Tunnelbau begleiten'));
 ok('keine erfundenen Platzhalter-Produkte/Preise im Import',!/Produkt A|9,90/.test(R.json));
 ok('Selbstprüfung warnt bei geratenen Leistungen/unerkannter Branche: '+R.v.grund.join('; '),R.v.ok===false&&R.v.grund.some(g=>/Branche nicht erkannt|geraten/.test(g)));
+// Bewertung 27 N6: Ortsname im Titel ist nicht der Firmenname; Kontaktdaten gehen nicht verloren
+{const h='<html><head><title>Dachdeckerei Petersen – Flensburg</title></head><body><nav><a href="/">Start</a><a href="/l">Leistungen</a><a href="/k">Kontakt</a></nav><h1>Ihr Dachdecker in Flensburg</h1><p>Wir decken Dächer, reparieren Dachrinnen und bauen Gauben. Seit 1987 in Flensburg.</p><p>Telefon: 0461 123456, E-Mail: info@dach-petersen.de</p><p>Mo–Fr 7–16 Uhr</p><p>Hafenstraße 5, 24937 Flensburg</p></body></html>';
+ const R=await p.evaluate(h=>{const a=analyze(h,'https://x.example/');const bl=importTemplate(a,null);return {name:a.name,json:JSON.stringify(bl)}},h);
+ ok('N6: Firmenname „Dachdeckerei Petersen“ statt Ort ('+R.name+')',R.name==='Dachdeckerei Petersen');
+ ok('N6: Telefon, E-Mail, Zeiten und Adresse übernommen',/0461 123456/.test(R.json)&&/info@dach-petersen\.de/.test(R.json)&&/Mo–Fr\|7–16 Uhr/.test(R.json)&&/Hafenstraße 5, 24937 Flensburg/.test(R.json))}
 ok('keine JS-Fehler',errs.length===0);
 console.log(r.join('\n'));await b.close();process.exit(r.some(x=>x.startsWith('FEHLER'))?1:0)})();
