@@ -20,4 +20,6 @@ await p.fill('#kiIn','verschiebe die FAQ nach oben');await p.click('#kiGo');awai
 ok('FAQ nach oben verschoben (Position '+i0+' → '+i1+', direkt hinter dem Titelbereich)',i1<i0&&await p.evaluate(()=>TC.doc.blocks[TC.doc.blocks.findIndex(b=>b.type==='hero')+1].type)==='faq');
 await p.fill('#kiIn','verschiebe die FAQ nach unten');await p.click('#kiGo');await p.waitForTimeout(150);
 ok('FAQ nach unten verschoben (direkt vor der Fußzeile)',await p.evaluate(()=>{const t=TC.doc.blocks.map(b=>b.type);return t[t.length-2]==='faq'&&t[t.length-1]==='footer'&&t[0]==='nav'}));
+const ic=await p.evaluate(()=>Object.fromEntries(['Bratreis','Zahnriemen wechseln','Käse und Aufschnitt','Steckdose und Schalter','Vanilleeis','Vollbart','Herrenschnitt','Zahnreinigung','Vinyasa Flow'].map(x=>[x,(PKW.find(([re])=>re.test(x))||[0,'-'])[1]])));
+ok('Icon-Regeln: keine Fehltreffer, Verbundwörter erkannt '+JSON.stringify(ic),ic['Bratreis']==='-'&&ic['Zahnriemen wechseln']==='werk'&&ic['Käse und Aufschnitt']==='essen'&&ic['Steckdose und Schalter']==='-'&&ic['Vanilleeis']==='kuchen'&&ic['Vollbart']==='schere'&&ic['Herrenschnitt']==='schere'&&ic['Zahnreinigung']==='zahn'&&ic['Vinyasa Flow']==='lotus');
 ok('keine JS-Fehler '+errs.join('|'),!errs.length);console.log(r.join('\n'));await b.close()})();
