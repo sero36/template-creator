@@ -144,5 +144,13 @@ for(const w of [1200,390]){
  for(const tx of ['Ich bin Friseur',satz]){await p.fill('#cIn',tx);await p.click('#cSend');await p.waitForTimeout(350)}
  const mk=await p.evaluate(()=>doc.blocks.find(b=>b.type==='nav').props.marke);
  ok('N4 (35): „'+satz+'“ '+(erw?'wird als Firmenname übernommen':'wird kein Firmenname')+' ('+mk+')',erw?mk===satz:mk!==satz);await p.close()}}
+// Bewertung 36 N1/N2: Zeitenantwort im Gespräch, Firmennamen werden nicht „korrigiert“
+{const p=await b.newPage({viewport:{width:1200,height:850}});p.on('pageerror',e=>errs.push(e.message));await p.goto('file://'+__dirname+'/index.html');await p.click('#cBtn');
+ for(const tx of ['Ich bin Friseur in Kiel','Salon Haarlinie','später','0431 123456','Mo–Fr 9–18 Uhr, Sa 9–14 Uhr']){await p.fill('#cIn',tx);await p.click('#cSend');await p.waitForTimeout(400)}
+ const st=await p.evaluate(()=>[doc.blocks.find(x=>x.type==='oeffnung').props.zeiten,doc.blocks.find(x=>x.type==='termin').props.tage]);
+ ok('N1 (36): Zeitenantwort „Mo–Fr 9–18 Uhr, Sa 9–14 Uhr“ ergibt Mo–Sa buchbar ('+st.join(' / ')+')',/^Mo–Fr\|9–18 Uhr;Sa\|9–14 Uhr$/.test(st[0])&&/Mo/.test(st[1])&&/Sa/.test(st[1]));await p.close();
+ for(const nm of ['Malerbetrieb Preiß','Maler Löscher','Salon Farne']){const q=await b.newPage({viewport:{width:1200,height:850}});q.on('pageerror',e=>errs.push(e.message));await q.goto('file://'+__dirname+'/index.html');await q.click('#cBtn');
+  for(const tx of ['Ich bin Maler',nm]){await q.fill('#cIn',tx);await q.click('#cSend');await q.waitForTimeout(350)}
+  const mk=await q.evaluate(()=>doc.blocks.find(x=>x.type==='nav').props.marke);ok('N2 (36): Name „'+nm+'“ bleibt unverändert ('+mk+')',mk===nm);await q.close()}}
 ok('keine JS-Fehler '+errs.join('|'),!errs.length);
 r.forEach(x=>console.log(x));console.log(r.some(x=>x.startsWith('FEHLER'))?'FEHLER gesamt':'GESAMT OK');await b.close()})();

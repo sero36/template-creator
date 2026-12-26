@@ -92,5 +92,11 @@ for(const w of [1300,390]){
  mode='500';await p.fill('#sBr','Bäcker');await p.fill('#sOrt','Kiel');await p.click('#sGo');await p.waitForTimeout(300);ok('Serverfehler wird ehrlich gemeldet',/Status 500/.test(await p.textContent('#sOut')));
  mode='fail';await p.click('#sGo');await p.waitForTimeout(300);ok('Netz gesperrt: ehrlicher Hinweis, Handeingabe bleibt möglich',/nicht erreichbar/.test(await p.textContent('#sOut'))&&await p.locator('#aAdd').isVisible());
  await p.close()}
+// Bewertung 36 N3: Sperrliste mit Postleitzahl, Namenszusätzen und Filialen (Logik direkt aus index.html)
+{const src=require('fs').readFileSync(__dirname+'/index.html','utf8').split('\n'),a=src.findIndex(l=>/^const akqOrtK=|^const akqKey=/.test(l)),z=src.findIndex(l=>/^const akqNum=/.test(l)),st={};
+ const f=new Function('localStorage',src.slice(a,z).join('\n')+';return {akqGesperrt,akqSperreAdd}')({getItem:k=>st[k]||null,setItem:(k,v)=>st[k]=v});
+ [['Bäckerei Brandt','Würzburg'],['Salon Anna','Berlin'],['Bäckerei Schmidt','Hamburg']].forEach(([n,o])=>f.akqSperreAdd({name:n,ort:o}));
+ const T=[['Bäckerei Brandt.','97070 Würzburg',1],['Bäckerei Brandt und Sohn','Würzburg',1],['Bäckerei Brandt Filiale Zell','Würzburg',1],['Salon Anna Inh. A. Krug','Berlin',1],['Bäckerei Brandt','München',0],['Bäckerei Brandtner','Würzburg',0],['Bäckerei Schmidt','Köln',0],['Salon Annabell','Berlin',0],['Bäckerei Schmidt','20095 Hamburg',1]];
+ const bad=T.filter(([n,o,e])=>!!f.akqGesperrt({name:n,ort:o})!==!!e).map(x=>x[0]+' ('+x[1]+')');ok('N3 (36): Sperrliste: PLZ, „und Sohn“, Filiale, Inhaber werden erkannt, andere Firmen/Orte nicht'+(bad.length?' | falsch: '+bad.join('; '):''),bad.length===0)}
 ok('keine JS-Fehler '+errs.join('|'),!errs.length);
 r.forEach(x=>console.log(x));console.log(r.some(x=>x.startsWith('FEHLER'))?'FEHLER gesamt':'GESAMT OK');await b.close()})();
