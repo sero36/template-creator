@@ -1,5 +1,5 @@
 {
- "id":"nachhilfe","name":"Nachhilfe und Lernförderung","gruppe":"Bildung & Sport",
+ "id":"nachhilfe","name":"Nachhilfe und Lernförderung","gruppe":"Bildung & Sport","motiv":"dienstleistung",
  "erkennung":"nachhilfe|lernförderung|nachhilfeunterricht|probestunde|abiturvorbereitung|hausaufgabenhilfe|mathenachhilfe|prüfungsvorbereitung",
  "marke":"Lernwerk Nordstern","titel":"Besser verstehen, sicherer lernen","unter":"Nachhilfe in kleinen Gruppen oder einzeln. Fragen Sie eine kostenlose Probestunde an.",
  "links":"Fächer;Preise;Probestunde;Kontakt","navButton":"Probestunde anfragen","heroButtons":["Probestunde anfragen","Preise ansehen"],

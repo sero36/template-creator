@@ -23,6 +23,7 @@ Eine Datei je Branche: `katalog/branchen/<id>.json`. Aus jeder Branche entstehen
 | `regeln` | 2–5 Geschäftsregeln, die die Funktion einhalten muss |
 | `postIdeen` | 5–8 Ideen für Social-Media-Beiträge dieser Branche (Text, ohne Hashtags) |
 | `hashtags` | 6–10 Hashtags ohne `#` |
+| `motiv` | optional: Slug eines vorhandenen Motivs (katalog/motive), überschreibt das Gruppenmotiv |
 | `bildmotive` | 3–5 Beschreibungen für Bildplätze (Alt-Texte) |
 | `rechtshinweis` | 1 Satz zu branchentypischen Rechtspflichten (z. B. Heilmittelwerbegesetz, Impressum, Widerruf) |
 
