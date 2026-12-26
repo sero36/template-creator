@@ -5,7 +5,7 @@
  "links":"Leistungen;Team;Termin;Kontakt","navButton":"Termin buchen","heroButtons":["Termin buchen","Preise ansehen"],
  "akzent":["#ad3556","#c2410c"],
  "features":{"titel":"Im Salon","items":"Beratung zuerst|Wir sprechen über Haartyp, Alltag und Wunschlook, bevor es losgeht;Pflegende Farben|Farbe und Pflege abgestimmt auf Haarstruktur;Zeit für Sie|Planbare Termine mit ehrlicher Zeitangabe"},
- "kern":[["termin",{"titel":"Termin im Salon","button":"Termin buchen","hinweis":"Bei Farbe bitte Haarlänge und Vorbehandlung im Termin ansagen. Absagen bis 24 Stunden vorher kostenlos.","leistungen":"Waschen, Schneiden, Föhnen kurz|45|42;Waschen, Schneiden, Föhnen lang|60|56;Ansatzfarbe|75|58;Balayage|180|165;Kinderhaarschnitt|30|24;Styling Anlass|45|48","tage":"Di,Mi,Do,Fr,Sa","zeiten":"09:00,09:45,10:30,11:15,12:00,13:30,14:15,15:00,15:45,16:30"}]],
+ "kern":[["termin",{"titel":"Termin im Salon","button":"Termin buchen","hinweis":"Bei Farbe bitte Haarlänge und Vorbehandlung im Termin ansagen. Absagen bis 24 Stunden vorher kostenlos.","leistungen":"Waschen, Schneiden, Föhnen kurz|45|42;Waschen, Schneiden, Föhnen lang|60|56;Ansatzfarbe|75|58;Balayage|180|165;Kinderhaarschnitt|30|24;Styling Anlass|45|48","tage":"Di,Mi,Do,Fr,Sa","zeiten":"09:00,09:45,10:30,11:15,12:00,13:30,14:15,15:00!,15:45!,16:30!"}]],
  "zusatz":{
   "preise":{"titel":"Preise im Überblick","tarife":"Schnitt kurz|ab 42 €|Inklusive Waschen und Föhnen;Farbe Ansatz|ab 58 €|Je nach Haarlänge;Balayage|ab 165 €|Beratung und Pflege inklusive"},
   "team":{"titel":"Ihr Salonteam","personen":"Nadine Fuchs|Inhaberin und Friseurmeisterin|Schwerpunkt Farbe und Balayage;Kemal Aydin|Friseur|Schwerpunkt Schnitt und Styling;Luisa Kern|Auszubildende|Unterstützt bei Wäsche und Pflege"},
