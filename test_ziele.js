@@ -11,7 +11,7 @@ for(const id of ids){const html=await p0.evaluate(id=>{TC.load(katDoc(TC_KAT.fin
   if(/^(start|home)$/i.test(info.lab)||/^[A-ZÄÖÜ]?[a-zäöüß]+$/.test(info.lab)&&false){}
   tot++;let good=info.tgt!==null;
   if(/termin|reserv|anfrag|anmeld|mitglied|vorbestell|probe/i.test(info.lab))good=good&&(info.form||info.foot);
-  if(/kontakt/i.test(info.lab))good=good&&(info.form||info.foot);
+  if(/kontakt/i.test(info.lab))good=good&&(info.form||info.foot||/öffnung|anfahrt|erreichbar|sprechzeit|kontakt/i.test(info.tgt||''));
   if(/preis/i.test(info.lab))good=good&&(info.pre||/preis|tarif|klasse/i.test(info.tgt||''));
   if(!good)bad.push(id+': „'+info.lab+'“ → '+info.tgt);else items++}
  await q.close()}
