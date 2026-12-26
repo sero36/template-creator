@@ -18,7 +18,7 @@
  ],
  "features": {
   "titel": "Darauf können Sie bauen",
-  "items": "Klare Preise|Tagespreis und Kaution vor der Buchung sichtbar;Verschiedene Klassen|Kleinwagen, Kombi und Transporter für Umzug oder Urlaub;Einfache Abholung|Fester Termin und Übergabe mit Checkliste"
+  "items": "Klare Preise|Tagespreis und Kaution vor der Buchung sichtbar;Verschiedene Klassen|Kleinwagen, Kombi, Elektro, SUV und Transporter für Umzug oder Urlaub;Einfache Abholung|Fester Termin und Übergabe mit Checkliste"
  },
  "kern": [
   [
@@ -48,7 +48,7 @@
   },
   "kennzahlen": {
    "titel": "Flotte in Zahlen",
-   "werte": "24|Fahrzeuge in der Flotte;3|Klassen von Klein bis Transporter;6|Tage die Woche erreichbar"
+   "werte": "24|Fahrzeuge in der Flotte;5|Fahrzeugklassen von Klein bis Transporter;6|Tage die Woche erreichbar"
   },
   "oeffnung": {
    "titel": "Station",
