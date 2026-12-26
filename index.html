@@ -333,6 +333,8 @@ main{overflow:auto;padding:22px;display:flex;justify-content:center;align-items:
 .page .bform input:not([type=checkbox]),.page .bform select,.page .bform textarea{border:1.5px solid color-mix(in srgb,var(--ptx) 52%,var(--pcard))}
 .page summary::after{color:color-mix(in srgb,var(--pa) 55%,var(--ptx));font-weight:600}
 .page #cartnav{display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:44px;padding:0 10px;border-radius:99px;color:var(--ptx);text-decoration:none;font-weight:700;margin-left:auto}.page #cartnav+.btn1{margin-left:0}.page #cartnav svg{width:20px;height:20px}.page #cartnav b{min-width:20px;height:20px;border-radius:10px;background:var(--pa);color:#fff;font-size:12px;display:grid;place-items:center;padding:0 5px}
+@container (max-width:700px){.page .grid3[data-modus=shop]{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.page .grid3[data-modus=shop]>*{min-width:0}.page .grid3[data-modus=shop] .btn1{padding:0 10px;font-size:14px;width:100%;box-sizing:border-box}.page .grid3[data-modus=shop] select{max-width:100%}.page .grid3[data-modus=shop] .item{padding:12px}.page .grid3[data-modus=shop] .item h3{font-size:15px}}
+@container (min-width:901px){.page .grid3:has(>:nth-child(8):last-child){grid-template-columns:repeat(4,1fr)}.page .grid3:has(>:nth-child(6):last-child){grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
