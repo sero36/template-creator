@@ -1,0 +1,20 @@
+// KI-Rückfall der Prompt-Änderung, getestet mit einem Stub für claude.use("sample")
+const {chromium}=require('playwright');const path=require('path');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1200,height:900}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.goto('file://'+path.join(__dirname,'index.html'));const r=[],ok=(n,c)=>r.push((c?'OK     ':'FEHLER ')+n);
+const html=await p.evaluate(()=>{TC.load(katDoc(TC_KAT.find(s=>s.id==='zahnarzt'),'klassisch'));return TC.exportHtml()});
+const ctx=await b.newContext({viewport:{width:1200,height:900}});
+await ctx.addInitScript(()=>{window.__n=0;const f=async()=>({});f.json=async(pr)=>{window.__n++;window.__pr=pr;return {ops:[{op:'set',type:'hero',prop:'titel',value:'Willkommen in unserer Praxis'},{op:'akzent',value:['#c2410c','#9a3412']},{op:'set',type:'hero',prop:'gibtsnicht',value:'x'},{op:'add',type:'<script>'},{op:'theme',value:'hell'}]}};window.claude={use:async n=>n==='sample'?f:null}});
+await ctx.route('http://tc.test/**',r=>r.fulfill({contentType:'text/html; charset=utf-8',body:html}));
+const q=await ctx.newPage();q.on('pageerror',e=>errs.push(e.message));await q.goto('http://tc.test/#admin');
+await q.fill('#pin','1234');await q.click('#pinGo');await q.click('[data-tab=prompt]');
+await q.fill('#prT','Bitte mach die Seite freundlicher und wärmer');await q.click('[data-act=prPrev]');await q.waitForFunction(()=>/KI/.test(document.querySelector('#prOut').innerText),null,{timeout:5000});
+const o=await q.locator('#prOut').innerText();
+ok('KI wurde gefragt (Regeln verstanden den Wunsch nicht)',await q.evaluate(()=>window.__n===1));
+ok('gültige Operationen erscheinen in der Vorschau',/Willkommen in unserer Praxis/.test(o)&&/Akzentfarbe: #c2410c/.test(o)&&/hell/.test(o));
+ok('ungültige Operationen (unbekannte Eigenschaft, Fremdtyp) werden verworfen',(o.match(/verworfen/g)||[]).length===2);
+await q.click('#prDo');await q.waitForTimeout(150);await q.goto('http://tc.test/');
+ok('Änderung steht auf der Seite',await q.evaluate(()=>/Willkommen in unserer Praxis/.test(document.querySelector('.hero h1').textContent)&&getComputedStyle(document.querySelector('.page')).getPropertyValue('--pa').trim()==='#c2410c'));
+await q.goto('http://tc.test/#admin');await q.click('[data-tab=prompt]');await q.fill('#prT','Mach die Farbe grün');await q.click('[data-act=prPrev]');
+ok('Regel-Treffer braucht keine KI',await q.evaluate(()=>window.__n===0));
+ok('keine JS-Fehler '+errs.join('|'),!errs.length);console.log(r.join('\n'));await b.close()})();
