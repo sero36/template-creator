@@ -74,4 +74,12 @@ const g=(d,t)=>d.blocks.find(x=>x.type===t);
  ['friseur','Der Salon heißt jetzt Klingenwerk',d=>g(d,'nav').props.marke==='Klingenwerk'&&/Klingenwerk/.test(g(d,'footer').props.text)&&!/Haarlinie/.test(g(d,'footer').props.text)]];
  const bad=[];for(const [id,satz,chk] of fall){const {d,out}=await sess(id,[satz]);if(!chk(d))bad.push(satz+' → '+out[0].slice(0,60))}
  ok('N11/N15 (32): acht Alltagssätze im Kunden-Admin werden richtig übernommen ('+(bad.join(' ; ')||'8 geprüft')+')',bad.length===0)}
+// Bewertung 32 N13: heutige Uhrzeit, die schon vorbei ist, wird abgelehnt
+{const html=await p.evaluate(()=>{TC.load(katDoc(TC_KAT.find(s=>s.id==='restaurant'),'klassisch'));return TC.exportHtml()});
+ const ctx=await b.newContext({viewport:{width:1000,height:900}});await ctx.route('http://tc.test/**',x=>x.fulfill({contentType:'text/html; charset=utf-8',body:html}));const w=await ctx.newPage();
+ await w.clock.install({time:new Date('2027-03-03T17:01:00')});await w.goto('http://tc.test/');
+ const res=await w.evaluate(async()=>{const f=[...document.querySelectorAll('form[data-fc]')].find(x=>x.querySelector('[data-t=time]')&&x.querySelector('[data-t=date]'));if(!f)return ['keine Form'];const lt=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);const out=[];
+  for(const tm of ['09:00','19:30']){f.querySelector('[data-t=date]').value=lt;f.querySelector('[data-t=time]').value=tm;for(const el of f.querySelectorAll('[data-l]')){if(el.dataset.t==='date'||el.dataset.t==='time'||el.dataset.t==='datei')continue;if(el.tagName==='SELECT')el.selectedIndex=1;else if(el.type==='checkbox')el.checked=true;else if(el.dataset.t==='email')el.value='a@b.de';else if(el.dataset.t==='tel')el.value='0431 123456';else if(el.dataset.t==='number')el.value=el.min||'2';else el.value='Test Person'}
+   f.dispatchEvent(new Event('submit',{cancelable:true}));await new Promise(r=>setTimeout(r,50));out.push(tm+':'+(f.querySelector('.fmsg')||{}).textContent)}return out});
+ ok('N13 (32): 09:00 heute (17:01 Uhr) wird als „schon vorbei“ abgelehnt, 19:30 nicht ('+res.map(x=>x.slice(0,70)).join(' | ')+')',/schon vorbei/.test(res[0]||'')&&!/schon vorbei/.test(res[1]||''));await ctx.close()}
 ok('keine JS-Fehler '+errs.join('|'),errs.length===0);console.log(r.join('\n'));await b.close()})();

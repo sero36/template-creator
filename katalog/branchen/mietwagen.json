@@ -2,7 +2,7 @@
  "id": "mietwagen",
  "name": "Autovermietung",
  "gruppe": "Mobilität", "motiv": "mietwagen",
- "erkennung": "mietwagen|autovermietung|fahrzeugmiete|kleinwagen mieten|transporter mieten|mietauto|wochenendmiete|flotte",
+ "erkennung": "mietwagen|autovermietung|fahrzeugmiete|kleinwagen mieten|transporter mieten|mietauto|wochenendmiete|flotte|wohnmobil|wohnwagen|camper|womo|fahrzeuge vermiet|autos vermiet",
  "marke": "Roadly Nord",
  "titel": "Mietwagen für jeden Anlass",
  "unter": "Fahrzeug wählen, Zeitraum eintragen und online reservieren. Transparent und ohne lange Wartezeit.",

@@ -18,4 +18,7 @@ ok('Optiker: fertige Vorlage mit Terminbuchung gebaut ('+nm.join(' / ')+')',/Opt
  ok('Farbwunsch mit Verneinung: „nicht rot, lieber blau“ → blau, „nicht rot“ → Standard, „rot statt blau“ → rot ('+r.join(' ')+')',r[0]==='#2f6bff'&&r[1]!=='#e5484d'&&r[2]==='#e5484d')}
 {const r=await p.evaluate(()=>{const o=[];for(const tx of ['Ich bin Friseur, bitte nicht hell','Ich bin Friseur, nicht dunkel bitte','Ich bin Friseur ohne Preise','Ich habe ein Café und will keinen Online-Shop']){const s=wSuggest(tx);wBuild(tx,new Set(s.ids),'warm');o.push(doc.theme+'|'+doc.blocks.map(b=>b.type).join(','))}return o});
  ok('N6 (29): Verneinung bei Design und Funktion ('+r.map(x=>x.split('|')[0]).join(',')+')',r[0].startsWith('modern')&&r[1].startsWith('hell')&&!/preise/.test(r[2])&&!/shop/.test(r[3].split('|')[1]))}
+// Bewertung 32 N14: Kurzwörter und Wortformen führen zur passenden Vorlage
+{const r=await p.evaluate(()=>[['Taxiunternehmen mit Vorbestellung','Taxi'],['Physio','Physio'],['Ich vermiete Wohnmobile','vermietung'],['Steuerberaterin','Steuerberat'],['Bäckerei mit Vorbestellung','Bäckerei']].map(([t,k])=>wSuggest(t).why.replace(/<[^>]+>/g,'').includes(k)?'ok':t+' → '+wSuggest(t).why.replace(/<[^>]+>/g,'').slice(0,50)));
+ ok('N14 (32): Taxiunternehmen, Physio, Wohnmobile, Steuerberaterin, Bäckerei mit Vorbestellung werden richtig erkannt ('+r.filter(x=>x!=='ok').join(' ; ')+')',r.every(x=>x==='ok'))}
 ok('keine JS-Fehler '+errs.join('|'),errs.length===0);console.log(r.join('\n'));await b.close()})();
