@@ -265,4 +265,7 @@ await form('Dora');const l=await ids();ok('K1: nach Löschen keine doppelte Numm
  const r=await w.evaluate(()=>{const bt=[...document.querySelectorAll('[data-act]')].find(x=>/Bestätigen/.test(x.textContent));return bt?Math.round(bt.getBoundingClientRect().right):-1});
  await w.click('[data-tab=website]');await w.waitForTimeout(250);const lbl=await w.evaluate(()=>[...document.querySelectorAll('.fld label')].map(x=>x.textContent).filter(x=>/^(button1|button2|titel|unter|items|felder|schritte)$/.test(x)));
  ok('Admin 390 px: „Bestätigen“ im Bild ('+r+'), keine Programmnamen ('+lbl.join(',')+')',r>0&&r<=390&&lbl.length===0);await e.close()}
+// Bewertung 24 Nr.4: Bildplatz-Symbole passen zum Artikel
+{const r=await p.evaluate(()=>{const out=[],ic=n=>{const m=PKW.find(([re])=>re.test(n));return m?m[1]:'PAKET'};for(const s of TC_KAT){const d=katDoc(s,'klassisch');for(const bl of d.blocks)if(bl.type==='katalog')String(bl.props.items||'').split(';').forEach(it=>{const c=it.split('|');const k=ic(c[0]+' '+(c[1]||''));if(k==='PAKET'||!PIC[k])out.push(s.id+': '+c[0])})}return {out,kb:ic('Mira und der Mondfuchs Kinderbuch'),hz:ic('Doppelzimmer Seeblick Doppelzimmer'),br:ic('Landbrot 1 kg Brot')}});
+ ok('Symbole: kein Artikel mit Standard-Paket ('+r.out.length+'), Kinderbuch='+r.kb+', Zimmer='+r.hz+', Brot='+r.br,r.out.length===0&&r.kb==='buch'&&r.hz==='bett'&&r.br==='brot')}
 ok('keine JS-Fehler '+errs.join('|'),!errs.length);console.log(r.join('\n'));await b.close()})();
