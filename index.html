@@ -452,7 +452,7 @@ main{overflow:auto;padding:22px;display:flex;justify-content:center;align-items:
 <div id="msg"></div>
 <div id="tray" aria-label="Optionale Ergänzungen"></div>
 <div id="studio" role="dialog" aria-label="Studio-Konsole">
- <div class="bar"><span class="logo">◆ Studio</span><span class="tag">Prototyp</span><span class="tag" id="stand">Stand 27.12. 15:30</span><span class="sp"></span>
+ <div class="bar"><span class="logo">◆ Studio</span><span class="tag">Prototyp</span><span class="tag" id="stand">Stand 27.12. 16:00</span><span class="sp"></span>
   <div class="seg"><button class="btn on" data-t="neu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg><span>Neue Seite</span></button><button class="btn" data-t="vorl"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.6-2-.4-1 .2-2 1.4-2H17a4 4 0 0 0 4-4c0-5-4-10-9-10z"/><path d="M7.5 11h.01M10 7.5h.01M15 8h.01"/></svg><span>Vorlagen</span></button><button class="btn" data-t="kunden"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.5"/><path d="M3 20a6 6 0 0 1 12 0M16 5.2a3.5 3.5 0 0 1 0 6.6M18 14.5a6 6 0 0 1 3 5.5"/></svg><span>Kunden</span></button><button class="btn" data-t="fn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h3v2.5a1.5 1.5 0 1 0 3 0V4h3a1 1 0 0 1 1 1v4h-2.5a1.5 1.5 0 1 0 0 3H20v5a1 1 0 0 1-1 1h-4v-2.5a1.5 1.5 0 1 0-3 0V19H8a1 1 0 0 1-1-1v-4H4.5a1.5 1.5 0 1 1 0-3H7V5a1 1 0 0 1 1-1z"/></svg><span>Funktionen &amp; Updates</span></button></div>
   <span class="sp"></span><button class="btn" id="stuClose"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Zum Editor</span></button></div>
  <div class="body" id="stuBody"></div></div>
@@ -658,15 +658,17 @@ function wSuggest(txt){
  if(/instagram|facebook/.test(t))ids.add('social');
  return{ids,why};
 }
+const wLabel=t=>{let x=String(t||'').trim().replace(/^(ich|wir)\s+(bin|sind|führe|führen|betreibe|betreiben|habe|haben|biete|bieten|gebe|geben|repariere|reparieren|verkaufe|verkaufen|mache|machen)\s+(ein(e|en|em)?\s+)?/i,'').split(/[,.;!?]| und | in | mit | für | aus | bei /i)[0].trim();if(x.length<3)return 'Meine Seite';x=x.charAt(0).toUpperCase()+x.slice(1);if(x.length>32)x=x.slice(0,32).replace(/\s+\S*$/,'');return x};
+const wHeadline=t=>{let x=String(t||'').trim().split(/[.!?]/)[0].trim();if(x.length>70)x=x.slice(0,70).replace(/\s+\S*$/,'');return x};
 function wBuild(txt,ids,theme){
  const t=txt.toLowerCase(),hit=typen().find(([k,re])=>re.test(t)),dom=hit?DOMAINS[hit[0]]:DOMAINS.Allgemein;
- let bl=domainBlocks(dom,hit?undefined:(txt.trim().slice(0,40)||undefined));
- if(!hit&&txt.trim())bl[1][1].titel=txt.trim().slice(0,70);
+ let bl=domainBlocks(dom,hit?undefined:(wLabel(txt)==='Meine Seite'?undefined:wLabel(txt)));
+ if(!hit&&txt.trim())bl[1][1].titel=wHeadline(txt);
  bl=bl.filter(([ty,p])=>{const w=wishOf(ty,p);return !w||ids.has(w)});   // abgewählte Funktionen entfernen
  const have=new Set(bl.map(([ty,p])=>wishOf(ty,p)).filter(Boolean)),add=[];
- WISH.forEach(w=>{if(ids.has(w.id)&&!have.has(w.id))add.push(...w.b.map(([a,b])=>[a,{...b}]))});
+ WISH.forEach(w=>{if(ids.has(w.id)&&!have.has(w.id))add.push(...w.b.filter(([a])=>!(a==='anfrage'&&(bl.some(x=>x[0]==='anfrage')||add.some(x=>x[0]==='anfrage')))).map(([a,b])=>[a,{...b}]))});
  const fi=bl.findIndex(b=>b[0]==='footer');bl.splice(fi<0?bl.length:fi,0,...add);
- commit();doc={...doc,name:hit?hit[0]:(txt.trim().slice(0,40)||'Meine Seite'),theme,blocks:validate({blocks:bl}).map(([ty,p])=>mk(ty,p)),quelle:hit?{typ:hit[0]}:undefined};sel=null;draw();
+ commit();doc={...doc,name:hit?hit[0]:wLabel(txt),theme,blocks:validate({blocks:bl}).map(([ty,p])=>mk(ty,p)),quelle:hit?{typ:hit[0]}:undefined};sel=null;draw();
 }
 const wEl=$('#wish');let wIds=new Set(),wTheme='modern',wTouched=false;
 function wDraw(){$('#wGrid').innerHTML=WISH.map(w=>`<button class="w${wIds.has(w.id)?' on':''}" data-w="${w.id}" type="button"><i>${ic(w.i)}</i><div><b>${esc(w.t)}</b>${w.s?`<span>${esc(w.s)}</span>`:''}</div><span class="ck">${wIds.has(w.id)?'✓':''}</span></button>`).join('')}
