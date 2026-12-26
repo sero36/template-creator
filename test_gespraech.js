@@ -120,5 +120,16 @@ for(const w of [1200,390]){
  await p.fill('#cIn','Ich bin Friseur');await p.click('#cSend');await p.waitForTimeout(400);await p.fill('#cIn','Kannst du bitte irgendwas Besseres daraus machen?');await p.click('#cSend');await p.waitForTimeout(500);
  const m=await p.evaluate(()=>[...document.querySelectorAll('#cLog .bot')].pop().textContent);
  ok('N7 (32): 0900-Nummer fehlt im Vorschlag, höchstens ein Löschbefehl ('+m.slice(30,170)+')',/Folgendes/.test(m)&&!/0900/.test(m)&&/0431 555666/.test(m)&&(m.match(/entferne/g)||[]).length===1);await p.close()}
+// Bewertung 33 N5/N6: Telefonnummer ist kein Firmenname, getipptes „ja“ setzt den KI-Vorschlag um
+{const p=await b.newPage({viewport:{width:1200,height:850}});p.on('pageerror',e=>errs.push(e.message));
+ await p.addInitScript(()=>{window.claude={use:async()=>({json:async()=>({antwort:'Gern.',befehle:['Farbe grün']})})}});
+ await p.goto('file://'+__dirname+'/index.html');await p.click('#cBtn');
+ const say=async t=>{await p.fill('#cIn',t);await p.click('#cSend');await p.waitForTimeout(500)};
+ await say('Ich bin Friseur');await say('0431 123456');
+ ok('N5 (33): Telefonnummer wird nicht Firmenname ('+(await p.evaluate(()=>doc.blocks.find(b=>b.type==='nav').props.marke))+')',!/0431/.test(await p.evaluate(()=>doc.blocks.find(b=>b.type==='nav').props.marke)));
+ await say('Kannst du die Seite bitte irgendwie frischer wirken lassen?');await say('ja');
+ ok('N6 (33): getipptes „ja“ setzt den Vorschlag um ('+(await p.evaluate(()=>doc.akzent[0]))+')',(await p.evaluate(()=>doc.akzent[0]))==='#1f9d63');
+ await say('Kannst du den Text irgendwie schöner machen?');await say('nein');
+ ok('N6 (33): getipptes „nein“ ändert nichts',/ändere nichts/.test(await p.evaluate(()=>[...document.querySelectorAll('#cLog .bot')].pop().textContent)));await p.close()}
 ok('keine JS-Fehler '+errs.join('|'),!errs.length);
 r.forEach(x=>console.log(x));console.log(r.some(x=>x.startsWith('FEHLER'))?'FEHLER gesamt':'GESAMT OK');await b.close()})();

@@ -82,4 +82,19 @@ const g=(d,t)=>d.blocks.find(x=>x.type===t);
   for(const tm of ['09:00','19:30']){f.querySelector('[data-t=date]').value=lt;f.querySelector('[data-t=time]').value=tm;for(const el of f.querySelectorAll('[data-l]')){if(el.dataset.t==='date'||el.dataset.t==='time'||el.dataset.t==='datei')continue;if(el.tagName==='SELECT')el.selectedIndex=1;else if(el.type==='checkbox')el.checked=true;else if(el.dataset.t==='email')el.value='a@b.de';else if(el.dataset.t==='tel')el.value='0431 123456';else if(el.dataset.t==='number')el.value=el.min||'2';else el.value='Test Person'}
    f.dispatchEvent(new Event('submit',{cancelable:true}));await new Promise(r=>setTimeout(r,50));out.push(tm+':'+(f.querySelector('.fmsg')||{}).textContent)}return out});
  ok('N13 (32): 09:00 heute (17:01 Uhr) wird als „schon vorbei“ abgelehnt, 19:30 nicht ('+res.map(x=>x.slice(0,70)).join(' | ')+')',/schon vorbei/.test(res[0]||'')&&!/schon vorbei/.test(res[1]||''));await ctx.close()}
+// Bewertung 33: N1 Preiszeile, N2 mehrere Ruhetage + „sonst“, N3 Adresse/Name überall
+{const j=await sess('juwelier',['Trauringe kosten ab 1.250 Euro']);ok('N1 (33): „Trauringe kosten ab 1.250 Euro“ ändert die kostenlose Beratung nicht ('+j.out[0].slice(0,70)+')',j.d===null||(/Beratung Trauringe\|60\|0/.test(g(j.d,'termin').props.leistungen)&&!/1250|1\.250/.test(g(j.d,'termin').props.leistungen)));
+ {const m=await p.evaluate(()=>{TC.load(katDoc(TC_KAT.find(s=>s.id==='massage-spa'),'klassisch'));return wEdit('Massage kostet 70 Euro')});ok('N1 (33): mehrdeutiger Preisname im Editor fragt zurück ('+String(m).slice(0,70)+')',/mehrere/.test(String(m)))}
+ const z=await sess('friseur',['Montag und Mittwoch geschlossen, sonst 10 bis 18 Uhr']);const oz=g(z.d,'oeffnung').props.zeiten,tg=g(z.d,'termin').props.tage;
+ ok('N2 (33): „Montag und Mittwoch geschlossen, sonst 10 bis 18“ schließt beide Tage und öffnet die anderen ('+oz+' | '+tg+')',/^Di, Do, Fr, Sa, So\|10–18 Uhr;Mo, Mi\|geschlossen$/.test(oz)&&tg==='Di,Do,Fr,Sa,So');
+ const v=await sess('friseur',['Am Samstag ist zu viel los']);ok('N2 (33): „Am Samstag ist zu viel los“ schließt nichts ('+v.out[0].slice(0,60)+')',v.d===null||!/geschlossen viel/.test(g(v.d,'oeffnung').props.zeiten)&&!/Sa\|geschlossen/.test(g(v.d,'oeffnung').props.zeiten));
+ const a=await sess('friseur',['Unsere Adresse ist Hafenstraße 5, 24103 Kiel']);ok('N3 (33): neue Adresse steht auch bei den Öffnungszeiten, die alte nicht mehr ('+g(a.d,'oeffnung').props.adresse+')',/Hafenstraße 5/.test(g(a.d,'oeffnung').props.adresse));
+ const n=await sess('friseur',['Der Salon heißt jetzt Klingenwerk']);ok('N3 (33): neuer Name ersetzt den alten in allen Texten',!/Haarlinie/.test(JSON.stringify(n.d)));
+ const n2=await sess('friseur',['Der Salon heißt jetzt auch Männer herzlich willkommen']);ok('N3 (33): „heißt jetzt auch Männer herzlich willkommen“ wird kein Firmenname',n2.d===null||!/auch Männer/.test(g(n2.d,'nav').props.marke));
+}
+// Bewertung 33 N4: nach Mitternacht (Ortszeit) gilt schon der neue Tag
+{const html=await p.evaluate(()=>{TC.load(katDoc(TC_KAT.find(s=>s.id==='zahnarzt'),'klassisch'));return TC.exportHtml()});
+ const ctx=await b.newContext({viewport:{width:1000,height:900},timezoneId:'Europe/Berlin'});await ctx.route('http://tc.test/**',x=>x.fulfill({contentType:'text/html; charset=utf-8',body:html}));const w=await ctx.newPage();
+ await w.clock.install({time:new Date('2027-07-01T00:30:00+02:00')});await w.goto('http://tc.test/');
+ const mn=await w.evaluate(()=>document.querySelector('form[data-fc=termin] [name=datum]').min);ok('N4 (33): 00:30 Uhr Ortszeit am 1.7. -> frühestes Termindatum ist der 01.07. ('+mn+')',mn==='2027-07-01');await ctx.close()}
 ok('keine JS-Fehler '+errs.join('|'),errs.length===0);console.log(r.join('\n'));await b.close()})();
