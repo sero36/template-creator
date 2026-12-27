@@ -44,5 +44,14 @@ const url='file://'+path.join(__dirname,'index.html');
  await p.addInitScript(()=>{const d={start:()=>Promise.reject(new Error('not_granted')),stop:async()=>{},onPartial:()=>{},onFinal:()=>{},onState:()=>{}};window.claude={use:async n=>n==='dictation'?d:null}});
  await p.goto(url);await p.waitForTimeout(400);await p.click('#wBig');await p.click('#wMic');await p.waitForTimeout(300);
  ok('Diktat abgelehnt: Meldung und Hilfe sichtbar',/nicht erlaubt/.test(await p.locator('#wMicMsg').innerText())&&(await p.locator('#wMicHelp').isVisible()));await p.close()}
+// 8) Kunden-Admin-Mikrofon: Erfolg, nicht freigegeben, startet nie
+for(const mode of ['ok','denied','never']){const html=await (async()=>{const p0=await b.newPage();await p0.goto(url);const h=await p0.evaluate(()=>{TC.load(katDoc(TC_KAT.find(s=>s.id==='friseur'),'klassisch'));return TC.exportHtml()});await p0.close();return h})();
+ const cx=await b.newContext({viewport:{width:390,height:844}});await cx.route('http://tc.test/**',x=>x.fulfill({contentType:'text/html; charset=utf-8',body:html}));const q=await cx.newPage();q.on('pageerror',e=>errs.push(e.message));
+ await q.addInitScript(m=>{window.SpeechRecognition=window.webkitSpeechRecognition=function(){this.start=()=>{if(m==='ok')setTimeout(()=>{this.onstart&&this.onstart();setTimeout(()=>{this.onresult({results:[Object.assign([{transcript:'Farbe grün'}],{isFinal:true}),Object.assign([{transcript:'Farbe grün'}],{isFinal:true})]});this.onend&&this.onend()},50)},30);else if(m==='denied')setTimeout(()=>{this.onerror&&this.onerror({error:'not-allowed'});this.onend&&this.onend()},30)};this.stop=()=>{};this.abort=()=>{}}},mode);
+ await q.goto('http://tc.test/#admin');await q.fill('#pin','1234');await q.click('#pinGo');await q.click('[data-tab=prompt]');await q.click('#prMic');await q.waitForTimeout(mode==='never'?5200:400);
+ const v=await q.inputValue('#prT'),o=(await q.locator('#prOut').innerText()).replace(/\s+/g,' ');
+ if(mode==='ok')ok('Admin-Mikrofon: Text wird übernommen, Android-Doppelung entfernt ('+v+')',v==='Farbe grün');
+ if(mode==='denied')ok('Admin-Mikrofon: „nicht freigegeben“ zeigt Hilfe mit Tastatur-Mikrofon ('+o.slice(0,60)+')',/nicht freigegeben/.test(o)&&/Tastatur/.test(o));
+ if(mode==='never')ok('Admin-Mikrofon: startet nie → Hilfe nach wenigen Sekunden ('+o.slice(0,60)+')',/startet nicht/.test(o));await cx.close()}
 ok('keine JS-Fehler '+errs.join('|'),errs.length===0);
 console.log(r.join('\n'));await b.close()})();

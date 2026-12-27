@@ -189,8 +189,9 @@ await form('Dora');const l=await ids();ok('K1: nach Löschen keine doppelte Numm
  await w.click('[data-tab=website]');await w.waitForTimeout(200);
  const idx=await w.evaluate(nm=>{const ta=[...document.querySelectorAll('#adm textarea,#adm input[type=text]')].findIndex(x=>x.value.includes(nm+'|'));return ta},nm);
  if(idx>=0){const el=w.locator('#adm textarea,#adm input[type=text]').nth(idx);const v=await el.inputValue();await el.fill(v.replace(nm+'|','Umbenannter Kurs|'));await w.click('[data-act=pub]');await w.waitForTimeout(300)}
+ else{const el=w.locator('#adm .led[data-led="termin.leistungen"] .lr .lc input').filter({has:w.locator('xpath=.')}).first();const all=w.locator('#adm .led[data-led="termin.leistungen"] .lc input');const n=await all.count();for(let i=0;i<n;i++){if((await all.nth(i).inputValue())===nm){await all.nth(i).fill('Umbenannter Kurs');break}}await w.click('[data-act=pub]');await w.waitForTimeout(300)}
  const after=await w.evaluate(()=>{const k=Object.keys(localStorage).find(k=>/^tc-/.test(k)&&!/-(doc|hist|ver)$/.test(k));return JSON.parse(localStorage.getItem(k)).termine[0].leistung});
- ok('D9: Buchung folgt dem umbenannten Kurs ('+nm+' → '+after+')',idx>=0&&after==='Umbenannter Kurs');await e.close()}
+ ok('D9: Buchung folgt dem umbenannten Kurs ('+nm+' → '+after+')',after==='Umbenannter Kurs');await e.close()}
 // D21/D22 Mietwagen: Obergrenze und Einzahl
 {const e=await b.newContext({viewport:{width:1300,height:900}});const w=await e.newPage();w.on('pageerror',x=>errs.push(x.message));const html=await p.evaluate(()=>{TC.load(katDoc(TC_KAT.find(s=>s.id==='mietwagen'),'klassisch'));return TC.exportHtml()});await e.route('http://tc.test/**',x=>x.fulfill({contentType:'text/html; charset=utf-8',body:html}));await w.goto('http://tc.test/');await w.waitForTimeout(300);
  const f=w.locator('form[data-fc=buchung]');const day=n=>{let x=new Date(Date.now()+n*864e5);while(x.getDay()!==2)x=new Date(x.getTime()+864e5);return x.toISOString().slice(0,10)};const dayp=(n,k)=>{const x=new Date(day(n)+'T12:00:00');return new Date(x.getTime()+k*864e5).toISOString().slice(0,10)};
