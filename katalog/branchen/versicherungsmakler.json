@@ -1,25 +1,96 @@
 {
- "id":"versicherungsmakler","name":"Versicherungsmakler","gruppe":"Dienstleistung", "motiv": "versicherungsmakler",
- "erkennung":"versicherungsmakler|versicherung|haftpflicht|berufsunfähigkeit|hausrat|vergleich|vorsorge|schadenmeldung",
- "marke":"Schutzgarten Versicherungsmakler","titel":"Versicherungen, die zu Ihnen passen","unter":"Unabhängiger Vergleich von Tarifen für Privatpersonen und Betriebe. Beratung per Telefon, Video oder vor Ort.",
- "links":"Leistungen;Ablauf;Beratung;Kontakt","navButton":"Beratung anfragen","heroButtons":["Beratung anfragen","Leistungen ansehen"],
- "akzent":["#6459c4","#9a4cac"],
- "features":{"titel":"Wobei wir helfen","items":"Privat|Haftpflicht, Hausrat, Rechtsschutz und Berufsunfähigkeit;Gewerbe|Betriebshaftpflicht, Inhalt und Cyber-Schutz für kleine Betriebe;Vertragscheck|Bestehende Policen prüfen und Lücken oder Doppelungen aufzeigen"},
- "kern":[
-  ["anfrage",{"titel":"Beratung oder Vergleich anfragen","typ":"Beratung / Vergleich","felder":"Name*|text;E-Mail*|email;Telefon|tel;Versicherungsart*|text;Aktuelle Police (optional)|datei;Ihr Anliegen|area;Rückruf gewünscht am|date","button":"Anfrage senden"}]
+ "id": "versicherungsmakler",
+ "name": "Versicherungsmakler",
+ "gruppe": "Dienstleistung",
+ "motiv": "versicherungsmakler",
+ "erkennung": "versicherungsmakler|versicherung|haftpflicht|berufsunfähigkeit|hausrat|vergleich|vorsorge|schadenmeldung",
+ "marke": "Schutzgarten Versicherungsmakler",
+ "titel": "Versicherungen, die zu Ihnen passen",
+ "unter": "Unabhängiger Vergleich von Tarifen für Privatpersonen und Betriebe. Beratung per Telefon, Video oder vor Ort.",
+ "links": "Leistungen;Ablauf;Anfrage;Kontakt",
+ "navButton": "Beratung anfragen",
+ "heroButtons": [
+  "Beratung anfragen",
+  "Leistungen ansehen"
  ],
- "zusatz":{
-  "ablauf":{"titel":"So läuft die Beratung","schritte":"Bedarf klären|Wir fragen nach Lebenssituation und Wünschen;Vergleich|Mehrere Tarife nach Leistung und Preis;Empfehlung|Verständlich begründet, Entscheidung bei Ihnen;Betreuung|Ansprechpartner auch im Schadenfall"},
-  "team":{"titel":"Ihre Berater","personen":"Frank Oberlin|Versicherungsmakler|Gewerbe und Altersvorsorge;Nadine Köster|Versicherungsfachfrau|Privatkunden und Schadenmeldungen"},
-  "kennzahlen":{"titel":"Beispiel-Eckdaten","werte":"16|Jahre Beratungserfahrung;2|Werktage bis zum Rückruf;1|feste Ansprechperson"},
-  "faq":{"titel":"Häufige Fragen","fragen":"Kostet mich die Beratung etwas?|Wir erklären vorab, wie wir vergütet werden. Das Erstgespräch ist unverbindlich.;Vergleichen Sie alle Anbieter?|Wir vergleichen die Anbieter, mit denen wir arbeiten, und nennen das offen.;Was tue ich im Schadenfall?|Melden Sie uns den Schaden. Wir unterstützen bei der Abwicklung.;Kann ich Verträge kündigen?|Wir prüfen Fristen und helfen beim Wechsel."},
-  "text":{"titel":"Unser Selbstverständnis","text":"Wir sind ein kleines Maklerbüro in Hannover. Wir erklären Bedingungen in Klartext und sagen auch, was Sie nicht brauchen."},
-  "oeffnung":{"titel":"Erreichbarkeit","zeiten":"Mo–Do|9–17 Uhr;Fr|9–13 Uhr;Abendtermine|nach Absprache","adresse":"Lister Meile 33, 30161 Hannover"}
+ "akzent": [
+  "#6459c4",
+  "#9a4cac"
+ ],
+ "features": {
+  "titel": "Wobei wir helfen",
+  "items": "Privat|Haftpflicht, Hausrat, Rechtsschutz und Berufsunfähigkeit;Gewerbe|Betriebshaftpflicht, Inhalt und Cyber-Schutz für kleine Betriebe;Vertragscheck|Bestehende Policen prüfen und Lücken oder Doppelungen aufzeigen"
  },
- "adminAufgaben":["Anfragen nach Versicherungsart sortieren","Rückruftermine planen","Beratungsthemen und Texte pflegen","Uploads von Policen vertraulich prüfen"],
- "regeln":["Anfrage braucht Name und E-Mail oder Telefon","Hochgeladene Policen nur intern sichtbar","Keine verbindliche Zusage über das Formular"],
- "postIdeen":["Haftpflicht: Was sie abdecken sollte","Drei Zeichen, dass Ihr Hausrat unterversichert ist","Wir stellen das Team vor","Wie viel Absicherung braucht ein Freiberufler?","Jahreswechsel: Versicherungen prüfen und sparen","Schadenfall: Die ersten Schritte"],
- "hashtags":["versicherung","versicherungsmakler","haftpflicht","absicherung","hannover","vorsorge"],
- "bildmotive":["Beratungsgespräch am Tisch mit Tablet","Familie vor dem Haus","Handwerker in der Werkstatt, Betriebsschutz","Berater am Telefon"],
- "rechtshinweis":"Erlaubnis nach § 34d GewO, Registereintrag, Erstinformation nach VersVermV, Impressum und Datenschutz beachten; keine Zusagen zu Leistungen oder Prämien."
+ "kern": [
+  [
+   "anfrage",
+   {
+    "titel": "Beratung oder Vergleich anfragen",
+    "typ": "Beratung / Vergleich",
+    "felder": "Name*|text;E-Mail*|email;Telefon|tel;Versicherungsart*|text;Aktuelle Police (optional)|datei;Ihr Anliegen|area;Rückruf gewünscht am|date",
+    "button": "Anfrage senden"
+   }
+  ]
+ ],
+ "zusatz": {
+  "ablauf": {
+   "titel": "So läuft die Beratung",
+   "schritte": "Bedarf klären|Wir fragen nach Lebenssituation und Wünschen;Vergleich|Mehrere Tarife nach Leistung und Preis;Empfehlung|Verständlich begründet, Entscheidung bei Ihnen;Betreuung|Ansprechpartner auch im Schadenfall"
+  },
+  "team": {
+   "titel": "Ihre Berater",
+   "personen": "Frank Oberlin|Versicherungsmakler|Gewerbe und Altersvorsorge;Nadine Köster|Versicherungsfachfrau|Privatkunden und Schadenmeldungen"
+  },
+  "kennzahlen": {
+   "titel": "Beispiel-Eckdaten",
+   "werte": "16|Jahre Beratungserfahrung;2|Werktage bis zum Rückruf;1|feste Ansprechperson"
+  },
+  "faq": {
+   "titel": "Häufige Fragen",
+   "fragen": "Kostet mich die Beratung etwas?|Wir erklären vorab, wie wir vergütet werden. Das Erstgespräch ist unverbindlich.;Vergleichen Sie alle Anbieter?|Wir vergleichen die Anbieter, mit denen wir arbeiten, und nennen das offen.;Was tue ich im Schadenfall?|Melden Sie uns den Schaden. Wir unterstützen bei der Abwicklung.;Kann ich Verträge kündigen?|Wir prüfen Fristen und helfen beim Wechsel."
+  },
+  "text": {
+   "titel": "Unser Selbstverständnis",
+   "text": "Wir sind ein kleines Maklerbüro in Hannover. Wir erklären Bedingungen in Klartext und sagen auch, was Sie nicht brauchen."
+  },
+  "oeffnung": {
+   "titel": "Erreichbarkeit",
+   "zeiten": "Mo–Do|9–17 Uhr;Fr|9–13 Uhr;Abendtermine|nach Absprache",
+   "adresse": "Lister Meile 33, 30161 Hannover"
+  }
+ },
+ "adminAufgaben": [
+  "Anfragen nach Versicherungsart sortieren",
+  "Rückruftermine planen",
+  "Beratungsthemen und Texte pflegen",
+  "Uploads von Policen vertraulich prüfen"
+ ],
+ "regeln": [
+  "Anfrage braucht Name und E-Mail oder Telefon",
+  "Hochgeladene Policen nur intern sichtbar",
+  "Keine verbindliche Zusage über das Formular"
+ ],
+ "postIdeen": [
+  "Haftpflicht: Was sie abdecken sollte",
+  "Drei Zeichen, dass Ihr Hausrat unterversichert ist",
+  "Wir stellen das Team vor",
+  "Wie viel Absicherung braucht ein Freiberufler?",
+  "Jahreswechsel: Versicherungen prüfen und sparen",
+  "Schadenfall: Die ersten Schritte"
+ ],
+ "hashtags": [
+  "versicherung",
+  "versicherungsmakler",
+  "haftpflicht",
+  "absicherung",
+  "hannover",
+  "vorsorge"
+ ],
+ "bildmotive": [
+  "Beratungsgespräch am Tisch mit Tablet",
+  "Familie vor dem Haus",
+  "Handwerker in der Werkstatt, Betriebsschutz",
+  "Berater am Telefon"
+ ],
+ "rechtshinweis": "Erlaubnis nach § 34d GewO, Registereintrag, Erstinformation nach VersVermV, Impressum und Datenschutz beachten; keine Zusagen zu Leistungen oder Prämien."
 }
